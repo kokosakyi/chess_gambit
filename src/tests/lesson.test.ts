@@ -39,8 +39,8 @@ describe('Italian Game Screenplay Integrity', () => {
     }
   });
 
-  it('validates all 3 guided sparring lines have 100% legal moves and replies', () => {
-    expect(ITALIAN_GAME_LESSON.sparringLines.length).toBe(3);
+  it('validates all 7 guided sparring lines have 100% legal moves and replies', () => {
+    expect(ITALIAN_GAME_LESSON.sparringLines.length).toBe(7);
 
     for (const line of ITALIAN_GAME_LESSON.sparringLines) {
       expect(line.steps.length).toBeGreaterThanOrEqual(3);

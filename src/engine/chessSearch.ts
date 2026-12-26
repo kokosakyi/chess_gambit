@@ -1,5 +1,15 @@
 import { Chess, type Move, type PieceSymbol } from 'chess.js';
 
+export interface CandidateMove {
+  uci: string;
+  san: string;
+  from: string;
+  to: string;
+  scoreCp: number;
+  label: string;
+  explanation: string;
+}
+
 export interface EngineAnalysis {
   /** Centipawns from White's perspective (positive = White better). */
   scoreCp: number;
@@ -9,6 +19,7 @@ export interface EngineAnalysis {
   bestTo: string;
   beginnerLabel: string;
   explanation: string;
+  topMoves: CandidateMove[];
 }
 
 const PIECE_VALUES: Record<PieceSymbol, number> = {
@@ -198,9 +209,67 @@ const PIECE_NAMES: Record<PieceSymbol, string> = {
   k: 'king',
 };
 
+const CENTER_SQUARES = new Set(['d4', 'e4', 'd5', 'e5', 'c4', 'c5']);
+
+function describeCandidateMove(
+  move: Move,
+  sideName: string,
+  scoreCp: number
+): { label: string; explanation: string } {
+  const pieceName = PIECE_NAMES[move.piece];
+  const capName = move.captured ? PIECE_NAMES[move.captured] : null;
+  const isWhite = move.color === 'w';
+  const sideScore = isWhite ? scoreCp : -scoreCp;
+
+  if (move.san.includes('#')) {
+    return {
+      label: 'Checkmate!',
+      explanation: `${sideName} finishes the game immediately with ${move.san}.`,
+    };
+  }
+  if (move.san === 'O-O' || move.san === 'O-O-O') {
+    return {
+      label: 'Castle safely',
+      explanation: `Tuck the king away and connect the rooks with ${move.san}.`,
+    };
+  }
+  if (move.san.includes('+')) {
+    return {
+      label: 'Deliver check',
+      explanation: `${sideName} puts pressure on the king with ${move.san}.`,
+    };
+  }
+  if (capName) {
+    return {
+      label: sideScore >= 120 ? 'Win material' : `Capture ${capName}`,
+      explanation: `${sideName} plays ${move.san}, capturing the ${capName} on ${move.to}.`,
+    };
+  }
+  if (move.piece === 'p' && CENTER_SQUARES.has(move.to)) {
+    return {
+      label: 'Control center',
+      explanation: `Fight for central space and open diagonals with ${move.san}.`,
+    };
+  }
+  if (
+    (move.piece === 'n' || move.piece === 'b') &&
+    ((isWhite && move.from.endsWith('1')) || (!isWhite && move.from.endsWith('8')))
+  ) {
+    return {
+      label: `Develop ${pieceName}`,
+      explanation: `Bring the ${pieceName} into the fight on ${move.to} with ${move.san}.`,
+    };
+  }
+  return {
+    label: sideScore >= 50 ? 'Strong idea' : 'Solid reply',
+    explanation: `${sideName} improves the ${pieceName} to ${move.to} with ${move.san}.`,
+  };
+}
+
 /**
  * Runs a fast tactical alpha-beta + quiescence search (depth 3) to evaluate any
- * sandbox "What if?" position and return a plain-English beginner explanation.
+ * sandbox "What if?" position and return a plain-English beginner explanation
+ * along with the top candidate next moves.
  */
 export function analyzePosition(fen: string, depth = 3): EngineAnalysis {
   const chess = new Chess(fen);
@@ -218,10 +287,12 @@ export function analyzePosition(fen: string, depth = 3): EngineAnalysis {
       explanation: chess.isCheckmate()
         ? 'Checkmate on the board!'
         : 'The game is a draw here.',
+      topMoves: [],
     };
   }
 
   const maximizingWhite = chess.turn() === 'w';
+  const sideName = maximizingWhite ? 'White' : 'Black';
   let bestMove = moves[0];
   let bestScore = maximizingWhite ? -Infinity : Infinity;
   let alpha = -Infinity;
@@ -247,7 +318,50 @@ export function analyzePosition(fen: string, depth = 3): EngineAnalysis {
     }
   }
 
-  const sideName = chess.turn() === 'w' ? 'White' : 'Black';
+  const bestUci = `${bestMove.from}${bestMove.to}${bestMove.promotion ?? ''}`;
+
+  // Collect fast 1-ply + quiescence scores for alternative candidate moves without
+  // re-running full depth-3 searches so analysis stays snappy (< 300ms).
+  const scoredAlts: { move: Move; uci: string; scoreCp: number }[] = [];
+  const altQDepth = depth >= 2 ? 1 : 0;
+  for (const move of moves) {
+    const uci = `${move.from}${move.to}${move.promotion ?? ''}`;
+    if (uci === bestUci) continue;
+    chess.move(move);
+    const val = chess.isGameOver()
+      ? evaluateBoard(chess)
+      : quiescence(chess, -Infinity, Infinity, !maximizingWhite, altQDepth);
+    chess.undo();
+    scoredAlts.push({ move, uci, scoreCp: val });
+  }
+
+  scoredAlts.sort((a, b) => (maximizingWhite ? b.scoreCp - a.scoreCp : a.scoreCp - b.scoreCp));
+
+  const bestDesc = describeCandidateMove(bestMove, sideName, bestScore);
+  const topMoves: CandidateMove[] = [
+    {
+      uci: bestUci,
+      san: bestMove.san,
+      from: bestMove.from,
+      to: bestMove.to,
+      scoreCp: bestScore,
+      label: bestDesc.label,
+      explanation: bestDesc.explanation,
+    },
+    ...scoredAlts.slice(0, 3).map(({ move, uci, scoreCp }) => {
+      const desc = describeCandidateMove(move, sideName, scoreCp);
+      return {
+        uci,
+        san: move.san,
+        from: move.from,
+        to: move.to,
+        scoreCp,
+        label: desc.label,
+        explanation: desc.explanation,
+      };
+    }),
+  ];
+
   const pieceName = PIECE_NAMES[bestMove.piece];
   let explanation = `${sideName}'s strongest reply is ${bestMove.san} (${pieceName} to ${bestMove.to}).`;
 
@@ -262,11 +376,12 @@ export function analyzePosition(fen: string, depth = 3): EngineAnalysis {
 
   return {
     scoreCp: bestScore,
-    bestMoveUci: `${bestMove.from}${bestMove.to}${bestMove.promotion ?? ''}`,
+    bestMoveUci: bestUci,
     bestMoveSan: bestMove.san,
     bestFrom: bestMove.from,
     bestTo: bestMove.to,
     beginnerLabel: formatBeginnerEvalLabel(bestScore),
     explanation,
+    topMoves,
   };
 }

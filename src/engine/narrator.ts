@@ -27,6 +27,7 @@ export interface PlayBeatOptions {
 export class NarratorController {
   private rafId: number | null = null;
   private audioEl: HTMLAudioElement | null = null;
+  private oneShotAudioEl: HTMLAudioElement | null = null;
   private currentOptions: PlayBeatOptions | null = null;
   private isPaused = false;
   private isStopped = true;
@@ -69,10 +70,45 @@ export class NarratorController {
 
   /**
    * Speak a short one-off coaching response (for checkpoints or sparring nudges)
-   * without altering the lesson timeline clock.
+   * without altering the lesson timeline clock. Prefers generated studio audio
+   * when a matching clip exists in the manifest.
    */
-  public speakOneShot(text: string, speed = 1, voiceMuted = false): void {
-    if (voiceMuted || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  public speakOneShot(
+    text: string,
+    speed = 1,
+    voiceMuted = false,
+    clipId?: string,
+    manifest?: AudioManifest
+  ): void {
+    this.stopOneShotAudio();
+    this.cancelSpeech();
+    if (voiceMuted) return;
+
+    const studioEntry = clipId ? manifest?.[clipId] : undefined;
+    if (studioEntry?.audioUrl && typeof Audio !== 'undefined') {
+      const audio = new Audio(studioEntry.audioUrl);
+      audio.playbackRate = speed;
+      audio.muted = voiceMuted;
+      this.oneShotAudioEl = audio;
+      audio.addEventListener('ended', () => {
+        if (this.oneShotAudioEl === audio) {
+          this.oneShotAudioEl = null;
+        }
+      });
+      void audio.play().catch(() => {
+        if (this.oneShotAudioEl === audio) {
+          this.oneShotAudioEl = null;
+          this.speakOneShotFallback(text, speed);
+        }
+      });
+      return;
+    }
+
+    this.speakOneShotFallback(text, speed);
+  }
+
+  private speakOneShotFallback(text: string, speed: number): void {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
@@ -124,6 +160,9 @@ export class NarratorController {
     if (this.currentOptions) {
       this.currentOptions.voiceMuted = muted;
     }
+    if (this.oneShotAudioEl) {
+      this.oneShotAudioEl.muted = muted;
+    }
     if (this.audioEl) {
       this.audioEl.muted = muted;
     } else if (muted) {
@@ -132,6 +171,9 @@ export class NarratorController {
   }
 
   public setSpeed(speed: number): void {
+    if (this.oneShotAudioEl) {
+      this.oneShotAudioEl.playbackRate = speed;
+    }
     if (!this.currentOptions) return;
     const prevSpeed = this.currentOptions.speed;
     this.currentOptions.speed = speed;
@@ -160,10 +202,19 @@ export class NarratorController {
     this.isPaused = false;
     this.cancelRaf();
     this.cancelSpeech();
+    this.stopOneShotAudio();
     if (this.audioEl) {
       this.audioEl.pause();
       this.audioEl.src = '';
       this.audioEl = null;
+    }
+  }
+
+  private stopOneShotAudio(): void {
+    if (this.oneShotAudioEl) {
+      this.oneShotAudioEl.pause();
+      this.oneShotAudioEl.src = '';
+      this.oneShotAudioEl = null;
     }
   }
 

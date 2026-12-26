@@ -148,7 +148,7 @@ export interface SparringStep {
 export interface SparringLine {
   id: string;
   title: string;
-  difficulty: 'Core' | 'Trap Check' | 'Punish Mistakes';
+  difficulty: 'Core' | 'Trap Check' | 'Punish Mistakes' | 'Gambit' | 'Positional';
   description: string;
   opponentIntro: string;
   steps: SparringStep[];
@@ -174,3 +174,34 @@ export interface AudioManifestEntry {
 }
 
 export type AudioManifest = Record<string, AudioManifestEntry>;
+
+export interface SuggestedMove {
+  uci: string;
+  san: string;
+  from: BoardSquare;
+  to: BoardSquare;
+  /** Short variation or strategic label, e.g. "Giuoco Piano" or "Develop piece". */
+  label: string;
+  /** Plain-English explanation of why this road is played. */
+  explanation: string;
+  scoreCp?: number;
+  /** Relative prominence in 0..1 for ring opacity and relevance bar width. */
+  weight?: number;
+  isPrimary?: boolean;
+}
+
+export interface OpeningPositionInfo {
+  eco: string;
+  name: string;
+  subline?: string;
+  movesText?: string;
+  totalLinesAhead?: number;
+}
+
+export interface OpeningPreset {
+  id: string;
+  title: string;
+  eco: string;
+  moves: string[];
+  tagline: string;
+}

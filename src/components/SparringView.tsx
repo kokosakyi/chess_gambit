@@ -4,11 +4,16 @@ import { Award, CheckCircle2, Lightbulb, RotateCcw } from 'lucide-react';
 import type { ArrowCue, NotationMode, SparringLine, SquareHighlightCue } from '../types/lesson';
 import { BoardStage } from './BoardStage';
 import { sfx } from '../engine/sfx';
+import {
+  sparringIntroClipId,
+  sparringNudgeClipId,
+  sparringPraiseClipId,
+} from '../utils/audioClips';
 
 interface SparringViewProps {
   lines: SparringLine[];
   notationMode: NotationMode;
-  onSpeak: (text: string) => void;
+  onSpeak: (text: string, clipId?: string) => void;
   onAnnounce: (msg: string) => void;
   onBackToFilm: () => void;
 }
@@ -63,7 +68,7 @@ export const SparringView: React.FC<SparringViewProps> = ({
     setIsWaitingReply(false);
     setLineCompleted(false);
     setFeedback({ tone: 'idea', text: line.opponentIntro });
-    onSpeak(line.opponentIntro);
+    onSpeak(line.opponentIntro, sparringIntroClipId(line.id));
     onAnnounce(`Started sparring line: ${line.title}`);
   };
 
@@ -80,7 +85,7 @@ export const SparringView: React.FC<SparringViewProps> = ({
     if (!accepted) {
       sfx.playMistake();
       setFeedback({ tone: 'mistake', text: activeStep.mistakeNudge });
-      onSpeak(activeStep.mistakeNudge);
+      onSpeak(activeStep.mistakeNudge, sparringNudgeClipId(activeLine.id, activeStep.id));
       onAnnounce(activeStep.mistakeNudge);
       return;
     }
@@ -99,7 +104,10 @@ export const SparringView: React.FC<SparringViewProps> = ({
       sfx.playSuccess();
       setLineCompleted(true);
       setFeedback({ tone: 'success', text: accepted.coachingPraise });
-      onSpeak(accepted.coachingPraise);
+      onSpeak(
+        accepted.coachingPraise,
+        sparringPraiseClipId(activeLine.id, activeStep.id, accepted.uci)
+      );
       onAnnounce(`Line mastered! ${accepted.coachingPraise}`);
 
       setMasteredIds((prev) => {
@@ -117,7 +125,10 @@ export const SparringView: React.FC<SparringViewProps> = ({
 
     setIsWaitingReply(true);
     setFeedback({ tone: 'success', text: accepted.coachingPraise });
-    onSpeak(accepted.coachingPraise);
+    onSpeak(
+      accepted.coachingPraise,
+      sparringPraiseClipId(activeLine.id, activeStep.id, accepted.uci)
+    );
 
     window.setTimeout(() => {
       const replyChess = new Chess(afterUserFen);
@@ -228,7 +239,7 @@ export const SparringView: React.FC<SparringViewProps> = ({
         <div className="panel-card">
           <h2>Choose Opponent Response</h2>
           <p style={{ margin: '0 0 0.65rem', fontSize: '0.86rem', color: 'var(--muted)' }}>
-            Master all 3 beginner responses to lock the Italian Game into muscle memory ({masteredIds.length}/{lines.length} mastered).
+            Master all {lines.length} Italian Game drills to lock every major reply and trap into muscle memory ({masteredIds.length}/{lines.length} mastered).
           </p>
           <ul className="chapter-list">
             {lines.map((line) => {
@@ -244,6 +255,9 @@ export const SparringView: React.FC<SparringViewProps> = ({
                     <span>
                       <span className="chapter-item-title">{line.title}</span>
                       <span className="chapter-item-sub">{line.description}</span>
+                      <span className="tag-row" style={{ marginTop: '0.28rem' }}>
+                        <span className="tag-pill">{line.difficulty}</span>
+                      </span>
                     </span>
                     {isMastered && (
                       <CheckCircle2

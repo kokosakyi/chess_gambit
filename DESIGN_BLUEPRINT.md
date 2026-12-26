@@ -87,10 +87,10 @@ Cues support an optional `atWord` (matched case-insensitively against words in `
 The `NarratorController` (`src/engine/narrator.ts`) abstracts playback behind one timeline clock:
 
 1. **Prototype Mode (Zero Setup):** Automatically computes word slots across `estimatedDurationSec / playbackRate`, drives `window.speechSynthesis` (selecting a natural English voice) + `requestAnimationFrame` karaoke cursor. Even if speech synthesis is muted or unsupported, captions and timed visual cues run smoothly on the beat clock.
-2. **Studio AI TTS / Human Voiceover Mode (Drop-In Upgrade):**
-   * Run `npm run generate:vo` (`scripts/generate-voiceover.mjs`) with an ElevenLabs or OpenAI/Gemini TTS API key (or align human recordings with WhisperX).
-   * The script writes `public/audio/<lessonId>/<beatId>.mp3` plus `manifest.json` containing `{ audioUrl, durationSec, wordTimings: [{ word, start, end }] }`.
-   * On startup, the player checks for `/audio/<lessonId>/manifest.json` and seamlessly upgrades every beat to studio audio with exact `audio.currentTime` word synchronization.
+2. **Studio Gemini TTS / Human Voiceover Mode (Drop-In Upgrade):**
+   * Run `npm run generate:vo` (`scripts/generate-voiceover.mjs`) with `GEMINI_API_KEY` set (using **Gemini 3.8 Flash TTS** `gemini-3.8-flash-tts` via the Interactions API `/v1beta/interactions`), or align human recordings with WhisperX.
+   * The script writes `public/audio/<lessonId>/<beatId>.wav` plus `manifest.json` containing `{ audioUrl, durationSec, wordTimings: [{ word, startSec, endSec }] }` (e.g., `public/audio/italian-game/manifest.json`).
+   * On startup, the player checks for `/audio/<lessonId>/manifest.json` and seamlessly upgrades every beat to studio audio with `audio.currentTime` word synchronization.
 
 ---
 

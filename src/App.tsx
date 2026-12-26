@@ -14,15 +14,28 @@ import {
   Swords,
 } from 'lucide-react';
 import { ITALIAN_GAME_LESSON } from './data/italianGameLesson';
+import {
+  FAMOUS_ITALIAN_LINES,
+  getOpeningPositionInfo,
+  getSuggestedMovesForPosition,
+  isBookPosition,
+} from './data/openingSuggestions';
 import type {
   ArrowCue,
   AudioManifest,
   GhostMoveCue,
   MistakeFeedback,
   NotationMode,
+  OpeningPreset,
   SquareHighlightCue,
+  SuggestedMove,
 } from './types/lesson';
 import { buildEstimatedWordTimings, resolveActiveBeatVisuals } from './utils/cueTimeline';
+import {
+  checkpointFallbackClipId,
+  checkpointMistakeClipId,
+  checkpointSuccessClipId,
+} from './utils/audioClips';
 import { NarratorController } from './engine/narrator';
 import { sfx } from './engine/sfx';
 import { engineService } from './engine/engineService';
@@ -54,7 +67,7 @@ export function App() {
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>('system');
   const [notationMode, setNotationMode] = useState<NotationMode>('subtle');
-  const [lockFullBoard, setLockFullBoard] = useState(false);
+  const [lockFullBoard, setLockFullBoard] = useState(true);
 
   // Audio & player state
   const [manifest, setManifest] = useState<AudioManifest>({});
@@ -77,6 +90,14 @@ export function App() {
 
   // Sandbox "What if?" interrupt state
   const [sandbox, setSandbox] = useState<SandboxState | null>(null);
+
+  // Opening Atlas-style next-move road suggestions
+  const [showSuggestions, setShowSuggestions] = useState(true);
+  const [hoveredSuggestionUci, setHoveredSuggestionUci] = useState<string | null>(null);
+  const [engineFallbackMoves, setEngineFallbackMoves] = useState<{
+    fen: string;
+    moves: EngineAnalysis['topMoves'];
+  } | null>(null);
 
   // Centralized polite screen-reader announcement
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
@@ -291,7 +312,13 @@ export function App() {
           setMistakeFeedback(null);
           setFallbackMistakeText(null);
           setHintLevel(0);
-          narratorRef.current?.speakOneShot(cp.successVoiceover, speed, voiceMuted);
+          narratorRef.current?.speakOneShot(
+            cp.successVoiceover,
+            speed,
+            voiceMuted,
+            checkpointSuccessClipId(currentBeat.id),
+            manifest
+          );
           setLiveAnnouncement(`Great move! ${cp.successVoiceover}`);
           return;
         }
@@ -303,13 +330,25 @@ export function App() {
           setMistakeFeedback(curated);
           setFallbackMistakeText(null);
           setCheckpointState('mistake');
-          narratorRef.current?.speakOneShot(curated.voiceover, speed, voiceMuted);
+          narratorRef.current?.speakOneShot(
+            curated.voiceover,
+            speed,
+            voiceMuted,
+            checkpointMistakeClipId(currentBeat.id, uci),
+            manifest
+          );
           setLiveAnnouncement(`${curated.headline}. ${curated.voiceover}`);
         } else {
           setMistakeFeedback(null);
           setFallbackMistakeText(cp.fallbackMistakeVoiceover);
           setCheckpointState('mistake');
-          narratorRef.current?.speakOneShot(cp.fallbackMistakeVoiceover, speed, voiceMuted);
+          narratorRef.current?.speakOneShot(
+            cp.fallbackMistakeVoiceover,
+            speed,
+            voiceMuted,
+            checkpointFallbackClipId(currentBeat.id),
+            manifest
+          );
           setLiveAnnouncement(cp.fallbackMistakeVoiceover);
         }
         return;
@@ -343,7 +382,7 @@ export function App() {
         setLiveAnnouncement(`What if analysis: ${result.beginnerLabel}. ${result.explanation}`);
       });
     },
-    [checkpointState, currentBeat.checkpoint, currentBeat.fen, sandbox, speed, voiceMuted]
+    [checkpointState, currentBeat.checkpoint, currentBeat.fen, currentBeat.id, manifest, sandbox, speed, voiceMuted]
   );
 
   // Derive board visuals depending on active mode (Sandbox vs Mistake vs Timeline)
@@ -398,6 +437,81 @@ export function App() {
   const displayEvalLabel = sandbox?.analysis?.beginnerLabel ?? currentBeat.evalLabel;
   const isAtCheckpointLock = Boolean(currentBeat.checkpoint && checkpointState === 'awaiting');
   const isLastBeat = beatIndex === lesson.beats.length - 1;
+
+  // Enrich non-book positions asynchronously with tactical engine candidate moves
+  useEffect(() => {
+    if (isBookPosition(displayFen)) return;
+    if (sandbox?.analysis && sandbox.fenStack[sandbox.fenStack.length - 1] === displayFen) return;
+    if (engineFallbackMoves?.fen === displayFen) return;
+
+    let cancelled = false;
+    void engineService.evaluate(displayFen, 3).then((result) => {
+      if (!cancelled) {
+        setEngineFallbackMoves({ fen: displayFen, moves: result.topMoves });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [displayFen, engineFallbackMoves?.fen, sandbox]);
+
+  const liveSuggestions: SuggestedMove[] = useMemo(() => {
+    const engineMoves =
+      sandbox?.analysis && sandbox.fenStack[sandbox.fenStack.length - 1] === displayFen
+        ? sandbox.analysis.topMoves
+        : engineFallbackMoves?.fen === displayFen
+          ? engineFallbackMoves.moves
+          : undefined;
+    return getSuggestedMovesForPosition(displayFen, engineMoves);
+  }, [displayFen, engineFallbackMoves, sandbox]);
+
+  const positionInfo = useMemo(() => getOpeningPositionInfo(displayFen), [displayFen]);
+
+  const jumpToVariation = useCallback((preset: OpeningPreset) => {
+    narratorRef.current?.pause();
+    setIsPlaying(false);
+    setCheckpointState('idle');
+    setMistakeFeedback(null);
+    setFallbackMistakeText(null);
+    setCheckpointBoardFen(null);
+    setHintLevel(0);
+
+    const chess = new Chess();
+    const stack: string[] = [chess.fen()];
+    let last: { from: string; to: string } | null = null;
+    for (const san of preset.moves) {
+      const played = chess.move(san);
+      if (!played) break;
+      stack.push(chess.fen());
+      last = { from: played.from, to: played.to };
+    }
+
+    const finalFen = stack[stack.length - 1];
+    sfx.playMove();
+    setSandbox({
+      fenStack: stack,
+      lastMove: last,
+      analysis: null,
+      analyzing: true,
+    });
+    setLiveAnnouncement(`Loaded ${preset.title} (${preset.eco}). ${preset.tagline}`);
+
+    void engineService.evaluate(finalFen, 3).then((result) => {
+      setSandbox((curr) =>
+        curr && curr.fenStack[curr.fenStack.length - 1] === finalFen
+          ? { ...curr, analysis: result, analyzing: false }
+          : curr
+      );
+    });
+  }, []);
+
+  // Never spoil unsolved or mistake-state checkpoints with road overlays
+  const activeSuggestions =
+    showSuggestions && !isAtCheckpointLock && checkpointState !== 'mistake'
+      ? liveSuggestions
+      : [];
+  const primarySuggestion = activeSuggestions[0] ?? null;
+  const altSuggestions = activeSuggestions.slice(1);
 
   return (
     <div className="app-shell">
@@ -506,7 +620,9 @@ export function App() {
           <SparringView
             lines={lesson.sparringLines}
             notationMode={notationMode}
-            onSpeak={(text) => narratorRef.current?.speakOneShot(text, speed, voiceMuted)}
+            onSpeak={(text, clipId) =>
+              narratorRef.current?.speakOneShot(text, speed, voiceMuted, clipId, manifest)
+            }
             onAnnounce={setLiveAnnouncement}
             onBackToFilm={() => setAppMode('film')}
           />
@@ -540,12 +656,18 @@ export function App() {
                   highlights={displayHighlights}
                   ghosts={displayGhosts}
                   camera={sandbox ? { quadrant: 'full' } : currentBeat.camera}
-                  lockFullBoard={lockFullBoard}
+                  lockFullBoard={lockFullBoard || !isPlaying}
                   callout={sandbox ? null : activeVisuals.callout}
                   notationMode={notationMode}
                   evalScore={displayEvalScore}
                   evalLabel={displayEvalLabel}
                   onUserMove={handleBoardMove}
+                  suggestions={activeSuggestions}
+                  hoveredSuggestionUci={hoveredSuggestionUci}
+                  onHoverSuggestion={setHoveredSuggestionUci}
+                  onPlaySuggestion={(move) => handleBoardMove(move.from, move.to)}
+                  showSuggestions={showSuggestions}
+                  onToggleSuggestions={() => setShowSuggestions((v) => !v)}
                 />
 
                 <TimelineControls
@@ -764,6 +886,107 @@ export function App() {
                       <Swords size={15} aria-hidden="true" />
                       <span>Launch Guided Sparring</span>
                     </button>
+                  </div>
+                </section>
+              )}
+
+              {/* Opening Atlas-inspired Next-Move Suggestion & Roads Ahead Card */}
+              {!isAtCheckpointLock && checkpointState !== 'mistake' && (primarySuggestion || positionInfo) && (
+                <section className="panel-card atlas-suggest-card" aria-label="Suggested next moves and Italian variations">
+                  {positionInfo && (
+                    <div className="atlas-pos-header">
+                      <span className="atlas-eco-badge">
+                        {positionInfo.eco} · you are on
+                      </span>
+                      <h2 className="atlas-pos-title">{positionInfo.name}</h2>
+                      {positionInfo.movesText && (
+                        <p className="atlas-pos-moves">{positionInfo.movesText}</p>
+                      )}
+                    </div>
+                  )}
+
+                  {primarySuggestion && (
+                    <div className="atlas-primary-box">
+                      <div className="atlas-primary-top">
+                        <div>
+                          <span className="atlas-eyebrow">The atlas suggests</span>
+                          <div className="atlas-primary-move-row">
+                            <strong className="atlas-primary-san">{primarySuggestion.san}</strong>
+                            <span className="atlas-primary-label">{primarySuggestion.label}</span>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          className="atlas-take-btn"
+                          onMouseEnter={() => setHoveredSuggestionUci(primarySuggestion.uci)}
+                          onMouseLeave={() => setHoveredSuggestionUci(null)}
+                          onClick={() => handleBoardMove(primarySuggestion.from, primarySuggestion.to)}
+                        >
+                          Take this road
+                        </button>
+                      </div>
+                      <p className="atlas-primary-desc">{primarySuggestion.explanation}</p>
+                    </div>
+                  )}
+
+                  {altSuggestions.length > 0 && (
+                    <div className="atlas-roads-section">
+                      <h3 className="atlas-roads-heading">
+                        Roads from here ({activeSuggestions.length})
+                      </h3>
+                      <ul className="atlas-road-list">
+                        {altSuggestions.map((move) => {
+                          const isHovered = hoveredSuggestionUci === move.uci;
+                          const pct = Math.round((move.weight ?? 0.5) * 100);
+                          return (
+                            <li key={move.uci}>
+                              <button
+                                type="button"
+                                className={`atlas-road-btn ${isHovered ? 'hovered' : ''}`}
+                                onMouseEnter={() => setHoveredSuggestionUci(move.uci)}
+                                onMouseLeave={() => setHoveredSuggestionUci(null)}
+                                onFocus={() => setHoveredSuggestionUci(move.uci)}
+                                onBlur={() => setHoveredSuggestionUci(null)}
+                                onClick={() => handleBoardMove(move.from, move.to)}
+                              >
+                                <span className="atlas-road-meta">
+                                  <strong className="atlas-road-san">{move.san}</strong>
+                                  <span className="atlas-road-label">{move.label}</span>
+                                </span>
+                                <span className="atlas-road-track" aria-hidden="true">
+                                  <span
+                                    className="atlas-road-fill"
+                                    style={{ width: `${pct}%` }}
+                                  />
+                                </span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
+
+                  <div className="atlas-presets-section">
+                    <h3 className="atlas-roads-heading">Italian variations, one tap</h3>
+                    <div className="atlas-presets-grid">
+                      {FAMOUS_ITALIAN_LINES.map((preset) => {
+                        const isActive =
+                          positionInfo?.eco === preset.eco &&
+                          positionInfo.name.toLowerCase().includes(preset.title.split(' ')[0].toLowerCase());
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            className={`atlas-preset-pill ${isActive ? 'active' : ''}`}
+                            title={preset.tagline}
+                            onClick={() => jumpToVariation(preset)}
+                          >
+                            {preset.title}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </section>
               )}

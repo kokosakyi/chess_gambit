@@ -1,0 +1,7216 @@
+{
+  "hook-1-laser": {
+    "audioUrl": "/audio/italian-game/hook-1-laser.wav",
+    "durationSec": 10.41,
+    "wordTimings": [
+      {
+        "word": "Look",
+        "startSec": 0,
+        "endSec": 0.362
+      },
+      {
+        "word": "closely",
+        "startSec": 0.362,
+        "endSec": 0.996
+      },
+      {
+        "word": "at",
+        "startSec": 0.996,
+        "endSec": 1.177
+      },
+      {
+        "word": "that",
+        "startSec": 1.177,
+        "endSec": 1.539
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.539,
+        "endSec": 2.082
+      },
+      {
+        "word": "on",
+        "startSec": 2.082,
+        "endSec": 2.263
+      },
+      {
+        "word": "c4.",
+        "startSec": 2.263,
+        "endSec": 2.716
+      },
+      {
+        "word": "It",
+        "startSec": 2.716,
+        "endSec": 2.897
+      },
+      {
+        "word": "is",
+        "startSec": 2.897,
+        "endSec": 3.078
+      },
+      {
+        "word": "staring",
+        "startSec": 3.078,
+        "endSec": 3.711
+      },
+      {
+        "word": "straight",
+        "startSec": 3.711,
+        "endSec": 4.436
+      },
+      {
+        "word": "across",
+        "startSec": 4.436,
+        "endSec": 4.979
+      },
+      {
+        "word": "the",
+        "startSec": 4.979,
+        "endSec": 5.25
+      },
+      {
+        "word": "board",
+        "startSec": 5.25,
+        "endSec": 5.703
+      },
+      {
+        "word": "at",
+        "startSec": 5.703,
+        "endSec": 5.884
+      },
+      {
+        "word": "one",
+        "startSec": 5.884,
+        "endSec": 6.155
+      },
+      {
+        "word": "fragile",
+        "startSec": 6.155,
+        "endSec": 6.789
+      },
+      {
+        "word": "square:",
+        "startSec": 6.789,
+        "endSec": 7.604
+      },
+      {
+        "word": "f7,",
+        "startSec": 7.604,
+        "endSec": 8.056
+      },
+      {
+        "word": "guarded",
+        "startSec": 8.056,
+        "endSec": 8.69
+      },
+      {
+        "word": "only",
+        "startSec": 8.69,
+        "endSec": 9.052
+      },
+      {
+        "word": "by",
+        "startSec": 9.052,
+        "endSec": 9.233
+      },
+      {
+        "word": "Black’s",
+        "startSec": 9.233,
+        "endSec": 9.776
+      },
+      {
+        "word": "king.",
+        "startSec": 9.776,
+        "endSec": 10.41
+      }
+    ]
+  },
+  "hook-2-rewind": {
+    "audioUrl": "/audio/italian-game/hook-2-rewind.wav",
+    "durationSec": 9.26,
+    "wordTimings": [
+      {
+        "word": "In",
+        "startSec": 0,
+        "endSec": 0.147
+      },
+      {
+        "word": "just",
+        "startSec": 0.147,
+        "endSec": 0.441
+      },
+      {
+        "word": "three",
+        "startSec": 0.441,
+        "endSec": 0.808
+      },
+      {
+        "word": "moves,",
+        "startSec": 0.808,
+        "endSec": 1.396
+      },
+      {
+        "word": "the",
+        "startSec": 1.396,
+        "endSec": 1.617
+      },
+      {
+        "word": "Italian",
+        "startSec": 1.617,
+        "endSec": 2.131
+      },
+      {
+        "word": "Game",
+        "startSec": 2.131,
+        "endSec": 2.425
+      },
+      {
+        "word": "gets",
+        "startSec": 2.425,
+        "endSec": 2.719
+      },
+      {
+        "word": "your",
+        "startSec": 2.719,
+        "endSec": 3.013
+      },
+      {
+        "word": "pieces",
+        "startSec": 3.013,
+        "endSec": 3.454
+      },
+      {
+        "word": "flying",
+        "startSec": 3.454,
+        "endSec": 3.895
+      },
+      {
+        "word": "into",
+        "startSec": 3.895,
+        "endSec": 4.189
+      },
+      {
+        "word": "battle",
+        "startSec": 4.189,
+        "endSec": 4.63
+      },
+      {
+        "word": "and",
+        "startSec": 4.63,
+        "endSec": 4.85
+      },
+      {
+        "word": "puts",
+        "startSec": 4.85,
+        "endSec": 5.144
+      },
+      {
+        "word": "Black",
+        "startSec": 5.144,
+        "endSec": 5.512
+      },
+      {
+        "word": "on",
+        "startSec": 5.512,
+        "endSec": 5.659
+      },
+      {
+        "word": "edge.",
+        "startSec": 5.659,
+        "endSec": 6.173
+      },
+      {
+        "word": "Let’s",
+        "startSec": 6.173,
+        "endSec": 6.467
+      },
+      {
+        "word": "rewind",
+        "startSec": 6.467,
+        "endSec": 6.908
+      },
+      {
+        "word": "to",
+        "startSec": 6.908,
+        "endSec": 7.055
+      },
+      {
+        "word": "move",
+        "startSec": 7.055,
+        "endSec": 7.349
+      },
+      {
+        "word": "one",
+        "startSec": 7.349,
+        "endSec": 7.57
+      },
+      {
+        "word": "and",
+        "startSec": 7.57,
+        "endSec": 7.79
+      },
+      {
+        "word": "build",
+        "startSec": 7.79,
+        "endSec": 8.158
+      },
+      {
+        "word": "it",
+        "startSec": 8.158,
+        "endSec": 8.305
+      },
+      {
+        "word": "step",
+        "startSec": 8.305,
+        "endSec": 8.599
+      },
+      {
+        "word": "by",
+        "startSec": 8.599,
+        "endSec": 8.746
+      },
+      {
+        "word": "step.",
+        "startSec": 8.746,
+        "endSec": 9.26
+      }
+    ]
+  },
+  "setup-1-e4": {
+    "audioUrl": "/audio/italian-game/setup-1-e4.wav",
+    "durationSec": 8.98,
+    "wordTimings": [
+      {
+        "word": "Start",
+        "startSec": 0,
+        "endSec": 0.343
+      },
+      {
+        "word": "by",
+        "startSec": 0.343,
+        "endSec": 0.48
+      },
+      {
+        "word": "marching",
+        "startSec": 0.48,
+        "endSec": 1.028
+      },
+      {
+        "word": "your",
+        "startSec": 1.028,
+        "endSec": 1.302
+      },
+      {
+        "word": "king’s",
+        "startSec": 1.302,
+        "endSec": 1.645
+      },
+      {
+        "word": "pawn",
+        "startSec": 1.645,
+        "endSec": 1.919
+      },
+      {
+        "word": "two",
+        "startSec": 1.919,
+        "endSec": 2.125
+      },
+      {
+        "word": "squares",
+        "startSec": 2.125,
+        "endSec": 2.605
+      },
+      {
+        "word": "forward.",
+        "startSec": 2.605,
+        "endSec": 3.29
+      },
+      {
+        "word": "One",
+        "startSec": 3.29,
+        "endSec": 3.496
+      },
+      {
+        "word": "move",
+        "startSec": 3.496,
+        "endSec": 3.77
+      },
+      {
+        "word": "claims",
+        "startSec": 3.77,
+        "endSec": 4.182
+      },
+      {
+        "word": "central",
+        "startSec": 4.182,
+        "endSec": 4.661
+      },
+      {
+        "word": "territory",
+        "startSec": 4.661,
+        "endSec": 5.278
+      },
+      {
+        "word": "and",
+        "startSec": 5.278,
+        "endSec": 5.484
+      },
+      {
+        "word": "immediately",
+        "startSec": 5.484,
+        "endSec": 6.238
+      },
+      {
+        "word": "opens",
+        "startSec": 6.238,
+        "endSec": 6.581
+      },
+      {
+        "word": "two",
+        "startSec": 6.581,
+        "endSec": 6.786
+      },
+      {
+        "word": "highways",
+        "startSec": 6.786,
+        "endSec": 7.335
+      },
+      {
+        "word": "for",
+        "startSec": 7.335,
+        "endSec": 7.54
+      },
+      {
+        "word": "your",
+        "startSec": 7.54,
+        "endSec": 7.815
+      },
+      {
+        "word": "queen",
+        "startSec": 7.815,
+        "endSec": 8.157
+      },
+      {
+        "word": "and",
+        "startSec": 8.157,
+        "endSec": 8.363
+      },
+      {
+        "word": "bishop.",
+        "startSec": 8.363,
+        "endSec": 8.98
+      }
+    ]
+  },
+  "setup-2-e5-checkpoint-nf3": {
+    "audioUrl": "/audio/italian-game/setup-2-e5-checkpoint-nf3.wav",
+    "durationSec": 8.31,
+    "wordTimings": [
+      {
+        "word": "Black",
+        "startSec": 0,
+        "endSec": 0.341
+      },
+      {
+        "word": "copies",
+        "startSec": 0.341,
+        "endSec": 0.749
+      },
+      {
+        "word": "you",
+        "startSec": 0.749,
+        "endSec": 0.954
+      },
+      {
+        "word": "to",
+        "startSec": 0.954,
+        "endSec": 1.09
+      },
+      {
+        "word": "fight",
+        "startSec": 1.09,
+        "endSec": 1.43
+      },
+      {
+        "word": "for",
+        "startSec": 1.43,
+        "endSec": 1.635
+      },
+      {
+        "word": "the",
+        "startSec": 1.635,
+        "endSec": 1.839
+      },
+      {
+        "word": "center.",
+        "startSec": 1.839,
+        "endSec": 2.452
+      },
+      {
+        "word": "Your",
+        "startSec": 2.452,
+        "endSec": 2.725
+      },
+      {
+        "word": "turn:",
+        "startSec": 2.725,
+        "endSec": 3.201
+      },
+      {
+        "word": "bring",
+        "startSec": 3.201,
+        "endSec": 3.542
+      },
+      {
+        "word": "out",
+        "startSec": 3.542,
+        "endSec": 3.746
+      },
+      {
+        "word": "a",
+        "startSec": 3.746,
+        "endSec": 3.883
+      },
+      {
+        "word": "knight",
+        "startSec": 3.883,
+        "endSec": 4.291
+      },
+      {
+        "word": "so",
+        "startSec": 4.291,
+        "endSec": 4.427
+      },
+      {
+        "word": "it",
+        "startSec": 4.427,
+        "endSec": 4.564
+      },
+      {
+        "word": "develops",
+        "startSec": 4.564,
+        "endSec": 5.109
+      },
+      {
+        "word": "toward",
+        "startSec": 5.109,
+        "endSec": 5.517
+      },
+      {
+        "word": "the",
+        "startSec": 5.517,
+        "endSec": 5.722
+      },
+      {
+        "word": "middle",
+        "startSec": 5.722,
+        "endSec": 6.13
+      },
+      {
+        "word": "and",
+        "startSec": 6.13,
+        "endSec": 6.335
+      },
+      {
+        "word": "attacks",
+        "startSec": 6.335,
+        "endSec": 6.811
+      },
+      {
+        "word": "Black’s",
+        "startSec": 6.811,
+        "endSec": 7.22
+      },
+      {
+        "word": "pawn",
+        "startSec": 7.22,
+        "endSec": 7.493
+      },
+      {
+        "word": "right",
+        "startSec": 7.493,
+        "endSec": 7.833
+      },
+      {
+        "word": "away.",
+        "startSec": 7.833,
+        "endSec": 8.31
+      }
+    ]
+  },
+  "setup-3-nf3-nc6-checkpoint-bc4": {
+    "audioUrl": "/audio/italian-game/setup-3-nf3-nc6-checkpoint-bc4.wav",
+    "durationSec": 8.14,
+    "wordTimings": [
+      {
+        "word": "Black",
+        "startSec": 0,
+        "endSec": 0.36
+      },
+      {
+        "word": "defends",
+        "startSec": 0.36,
+        "endSec": 0.864
+      },
+      {
+        "word": "the",
+        "startSec": 0.864,
+        "endSec": 1.081
+      },
+      {
+        "word": "pawn",
+        "startSec": 1.081,
+        "endSec": 1.369
+      },
+      {
+        "word": "with",
+        "startSec": 1.369,
+        "endSec": 1.657
+      },
+      {
+        "word": "their",
+        "startSec": 1.657,
+        "endSec": 2.017
+      },
+      {
+        "word": "knight.",
+        "startSec": 2.017,
+        "endSec": 2.665
+      },
+      {
+        "word": "Now",
+        "startSec": 2.665,
+        "endSec": 2.881
+      },
+      {
+        "word": "unleash",
+        "startSec": 2.881,
+        "endSec": 3.386
+      },
+      {
+        "word": "your",
+        "startSec": 3.386,
+        "endSec": 3.674
+      },
+      {
+        "word": "light-squared",
+        "startSec": 3.674,
+        "endSec": 4.538
+      },
+      {
+        "word": "bishop",
+        "startSec": 4.538,
+        "endSec": 4.97
+      },
+      {
+        "word": "onto",
+        "startSec": 4.97,
+        "endSec": 5.259
+      },
+      {
+        "word": "the",
+        "startSec": 5.259,
+        "endSec": 5.475
+      },
+      {
+        "word": "active",
+        "startSec": 5.475,
+        "endSec": 5.907
+      },
+      {
+        "word": "diagonal",
+        "startSec": 5.907,
+        "endSec": 6.483
+      },
+      {
+        "word": "that",
+        "startSec": 6.483,
+        "endSec": 6.771
+      },
+      {
+        "word": "aims",
+        "startSec": 6.771,
+        "endSec": 7.059
+      },
+      {
+        "word": "straight",
+        "startSec": 7.059,
+        "endSec": 7.636
+      },
+      {
+        "word": "at",
+        "startSec": 7.636,
+        "endSec": 7.78
+      },
+      {
+        "word": "f7.",
+        "startSec": 7.78,
+        "endSec": 8.14
+      }
+    ]
+  },
+  "setup-4-italian-reached": {
+    "audioUrl": "/audio/italian-game/setup-4-italian-reached.wav",
+    "durationSec": 11.65,
+    "wordTimings": [
+      {
+        "word": "Look",
+        "startSec": 0,
+        "endSec": 0.326
+      },
+      {
+        "word": "how",
+        "startSec": 0.326,
+        "endSec": 0.57
+      },
+      {
+        "word": "harmonious",
+        "startSec": 0.57,
+        "endSec": 1.385
+      },
+      {
+        "word": "White’s",
+        "startSec": 1.385,
+        "endSec": 1.874
+      },
+      {
+        "word": "pieces",
+        "startSec": 1.874,
+        "endSec": 2.363
+      },
+      {
+        "word": "are.",
+        "startSec": 2.363,
+        "endSec": 2.851
+      },
+      {
+        "word": "Your",
+        "startSec": 2.851,
+        "endSec": 3.177
+      },
+      {
+        "word": "center",
+        "startSec": 3.177,
+        "endSec": 3.666
+      },
+      {
+        "word": "pawn",
+        "startSec": 3.666,
+        "endSec": 3.992
+      },
+      {
+        "word": "holds",
+        "startSec": 3.992,
+        "endSec": 4.399
+      },
+      {
+        "word": "space,",
+        "startSec": 4.399,
+        "endSec": 5.051
+      },
+      {
+        "word": "your",
+        "startSec": 5.051,
+        "endSec": 5.377
+      },
+      {
+        "word": "knight",
+        "startSec": 5.377,
+        "endSec": 5.866
+      },
+      {
+        "word": "watches",
+        "startSec": 5.866,
+        "endSec": 6.436
+      },
+      {
+        "word": "the",
+        "startSec": 6.436,
+        "endSec": 6.68
+      },
+      {
+        "word": "middle,",
+        "startSec": 6.68,
+        "endSec": 7.414
+      },
+      {
+        "word": "your",
+        "startSec": 7.414,
+        "endSec": 7.74
+      },
+      {
+        "word": "bishop",
+        "startSec": 7.74,
+        "endSec": 8.228
+      },
+      {
+        "word": "targets",
+        "startSec": 8.228,
+        "endSec": 8.799
+      },
+      {
+        "word": "f7,",
+        "startSec": 8.799,
+        "endSec": 9.206
+      },
+      {
+        "word": "and",
+        "startSec": 9.206,
+        "endSec": 9.45
+      },
+      {
+        "word": "your",
+        "startSec": 9.45,
+        "endSec": 9.776
+      },
+      {
+        "word": "king",
+        "startSec": 9.776,
+        "endSec": 10.102
+      },
+      {
+        "word": "can",
+        "startSec": 10.102,
+        "endSec": 10.347
+      },
+      {
+        "word": "castle",
+        "startSec": 10.347,
+        "endSec": 10.835
+      },
+      {
+        "word": "anytime.",
+        "startSec": 10.835,
+        "endSec": 11.65
+      }
+    ]
+  },
+  "watchout-1-two-knights-trap": {
+    "audioUrl": "/audio/italian-game/watchout-1-two-knights-trap.wav",
+    "durationSec": 11.12,
+    "wordTimings": [
+      {
+        "word": "Sometimes",
+        "startSec": 0,
+        "endSec": 0.752
+      },
+      {
+        "word": "Black",
+        "startSec": 0.752,
+        "endSec": 1.171
+      },
+      {
+        "word": "counter-attacks",
+        "startSec": 1.171,
+        "endSec": 2.341
+      },
+      {
+        "word": "your",
+        "startSec": 2.341,
+        "endSec": 2.675
+      },
+      {
+        "word": "e4",
+        "startSec": 2.675,
+        "endSec": 2.843
+      },
+      {
+        "word": "pawn",
+        "startSec": 2.843,
+        "endSec": 3.177
+      },
+      {
+        "word": "right",
+        "startSec": 3.177,
+        "endSec": 3.595
+      },
+      {
+        "word": "away",
+        "startSec": 3.595,
+        "endSec": 3.93
+      },
+      {
+        "word": "with",
+        "startSec": 3.93,
+        "endSec": 4.264
+      },
+      {
+        "word": "Nf6.",
+        "startSec": 4.264,
+        "endSec": 4.766
+      },
+      {
+        "word": "Do",
+        "startSec": 4.766,
+        "endSec": 4.933
+      },
+      {
+        "word": "not",
+        "startSec": 4.933,
+        "endSec": 5.184
+      },
+      {
+        "word": "panic—and",
+        "startSec": 5.184,
+        "endSec": 5.853
+      },
+      {
+        "word": "do",
+        "startSec": 5.853,
+        "endSec": 6.02
+      },
+      {
+        "word": "not",
+        "startSec": 6.02,
+        "endSec": 6.271
+      },
+      {
+        "word": "blindly",
+        "startSec": 6.271,
+        "endSec": 6.856
+      },
+      {
+        "word": "grab",
+        "startSec": 6.856,
+        "endSec": 7.19
+      },
+      {
+        "word": "on",
+        "startSec": 7.19,
+        "endSec": 7.358
+      },
+      {
+        "word": "e5",
+        "startSec": 7.358,
+        "endSec": 7.525
+      },
+      {
+        "word": "if",
+        "startSec": 7.525,
+        "endSec": 7.692
+      },
+      {
+        "word": "the",
+        "startSec": 7.692,
+        "endSec": 7.943
+      },
+      {
+        "word": "knight",
+        "startSec": 7.943,
+        "endSec": 8.445
+      },
+      {
+        "word": "is",
+        "startSec": 8.445,
+        "endSec": 8.612
+      },
+      {
+        "word": "defended,",
+        "startSec": 8.612,
+        "endSec": 9.531
+      },
+      {
+        "word": "or",
+        "startSec": 9.531,
+        "endSec": 9.699
+      },
+      {
+        "word": "play",
+        "startSec": 9.699,
+        "endSec": 10.033
+      },
+      {
+        "word": "carelessly!",
+        "startSec": 10.033,
+        "endSec": 11.12
+      }
+    ]
+  },
+  "watchout-2-fried-liver-preview": {
+    "audioUrl": "/audio/italian-game/watchout-2-fried-liver-preview.wav",
+    "durationSec": 13.06,
+    "wordTimings": [
+      {
+        "word": "Against",
+        "startSec": 0,
+        "endSec": 0.648
+      },
+      {
+        "word": "Nf6,",
+        "startSec": 0.648,
+        "endSec": 1.204
+      },
+      {
+        "word": "aggressive",
+        "startSec": 1.204,
+        "endSec": 2.13
+      },
+      {
+        "word": "players",
+        "startSec": 2.13,
+        "endSec": 2.779
+      },
+      {
+        "word": "even",
+        "startSec": 2.779,
+        "endSec": 3.149
+      },
+      {
+        "word": "jump",
+        "startSec": 3.149,
+        "endSec": 3.52
+      },
+      {
+        "word": "the",
+        "startSec": 3.52,
+        "endSec": 3.798
+      },
+      {
+        "word": "knight",
+        "startSec": 3.798,
+        "endSec": 4.353
+      },
+      {
+        "word": "to",
+        "startSec": 4.353,
+        "endSec": 4.539
+      },
+      {
+        "word": "g5,",
+        "startSec": 4.539,
+        "endSec": 5.002
+      },
+      {
+        "word": "teaming",
+        "startSec": 5.002,
+        "endSec": 5.65
+      },
+      {
+        "word": "up",
+        "startSec": 5.65,
+        "endSec": 5.835
+      },
+      {
+        "word": "with",
+        "startSec": 5.835,
+        "endSec": 6.206
+      },
+      {
+        "word": "the",
+        "startSec": 6.206,
+        "endSec": 6.484
+      },
+      {
+        "word": "bishop",
+        "startSec": 6.484,
+        "endSec": 7.039
+      },
+      {
+        "word": "to",
+        "startSec": 7.039,
+        "endSec": 7.225
+      },
+      {
+        "word": "attack",
+        "startSec": 7.225,
+        "endSec": 7.78
+      },
+      {
+        "word": "f7",
+        "startSec": 7.78,
+        "endSec": 7.966
+      },
+      {
+        "word": "twice!",
+        "startSec": 7.966,
+        "endSec": 8.707
+      },
+      {
+        "word": "If",
+        "startSec": 8.707,
+        "endSec": 8.892
+      },
+      {
+        "word": "Black",
+        "startSec": 8.892,
+        "endSec": 9.355
+      },
+      {
+        "word": "ignores",
+        "startSec": 9.355,
+        "endSec": 10.003
+      },
+      {
+        "word": "it,",
+        "startSec": 10.003,
+        "endSec": 10.467
+      },
+      {
+        "word": "Nxf7",
+        "startSec": 10.467,
+        "endSec": 10.837
+      },
+      {
+        "word": "wins",
+        "startSec": 10.837,
+        "endSec": 11.208
+      },
+      {
+        "word": "material",
+        "startSec": 11.208,
+        "endSec": 11.949
+      },
+      {
+        "word": "on",
+        "startSec": 11.949,
+        "endSec": 12.134
+      },
+      {
+        "word": "the",
+        "startSec": 12.134,
+        "endSec": 12.412
+      },
+      {
+        "word": "spot.",
+        "startSec": 12.412,
+        "endSec": 13.06
+      }
+    ]
+  },
+  "watchout-3-bc5-checkpoint-c3": {
+    "audioUrl": "/audio/italian-game/watchout-3-bc5-checkpoint-c3.wav",
+    "durationSec": 13.37,
+    "wordTimings": [
+      {
+        "word": "More",
+        "startSec": 0,
+        "endSec": 0.405
+      },
+      {
+        "word": "often,",
+        "startSec": 0.405,
+        "endSec": 1.215
+      },
+      {
+        "word": "beginners",
+        "startSec": 1.215,
+        "endSec": 2.127
+      },
+      {
+        "word": "mirror",
+        "startSec": 2.127,
+        "endSec": 2.735
+      },
+      {
+        "word": "you",
+        "startSec": 2.735,
+        "endSec": 3.039
+      },
+      {
+        "word": "with",
+        "startSec": 3.039,
+        "endSec": 3.444
+      },
+      {
+        "word": "Bc5.",
+        "startSec": 3.444,
+        "endSec": 4.052
+      },
+      {
+        "word": "Now",
+        "startSec": 4.052,
+        "endSec": 4.355
+      },
+      {
+        "word": "comes",
+        "startSec": 4.355,
+        "endSec": 4.862
+      },
+      {
+        "word": "the",
+        "startSec": 4.862,
+        "endSec": 5.166
+      },
+      {
+        "word": "big",
+        "startSec": 5.166,
+        "endSec": 5.47
+      },
+      {
+        "word": "Italian",
+        "startSec": 5.47,
+        "endSec": 6.179
+      },
+      {
+        "word": "plan:",
+        "startSec": 6.179,
+        "endSec": 6.888
+      },
+      {
+        "word": "prepare",
+        "startSec": 6.888,
+        "endSec": 7.597
+      },
+      {
+        "word": "to",
+        "startSec": 7.597,
+        "endSec": 7.799
+      },
+      {
+        "word": "slam",
+        "startSec": 7.799,
+        "endSec": 8.204
+      },
+      {
+        "word": "d4",
+        "startSec": 8.204,
+        "endSec": 8.407
+      },
+      {
+        "word": "into",
+        "startSec": 8.407,
+        "endSec": 8.812
+      },
+      {
+        "word": "the",
+        "startSec": 8.812,
+        "endSec": 9.116
+      },
+      {
+        "word": "center",
+        "startSec": 9.116,
+        "endSec": 9.724
+      },
+      {
+        "word": "with",
+        "startSec": 9.724,
+        "endSec": 10.129
+      },
+      {
+        "word": "tempo!",
+        "startSec": 10.129,
+        "endSec": 10.939
+      },
+      {
+        "word": "Which",
+        "startSec": 10.939,
+        "endSec": 11.446
+      },
+      {
+        "word": "pawn",
+        "startSec": 11.446,
+        "endSec": 11.851
+      },
+      {
+        "word": "move",
+        "startSec": 11.851,
+        "endSec": 12.256
+      },
+      {
+        "word": "sets",
+        "startSec": 12.256,
+        "endSec": 12.661
+      },
+      {
+        "word": "up",
+        "startSec": 12.661,
+        "endSec": 12.864
+      },
+      {
+        "word": "d4?",
+        "startSec": 12.864,
+        "endSec": 13.37
+      }
+    ]
+  },
+  "watchout-4-c3-d4-strike": {
+    "audioUrl": "/audio/italian-game/watchout-4-c3-d4-strike.wav",
+    "durationSec": 10.81,
+    "wordTimings": [
+      {
+        "word": "After",
+        "startSec": 0,
+        "endSec": 0.462
+      },
+      {
+        "word": "you",
+        "startSec": 0.462,
+        "endSec": 0.739
+      },
+      {
+        "word": "play",
+        "startSec": 0.739,
+        "endSec": 1.109
+      },
+      {
+        "word": "c3",
+        "startSec": 1.109,
+        "endSec": 1.294
+      },
+      {
+        "word": "and",
+        "startSec": 1.294,
+        "endSec": 1.571
+      },
+      {
+        "word": "Black",
+        "startSec": 1.571,
+        "endSec": 2.033
+      },
+      {
+        "word": "brings",
+        "startSec": 2.033,
+        "endSec": 2.587
+      },
+      {
+        "word": "out",
+        "startSec": 2.587,
+        "endSec": 2.864
+      },
+      {
+        "word": "their",
+        "startSec": 2.864,
+        "endSec": 3.326
+      },
+      {
+        "word": "knight,",
+        "startSec": 3.326,
+        "endSec": 4.158
+      },
+      {
+        "word": "you",
+        "startSec": 4.158,
+        "endSec": 4.435
+      },
+      {
+        "word": "immediately",
+        "startSec": 4.435,
+        "endSec": 5.451
+      },
+      {
+        "word": "strike",
+        "startSec": 5.451,
+        "endSec": 6.006
+      },
+      {
+        "word": "with",
+        "startSec": 6.006,
+        "endSec": 6.375
+      },
+      {
+        "word": "d4,",
+        "startSec": 6.375,
+        "endSec": 6.837
+      },
+      {
+        "word": "attacking",
+        "startSec": 6.837,
+        "endSec": 7.669
+      },
+      {
+        "word": "both",
+        "startSec": 7.669,
+        "endSec": 8.038
+      },
+      {
+        "word": "the",
+        "startSec": 8.038,
+        "endSec": 8.315
+      },
+      {
+        "word": "pawn",
+        "startSec": 8.315,
+        "endSec": 8.685
+      },
+      {
+        "word": "on",
+        "startSec": 8.685,
+        "endSec": 8.87
+      },
+      {
+        "word": "e5",
+        "startSec": 8.87,
+        "endSec": 9.055
+      },
+      {
+        "word": "and",
+        "startSec": 9.055,
+        "endSec": 9.332
+      },
+      {
+        "word": "the",
+        "startSec": 9.332,
+        "endSec": 9.609
+      },
+      {
+        "word": "bishop",
+        "startSec": 9.609,
+        "endSec": 10.163
+      },
+      {
+        "word": "on",
+        "startSec": 10.163,
+        "endSec": 10.348
+      },
+      {
+        "word": "c5!",
+        "startSec": 10.348,
+        "endSec": 10.81
+      }
+    ]
+  },
+  "watchout-5-center-payoff": {
+    "audioUrl": "/audio/italian-game/watchout-5-center-payoff.wav",
+    "durationSec": 10.64,
+    "wordTimings": [
+      {
+        "word": "When",
+        "startSec": 0,
+        "endSec": 0.315
+      },
+      {
+        "word": "Black",
+        "startSec": 0.315,
+        "endSec": 0.709
+      },
+      {
+        "word": "captures",
+        "startSec": 0.709,
+        "endSec": 1.34
+      },
+      {
+        "word": "on",
+        "startSec": 1.34,
+        "endSec": 1.497
+      },
+      {
+        "word": "d4",
+        "startSec": 1.497,
+        "endSec": 1.655
+      },
+      {
+        "word": "and",
+        "startSec": 1.655,
+        "endSec": 1.892
+      },
+      {
+        "word": "you",
+        "startSec": 1.892,
+        "endSec": 2.128
+      },
+      {
+        "word": "take",
+        "startSec": 2.128,
+        "endSec": 2.443
+      },
+      {
+        "word": "back",
+        "startSec": 2.443,
+        "endSec": 2.759
+      },
+      {
+        "word": "with",
+        "startSec": 2.759,
+        "endSec": 3.074
+      },
+      {
+        "word": "the",
+        "startSec": 3.074,
+        "endSec": 3.31
+      },
+      {
+        "word": "c-pawn,",
+        "startSec": 3.31,
+        "endSec": 3.941
+      },
+      {
+        "word": "look",
+        "startSec": 3.941,
+        "endSec": 4.256
+      },
+      {
+        "word": "at",
+        "startSec": 4.256,
+        "endSec": 4.414
+      },
+      {
+        "word": "your",
+        "startSec": 4.414,
+        "endSec": 4.729
+      },
+      {
+        "word": "reward:",
+        "startSec": 4.729,
+        "endSec": 5.438
+      },
+      {
+        "word": "two",
+        "startSec": 5.438,
+        "endSec": 5.675
+      },
+      {
+        "word": "proud",
+        "startSec": 5.675,
+        "endSec": 6.069
+      },
+      {
+        "word": "pawns",
+        "startSec": 6.069,
+        "endSec": 6.463
+      },
+      {
+        "word": "side",
+        "startSec": 6.463,
+        "endSec": 6.778
+      },
+      {
+        "word": "by",
+        "startSec": 6.778,
+        "endSec": 6.936
+      },
+      {
+        "word": "side",
+        "startSec": 6.936,
+        "endSec": 7.251
+      },
+      {
+        "word": "in",
+        "startSec": 7.251,
+        "endSec": 7.409
+      },
+      {
+        "word": "the",
+        "startSec": 7.409,
+        "endSec": 7.645
+      },
+      {
+        "word": "center,",
+        "startSec": 7.645,
+        "endSec": 8.354
+      },
+      {
+        "word": "and",
+        "startSec": 8.354,
+        "endSec": 8.591
+      },
+      {
+        "word": "Black’s",
+        "startSec": 8.591,
+        "endSec": 9.064
+      },
+      {
+        "word": "bishop",
+        "startSec": 9.064,
+        "endSec": 9.537
+      },
+      {
+        "word": "must",
+        "startSec": 9.537,
+        "endSec": 9.852
+      },
+      {
+        "word": "run",
+        "startSec": 9.852,
+        "endSec": 10.088
+      },
+      {
+        "word": "away!",
+        "startSec": 10.088,
+        "endSec": 10.64
+      }
+    ]
+  },
+  "act4-recap": {
+    "audioUrl": "/audio/italian-game/act4-recap.wav",
+    "durationSec": 14.47,
+    "wordTimings": [
+      {
+        "word": "You",
+        "startSec": 0,
+        "endSec": 0.304
+      },
+      {
+        "word": "now",
+        "startSec": 0.304,
+        "endSec": 0.607
+      },
+      {
+        "word": "know",
+        "startSec": 0.607,
+        "endSec": 1.012
+      },
+      {
+        "word": "the",
+        "startSec": 1.012,
+        "endSec": 1.315
+      },
+      {
+        "word": "Italian",
+        "startSec": 1.315,
+        "endSec": 2.024
+      },
+      {
+        "word": "Game",
+        "startSec": 2.024,
+        "endSec": 2.429
+      },
+      {
+        "word": "inside",
+        "startSec": 2.429,
+        "endSec": 3.036
+      },
+      {
+        "word": "out:",
+        "startSec": 3.036,
+        "endSec": 3.643
+      },
+      {
+        "word": "claim",
+        "startSec": 3.643,
+        "endSec": 4.149
+      },
+      {
+        "word": "e4,",
+        "startSec": 4.149,
+        "endSec": 4.655
+      },
+      {
+        "word": "attack",
+        "startSec": 4.655,
+        "endSec": 5.262
+      },
+      {
+        "word": "with",
+        "startSec": 5.262,
+        "endSec": 5.667
+      },
+      {
+        "word": "Nf3,",
+        "startSec": 5.667,
+        "endSec": 6.274
+      },
+      {
+        "word": "aim",
+        "startSec": 6.274,
+        "endSec": 6.577
+      },
+      {
+        "word": "Bc4",
+        "startSec": 6.577,
+        "endSec": 6.881
+      },
+      {
+        "word": "at",
+        "startSec": 6.881,
+        "endSec": 7.083
+      },
+      {
+        "word": "f7,",
+        "startSec": 7.083,
+        "endSec": 7.589
+      },
+      {
+        "word": "and",
+        "startSec": 7.589,
+        "endSec": 7.893
+      },
+      {
+        "word": "strike",
+        "startSec": 7.893,
+        "endSec": 8.5
+      },
+      {
+        "word": "with",
+        "startSec": 8.5,
+        "endSec": 8.905
+      },
+      {
+        "word": "c3",
+        "startSec": 8.905,
+        "endSec": 9.107
+      },
+      {
+        "word": "and",
+        "startSec": 9.107,
+        "endSec": 9.411
+      },
+      {
+        "word": "d4.",
+        "startSec": 9.411,
+        "endSec": 9.917
+      },
+      {
+        "word": "Ready",
+        "startSec": 9.917,
+        "endSec": 10.422
+      },
+      {
+        "word": "to",
+        "startSec": 10.422,
+        "endSec": 10.625
+      },
+      {
+        "word": "test",
+        "startSec": 10.625,
+        "endSec": 11.03
+      },
+      {
+        "word": "it",
+        "startSec": 11.03,
+        "endSec": 11.232
+      },
+      {
+        "word": "live?",
+        "startSec": 11.232,
+        "endSec": 11.94
+      },
+      {
+        "word": "Jump",
+        "startSec": 11.94,
+        "endSec": 12.345
+      },
+      {
+        "word": "into",
+        "startSec": 12.345,
+        "endSec": 12.75
+      },
+      {
+        "word": "Guided",
+        "startSec": 12.75,
+        "endSec": 13.357
+      },
+      {
+        "word": "Sparring!",
+        "startSec": 13.357,
+        "endSec": 14.47
+      }
+    ]
+  },
+  "cp-setup-2-e5-checkpoint-nf3-success": {
+    "audioUrl": "/audio/italian-game/cp-setup-2-e5-checkpoint-nf3-success.wav",
+    "durationSec": 7.99,
+    "wordTimings": [
+      {
+        "word": "Nice!",
+        "startSec": 0,
+        "endSec": 0.528
+      },
+      {
+        "word": "Your",
+        "startSec": 0.528,
+        "endSec": 0.829
+      },
+      {
+        "word": "knight",
+        "startSec": 0.829,
+        "endSec": 1.281
+      },
+      {
+        "word": "leaps",
+        "startSec": 1.281,
+        "endSec": 1.658
+      },
+      {
+        "word": "into",
+        "startSec": 1.658,
+        "endSec": 1.96
+      },
+      {
+        "word": "the",
+        "startSec": 1.96,
+        "endSec": 2.186
+      },
+      {
+        "word": "action,",
+        "startSec": 2.186,
+        "endSec": 2.864
+      },
+      {
+        "word": "grabs",
+        "startSec": 2.864,
+        "endSec": 3.241
+      },
+      {
+        "word": "central",
+        "startSec": 3.241,
+        "endSec": 3.769
+      },
+      {
+        "word": "control,",
+        "startSec": 3.769,
+        "endSec": 4.523
+      },
+      {
+        "word": "and",
+        "startSec": 4.523,
+        "endSec": 4.749
+      },
+      {
+        "word": "forces",
+        "startSec": 4.749,
+        "endSec": 5.201
+      },
+      {
+        "word": "Black",
+        "startSec": 5.201,
+        "endSec": 5.578
+      },
+      {
+        "word": "to",
+        "startSec": 5.578,
+        "endSec": 5.729
+      },
+      {
+        "word": "defend",
+        "startSec": 5.729,
+        "endSec": 6.181
+      },
+      {
+        "word": "that",
+        "startSec": 6.181,
+        "endSec": 6.482
+      },
+      {
+        "word": "e5",
+        "startSec": 6.482,
+        "endSec": 6.633
+      },
+      {
+        "word": "pawn",
+        "startSec": 6.633,
+        "endSec": 6.935
+      },
+      {
+        "word": "immediately.",
+        "startSec": 6.935,
+        "endSec": 7.99
+      }
+    ]
+  },
+  "cp-setup-2-e5-checkpoint-nf3-mistake-d1h5": {
+    "audioUrl": "/audio/italian-game/cp-setup-2-e5-checkpoint-nf3-mistake-d1h5.wav",
+    "durationSec": 12.17,
+    "wordTimings": [
+      {
+        "word": "Bringing",
+        "startSec": 0,
+        "endSec": 0.671
+      },
+      {
+        "word": "the",
+        "startSec": 0.671,
+        "endSec": 0.923
+      },
+      {
+        "word": "queen",
+        "startSec": 0.923,
+        "endSec": 1.343
+      },
+      {
+        "word": "out",
+        "startSec": 1.343,
+        "endSec": 1.595
+      },
+      {
+        "word": "on",
+        "startSec": 1.595,
+        "endSec": 1.763
+      },
+      {
+        "word": "move",
+        "startSec": 1.763,
+        "endSec": 2.098
+      },
+      {
+        "word": "two",
+        "startSec": 2.098,
+        "endSec": 2.35
+      },
+      {
+        "word": "is",
+        "startSec": 2.35,
+        "endSec": 2.518
+      },
+      {
+        "word": "a",
+        "startSec": 2.518,
+        "endSec": 2.686
+      },
+      {
+        "word": "classic",
+        "startSec": 2.686,
+        "endSec": 3.273
+      },
+      {
+        "word": "beginner",
+        "startSec": 3.273,
+        "endSec": 3.945
+      },
+      {
+        "word": "trap.",
+        "startSec": 3.945,
+        "endSec": 4.532
+      },
+      {
+        "word": "After",
+        "startSec": 4.532,
+        "endSec": 4.952
+      },
+      {
+        "word": "g6,",
+        "startSec": 4.952,
+        "endSec": 5.372
+      },
+      {
+        "word": "your",
+        "startSec": 5.372,
+        "endSec": 5.707
+      },
+      {
+        "word": "queen",
+        "startSec": 5.707,
+        "endSec": 6.127
+      },
+      {
+        "word": "gets",
+        "startSec": 6.127,
+        "endSec": 6.463
+      },
+      {
+        "word": "chased",
+        "startSec": 6.463,
+        "endSec": 6.966
+      },
+      {
+        "word": "around",
+        "startSec": 6.966,
+        "endSec": 7.47
+      },
+      {
+        "word": "while",
+        "startSec": 7.47,
+        "endSec": 7.89
+      },
+      {
+        "word": "Black",
+        "startSec": 7.89,
+        "endSec": 8.309
+      },
+      {
+        "word": "develops",
+        "startSec": 8.309,
+        "endSec": 8.981
+      },
+      {
+        "word": "for",
+        "startSec": 8.981,
+        "endSec": 9.232
+      },
+      {
+        "word": "free.",
+        "startSec": 9.232,
+        "endSec": 9.82
+      },
+      {
+        "word": "Let’s",
+        "startSec": 9.82,
+        "endSec": 10.156
+      },
+      {
+        "word": "develop",
+        "startSec": 10.156,
+        "endSec": 10.743
+      },
+      {
+        "word": "the",
+        "startSec": 10.743,
+        "endSec": 10.995
+      },
+      {
+        "word": "knight",
+        "startSec": 10.995,
+        "endSec": 11.499
+      },
+      {
+        "word": "first!",
+        "startSec": 11.499,
+        "endSec": 12.17
+      }
+    ]
+  },
+  "cp-setup-2-e5-checkpoint-nf3-mistake-f1c4": {
+    "audioUrl": "/audio/italian-game/cp-setup-2-e5-checkpoint-nf3-mistake-f1c4.wav",
+    "durationSec": 9.89,
+    "wordTimings": [
+      {
+        "word": "We",
+        "startSec": 0,
+        "endSec": 0.175
+      },
+      {
+        "word": "definitely",
+        "startSec": 0.175,
+        "endSec": 1.05
+      },
+      {
+        "word": "want",
+        "startSec": 1.05,
+        "endSec": 1.4
+      },
+      {
+        "word": "the",
+        "startSec": 1.4,
+        "endSec": 1.663
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.663,
+        "endSec": 2.188
+      },
+      {
+        "word": "on",
+        "startSec": 2.188,
+        "endSec": 2.363
+      },
+      {
+        "word": "c4",
+        "startSec": 2.363,
+        "endSec": 2.538
+      },
+      {
+        "word": "soon!",
+        "startSec": 2.538,
+        "endSec": 3.151
+      },
+      {
+        "word": "Developing",
+        "startSec": 3.151,
+        "endSec": 4.026
+      },
+      {
+        "word": "the",
+        "startSec": 4.026,
+        "endSec": 4.289
+      },
+      {
+        "word": "knight",
+        "startSec": 4.289,
+        "endSec": 4.814
+      },
+      {
+        "word": "first",
+        "startSec": 4.814,
+        "endSec": 5.251
+      },
+      {
+        "word": "is",
+        "startSec": 5.251,
+        "endSec": 5.426
+      },
+      {
+        "word": "even",
+        "startSec": 5.426,
+        "endSec": 5.776
+      },
+      {
+        "word": "sharper",
+        "startSec": 5.776,
+        "endSec": 6.389
+      },
+      {
+        "word": "because",
+        "startSec": 6.389,
+        "endSec": 7.002
+      },
+      {
+        "word": "it",
+        "startSec": 7.002,
+        "endSec": 7.177
+      },
+      {
+        "word": "creates",
+        "startSec": 7.177,
+        "endSec": 7.789
+      },
+      {
+        "word": "an",
+        "startSec": 7.789,
+        "endSec": 7.965
+      },
+      {
+        "word": "immediate",
+        "startSec": 7.965,
+        "endSec": 8.752
+      },
+      {
+        "word": "threat",
+        "startSec": 8.752,
+        "endSec": 9.277
+      },
+      {
+        "word": "on",
+        "startSec": 9.277,
+        "endSec": 9.452
+      },
+      {
+        "word": "e5.",
+        "startSec": 9.452,
+        "endSec": 9.89
+      }
+    ]
+  },
+  "cp-setup-2-e5-checkpoint-nf3-mistake-d2d4": {
+    "audioUrl": "/audio/italian-game/cp-setup-2-e5-checkpoint-nf3-mistake-d2d4.wav",
+    "durationSec": 10.15,
+    "wordTimings": [
+      {
+        "word": "Pushing",
+        "startSec": 0,
+        "endSec": 0.602
+      },
+      {
+        "word": "d4",
+        "startSec": 0.602,
+        "endSec": 0.774
+      },
+      {
+        "word": "opens",
+        "startSec": 0.774,
+        "endSec": 1.204
+      },
+      {
+        "word": "the",
+        "startSec": 1.204,
+        "endSec": 1.462
+      },
+      {
+        "word": "board",
+        "startSec": 1.462,
+        "endSec": 1.892
+      },
+      {
+        "word": "early,",
+        "startSec": 1.892,
+        "endSec": 2.581
+      },
+      {
+        "word": "but",
+        "startSec": 2.581,
+        "endSec": 2.839
+      },
+      {
+        "word": "your",
+        "startSec": 2.839,
+        "endSec": 3.183
+      },
+      {
+        "word": "queen",
+        "startSec": 3.183,
+        "endSec": 3.613
+      },
+      {
+        "word": "will",
+        "startSec": 3.613,
+        "endSec": 3.957
+      },
+      {
+        "word": "have",
+        "startSec": 3.957,
+        "endSec": 4.301
+      },
+      {
+        "word": "to",
+        "startSec": 4.301,
+        "endSec": 4.473
+      },
+      {
+        "word": "recapture",
+        "startSec": 4.473,
+        "endSec": 5.247
+      },
+      {
+        "word": "on",
+        "startSec": 5.247,
+        "endSec": 5.419
+      },
+      {
+        "word": "d4",
+        "startSec": 5.419,
+        "endSec": 5.591
+      },
+      {
+        "word": "and",
+        "startSec": 5.591,
+        "endSec": 5.849
+      },
+      {
+        "word": "lose",
+        "startSec": 5.849,
+        "endSec": 6.193
+      },
+      {
+        "word": "time.",
+        "startSec": 6.193,
+        "endSec": 6.795
+      },
+      {
+        "word": "Keep",
+        "startSec": 6.795,
+        "endSec": 7.139
+      },
+      {
+        "word": "it",
+        "startSec": 7.139,
+        "endSec": 7.311
+      },
+      {
+        "word": "clean",
+        "startSec": 7.311,
+        "endSec": 7.742
+      },
+      {
+        "word": "and",
+        "startSec": 7.742,
+        "endSec": 8
+      },
+      {
+        "word": "bring",
+        "startSec": 8,
+        "endSec": 8.43
+      },
+      {
+        "word": "out",
+        "startSec": 8.43,
+        "endSec": 8.688
+      },
+      {
+        "word": "your",
+        "startSec": 8.688,
+        "endSec": 9.032
+      },
+      {
+        "word": "knight",
+        "startSec": 9.032,
+        "endSec": 9.548
+      },
+      {
+        "word": "to",
+        "startSec": 9.548,
+        "endSec": 9.72
+      },
+      {
+        "word": "f3.",
+        "startSec": 9.72,
+        "endSec": 10.15
+      }
+    ]
+  },
+  "cp-setup-2-e5-checkpoint-nf3-fallback": {
+    "audioUrl": "/audio/italian-game/cp-setup-2-e5-checkpoint-nf3-fallback.wav",
+    "durationSec": 8.18,
+    "wordTimings": [
+      {
+        "word": "Good",
+        "startSec": 0,
+        "endSec": 0.331
+      },
+      {
+        "word": "try,",
+        "startSec": 0.331,
+        "endSec": 0.826
+      },
+      {
+        "word": "though",
+        "startSec": 0.826,
+        "endSec": 1.322
+      },
+      {
+        "word": "our",
+        "startSec": 1.322,
+        "endSec": 1.57
+      },
+      {
+        "word": "rule",
+        "startSec": 1.57,
+        "endSec": 1.9
+      },
+      {
+        "word": "here",
+        "startSec": 1.9,
+        "endSec": 2.231
+      },
+      {
+        "word": "is:",
+        "startSec": 2.231,
+        "endSec": 2.644
+      },
+      {
+        "word": "develop",
+        "startSec": 2.644,
+        "endSec": 3.222
+      },
+      {
+        "word": "a",
+        "startSec": 3.222,
+        "endSec": 3.388
+      },
+      {
+        "word": "piece",
+        "startSec": 3.388,
+        "endSec": 3.801
+      },
+      {
+        "word": "toward",
+        "startSec": 3.801,
+        "endSec": 4.297
+      },
+      {
+        "word": "the",
+        "startSec": 4.297,
+        "endSec": 4.544
+      },
+      {
+        "word": "center",
+        "startSec": 4.544,
+        "endSec": 5.04
+      },
+      {
+        "word": "with",
+        "startSec": 5.04,
+        "endSec": 5.371
+      },
+      {
+        "word": "a",
+        "startSec": 5.371,
+        "endSec": 5.536
+      },
+      {
+        "word": "threat.",
+        "startSec": 5.536,
+        "endSec": 6.28
+      },
+      {
+        "word": "Look",
+        "startSec": 6.28,
+        "endSec": 6.61
+      },
+      {
+        "word": "at",
+        "startSec": 6.61,
+        "endSec": 6.775
+      },
+      {
+        "word": "your",
+        "startSec": 6.775,
+        "endSec": 7.106
+      },
+      {
+        "word": "knight",
+        "startSec": 7.106,
+        "endSec": 7.602
+      },
+      {
+        "word": "on",
+        "startSec": 7.602,
+        "endSec": 7.767
+      },
+      {
+        "word": "g1.",
+        "startSec": 7.767,
+        "endSec": 8.18
+      }
+    ]
+  },
+  "cp-setup-3-nf3-nc6-checkpoint-bc4-success": {
+    "audioUrl": "/audio/italian-game/cp-setup-3-nf3-nc6-checkpoint-bc4-success.wav",
+    "durationSec": 8.42,
+    "wordTimings": [
+      {
+        "word": "Boom—the",
+        "startSec": 0,
+        "endSec": 0.546
+      },
+      {
+        "word": "Italian",
+        "startSec": 0.546,
+        "endSec": 1.091
+      },
+      {
+        "word": "Game!",
+        "startSec": 1.091,
+        "endSec": 1.637
+      },
+      {
+        "word": "Your",
+        "startSec": 1.637,
+        "endSec": 1.949
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.949,
+        "endSec": 2.417
+      },
+      {
+        "word": "slices",
+        "startSec": 2.417,
+        "endSec": 2.885
+      },
+      {
+        "word": "across",
+        "startSec": 2.885,
+        "endSec": 3.352
+      },
+      {
+        "word": "the",
+        "startSec": 3.352,
+        "endSec": 3.586
+      },
+      {
+        "word": "board",
+        "startSec": 3.586,
+        "endSec": 3.976
+      },
+      {
+        "word": "toward",
+        "startSec": 3.976,
+        "endSec": 4.444
+      },
+      {
+        "word": "f7,",
+        "startSec": 4.444,
+        "endSec": 4.834
+      },
+      {
+        "word": "and",
+        "startSec": 4.834,
+        "endSec": 5.068
+      },
+      {
+        "word": "you",
+        "startSec": 5.068,
+        "endSec": 5.301
+      },
+      {
+        "word": "are",
+        "startSec": 5.301,
+        "endSec": 5.535
+      },
+      {
+        "word": "already",
+        "startSec": 5.535,
+        "endSec": 6.081
+      },
+      {
+        "word": "just",
+        "startSec": 6.081,
+        "endSec": 6.393
+      },
+      {
+        "word": "one",
+        "startSec": 6.393,
+        "endSec": 6.627
+      },
+      {
+        "word": "move",
+        "startSec": 6.627,
+        "endSec": 6.939
+      },
+      {
+        "word": "away",
+        "startSec": 6.939,
+        "endSec": 7.251
+      },
+      {
+        "word": "from",
+        "startSec": 7.251,
+        "endSec": 7.562
+      },
+      {
+        "word": "castling.",
+        "startSec": 7.562,
+        "endSec": 8.42
+      }
+    ]
+  },
+  "cp-setup-3-nf3-nc6-checkpoint-bc4-mistake-f1b5": {
+    "audioUrl": "/audio/italian-game/cp-setup-3-nf3-nc6-checkpoint-bc4-mistake-f1b5.wav",
+    "durationSec": 11.74,
+    "wordTimings": [
+      {
+        "word": "Bb5",
+        "startSec": 0,
+        "endSec": 0.332
+      },
+      {
+        "word": "is",
+        "startSec": 0.332,
+        "endSec": 0.554
+      },
+      {
+        "word": "a",
+        "startSec": 0.554,
+        "endSec": 0.775
+      },
+      {
+        "word": "famous",
+        "startSec": 0.775,
+        "endSec": 1.44
+      },
+      {
+        "word": "grandmaster",
+        "startSec": 1.44,
+        "endSec": 2.658
+      },
+      {
+        "word": "move,",
+        "startSec": 2.658,
+        "endSec": 3.433
+      },
+      {
+        "word": "pinning",
+        "startSec": 3.433,
+        "endSec": 4.209
+      },
+      {
+        "word": "the",
+        "startSec": 4.209,
+        "endSec": 4.541
+      },
+      {
+        "word": "knight!",
+        "startSec": 4.541,
+        "endSec": 5.538
+      },
+      {
+        "word": "Today",
+        "startSec": 5.538,
+        "endSec": 6.092
+      },
+      {
+        "word": "we",
+        "startSec": 6.092,
+        "endSec": 6.313
+      },
+      {
+        "word": "want",
+        "startSec": 6.313,
+        "endSec": 6.756
+      },
+      {
+        "word": "the",
+        "startSec": 6.756,
+        "endSec": 7.088
+      },
+      {
+        "word": "Italian",
+        "startSec": 7.088,
+        "endSec": 7.864
+      },
+      {
+        "word": "bishop",
+        "startSec": 7.864,
+        "endSec": 8.528
+      },
+      {
+        "word": "on",
+        "startSec": 8.528,
+        "endSec": 8.75
+      },
+      {
+        "word": "c4,",
+        "startSec": 8.75,
+        "endSec": 9.303
+      },
+      {
+        "word": "targeting",
+        "startSec": 9.303,
+        "endSec": 10.3
+      },
+      {
+        "word": "f7",
+        "startSec": 10.3,
+        "endSec": 10.522
+      },
+      {
+        "word": "directly.",
+        "startSec": 10.522,
+        "endSec": 11.74
+      }
+    ]
+  },
+  "cp-setup-3-nf3-nc6-checkpoint-bc4-mistake-b1c3": {
+    "audioUrl": "/audio/italian-game/cp-setup-3-nf3-nc6-checkpoint-bc4-mistake-b1c3.wav",
+    "durationSec": 11.48,
+    "wordTimings": [
+      {
+        "word": "Nc3",
+        "startSec": 0,
+        "endSec": 0.297
+      },
+      {
+        "word": "develops",
+        "startSec": 0.297,
+        "endSec": 1.089
+      },
+      {
+        "word": "a",
+        "startSec": 1.089,
+        "endSec": 1.287
+      },
+      {
+        "word": "piece,",
+        "startSec": 1.287,
+        "endSec": 2.078
+      },
+      {
+        "word": "yet",
+        "startSec": 2.078,
+        "endSec": 2.375
+      },
+      {
+        "word": "it",
+        "startSec": 2.375,
+        "endSec": 2.573
+      },
+      {
+        "word": "misses",
+        "startSec": 2.573,
+        "endSec": 3.167
+      },
+      {
+        "word": "the",
+        "startSec": 3.167,
+        "endSec": 3.464
+      },
+      {
+        "word": "chance",
+        "startSec": 3.464,
+        "endSec": 4.058
+      },
+      {
+        "word": "to",
+        "startSec": 4.058,
+        "endSec": 4.256
+      },
+      {
+        "word": "put",
+        "startSec": 4.256,
+        "endSec": 4.552
+      },
+      {
+        "word": "pressure",
+        "startSec": 4.552,
+        "endSec": 5.344
+      },
+      {
+        "word": "on",
+        "startSec": 5.344,
+        "endSec": 5.542
+      },
+      {
+        "word": "f7",
+        "startSec": 5.542,
+        "endSec": 5.74
+      },
+      {
+        "word": "and",
+        "startSec": 5.74,
+        "endSec": 6.037
+      },
+      {
+        "word": "clear",
+        "startSec": 6.037,
+        "endSec": 6.532
+      },
+      {
+        "word": "your",
+        "startSec": 6.532,
+        "endSec": 6.928
+      },
+      {
+        "word": "kingside",
+        "startSec": 6.928,
+        "endSec": 7.719
+      },
+      {
+        "word": "for",
+        "startSec": 7.719,
+        "endSec": 8.016
+      },
+      {
+        "word": "castling.",
+        "startSec": 8.016,
+        "endSec": 9.105
+      },
+      {
+        "word": "Swing",
+        "startSec": 9.105,
+        "endSec": 9.6
+      },
+      {
+        "word": "the",
+        "startSec": 9.6,
+        "endSec": 9.897
+      },
+      {
+        "word": "bishop",
+        "startSec": 9.897,
+        "endSec": 10.49
+      },
+      {
+        "word": "out",
+        "startSec": 10.49,
+        "endSec": 10.787
+      },
+      {
+        "word": "to",
+        "startSec": 10.787,
+        "endSec": 10.985
+      },
+      {
+        "word": "c4!",
+        "startSec": 10.985,
+        "endSec": 11.48
+      }
+    ]
+  },
+  "cp-setup-3-nf3-nc6-checkpoint-bc4-mistake-d2d4": {
+    "audioUrl": "/audio/italian-game/cp-setup-3-nf3-nc6-checkpoint-bc4-mistake-d2d4.wav",
+    "durationSec": 9.49,
+    "wordTimings": [
+      {
+        "word": "Pushing",
+        "startSec": 0,
+        "endSec": 0.633
+      },
+      {
+        "word": "d4",
+        "startSec": 0.633,
+        "endSec": 0.813
+      },
+      {
+        "word": "immediately",
+        "startSec": 0.813,
+        "endSec": 1.808
+      },
+      {
+        "word": "trades",
+        "startSec": 1.808,
+        "endSec": 2.35
+      },
+      {
+        "word": "center",
+        "startSec": 2.35,
+        "endSec": 2.892
+      },
+      {
+        "word": "pawns",
+        "startSec": 2.892,
+        "endSec": 3.344
+      },
+      {
+        "word": "and",
+        "startSec": 3.344,
+        "endSec": 3.615
+      },
+      {
+        "word": "enters",
+        "startSec": 3.615,
+        "endSec": 4.158
+      },
+      {
+        "word": "the",
+        "startSec": 4.158,
+        "endSec": 4.429
+      },
+      {
+        "word": "Scotch",
+        "startSec": 4.429,
+        "endSec": 4.971
+      },
+      {
+        "word": "Game.",
+        "startSec": 4.971,
+        "endSec": 5.604
+      },
+      {
+        "word": "For",
+        "startSec": 5.604,
+        "endSec": 5.875
+      },
+      {
+        "word": "the",
+        "startSec": 5.875,
+        "endSec": 6.146
+      },
+      {
+        "word": "Italian,",
+        "startSec": 6.146,
+        "endSec": 7.05
+      },
+      {
+        "word": "bring",
+        "startSec": 7.05,
+        "endSec": 7.502
+      },
+      {
+        "word": "your",
+        "startSec": 7.502,
+        "endSec": 7.863
+      },
+      {
+        "word": "bishop",
+        "startSec": 7.863,
+        "endSec": 8.405
+      },
+      {
+        "word": "to",
+        "startSec": 8.405,
+        "endSec": 8.586
+      },
+      {
+        "word": "c4",
+        "startSec": 8.586,
+        "endSec": 8.767
+      },
+      {
+        "word": "first.",
+        "startSec": 8.767,
+        "endSec": 9.49
+      }
+    ]
+  },
+  "cp-setup-3-nf3-nc6-checkpoint-bc4-fallback": {
+    "audioUrl": "/audio/italian-game/cp-setup-3-nf3-nc6-checkpoint-bc4-fallback.wav",
+    "durationSec": 8.6,
+    "wordTimings": [
+      {
+        "word": "Not",
+        "startSec": 0,
+        "endSec": 0.269
+      },
+      {
+        "word": "quite—look",
+        "startSec": 0.269,
+        "endSec": 1.075
+      },
+      {
+        "word": "at",
+        "startSec": 1.075,
+        "endSec": 1.254
+      },
+      {
+        "word": "your",
+        "startSec": 1.254,
+        "endSec": 1.612
+      },
+      {
+        "word": "light-squared",
+        "startSec": 1.612,
+        "endSec": 2.688
+      },
+      {
+        "word": "bishop",
+        "startSec": 2.688,
+        "endSec": 3.225
+      },
+      {
+        "word": "on",
+        "startSec": 3.225,
+        "endSec": 3.404
+      },
+      {
+        "word": "f1.",
+        "startSec": 3.404,
+        "endSec": 3.852
+      },
+      {
+        "word": "Which",
+        "startSec": 3.852,
+        "endSec": 4.3
+      },
+      {
+        "word": "square",
+        "startSec": 4.3,
+        "endSec": 4.837
+      },
+      {
+        "word": "puts",
+        "startSec": 4.837,
+        "endSec": 5.196
+      },
+      {
+        "word": "it",
+        "startSec": 5.196,
+        "endSec": 5.375
+      },
+      {
+        "word": "on",
+        "startSec": 5.375,
+        "endSec": 5.554
+      },
+      {
+        "word": "the",
+        "startSec": 5.554,
+        "endSec": 5.823
+      },
+      {
+        "word": "open",
+        "startSec": 5.823,
+        "endSec": 6.181
+      },
+      {
+        "word": "diagonal",
+        "startSec": 6.181,
+        "endSec": 6.898
+      },
+      {
+        "word": "toward",
+        "startSec": 6.898,
+        "endSec": 7.435
+      },
+      {
+        "word": "Black’s",
+        "startSec": 7.435,
+        "endSec": 7.973
+      },
+      {
+        "word": "king?",
+        "startSec": 7.973,
+        "endSec": 8.6
+      }
+    ]
+  },
+  "cp-watchout-3-bc5-checkpoint-c3-success": {
+    "audioUrl": "/audio/italian-game/cp-watchout-3-bc5-checkpoint-c3-success.wav",
+    "durationSec": 8.41,
+    "wordTimings": [
+      {
+        "word": "Spot",
+        "startSec": 0,
+        "endSec": 0.358
+      },
+      {
+        "word": "on!",
+        "startSec": 0.358,
+        "endSec": 0.805
+      },
+      {
+        "word": "Playing",
+        "startSec": 0.805,
+        "endSec": 1.431
+      },
+      {
+        "word": "c3",
+        "startSec": 1.431,
+        "endSec": 1.61
+      },
+      {
+        "word": "protects",
+        "startSec": 1.61,
+        "endSec": 2.326
+      },
+      {
+        "word": "d4",
+        "startSec": 2.326,
+        "endSec": 2.505
+      },
+      {
+        "word": "so",
+        "startSec": 2.505,
+        "endSec": 2.684
+      },
+      {
+        "word": "next",
+        "startSec": 2.684,
+        "endSec": 3.042
+      },
+      {
+        "word": "move",
+        "startSec": 3.042,
+        "endSec": 3.4
+      },
+      {
+        "word": "you",
+        "startSec": 3.4,
+        "endSec": 3.668
+      },
+      {
+        "word": "can",
+        "startSec": 3.668,
+        "endSec": 3.937
+      },
+      {
+        "word": "march",
+        "startSec": 3.937,
+        "endSec": 4.384
+      },
+      {
+        "word": "into",
+        "startSec": 4.384,
+        "endSec": 4.742
+      },
+      {
+        "word": "the",
+        "startSec": 4.742,
+        "endSec": 5.01
+      },
+      {
+        "word": "center",
+        "startSec": 5.01,
+        "endSec": 5.547
+      },
+      {
+        "word": "and",
+        "startSec": 5.547,
+        "endSec": 5.815
+      },
+      {
+        "word": "force",
+        "startSec": 5.815,
+        "endSec": 6.263
+      },
+      {
+        "word": "Black’s",
+        "startSec": 6.263,
+        "endSec": 6.8
+      },
+      {
+        "word": "bishop",
+        "startSec": 6.8,
+        "endSec": 7.336
+      },
+      {
+        "word": "to",
+        "startSec": 7.336,
+        "endSec": 7.515
+      },
+      {
+        "word": "retreat.",
+        "startSec": 7.515,
+        "endSec": 8.41
+      }
+    ]
+  },
+  "cp-watchout-3-bc5-checkpoint-c3-mistake-c4f7": {
+    "audioUrl": "/audio/italian-game/cp-watchout-3-bc5-checkpoint-c3-mistake-c4f7.wav",
+    "durationSec": 11.39,
+    "wordTimings": [
+      {
+        "word": "Sacrificing",
+        "startSec": 0,
+        "endSec": 1.002
+      },
+      {
+        "word": "on",
+        "startSec": 1.002,
+        "endSec": 1.185
+      },
+      {
+        "word": "f7",
+        "startSec": 1.185,
+        "endSec": 1.367
+      },
+      {
+        "word": "right",
+        "startSec": 1.367,
+        "endSec": 1.822
+      },
+      {
+        "word": "now",
+        "startSec": 1.822,
+        "endSec": 2.096
+      },
+      {
+        "word": "just",
+        "startSec": 2.096,
+        "endSec": 2.46
+      },
+      {
+        "word": "hands",
+        "startSec": 2.46,
+        "endSec": 2.916
+      },
+      {
+        "word": "Black",
+        "startSec": 2.916,
+        "endSec": 3.371
+      },
+      {
+        "word": "a",
+        "startSec": 3.371,
+        "endSec": 3.554
+      },
+      {
+        "word": "free",
+        "startSec": 3.554,
+        "endSec": 3.918
+      },
+      {
+        "word": "bishop",
+        "startSec": 3.918,
+        "endSec": 4.465
+      },
+      {
+        "word": "after",
+        "startSec": 4.465,
+        "endSec": 4.92
+      },
+      {
+        "word": "Kxf7,",
+        "startSec": 4.92,
+        "endSec": 5.558
+      },
+      {
+        "word": "because",
+        "startSec": 5.558,
+        "endSec": 6.196
+      },
+      {
+        "word": "no",
+        "startSec": 6.196,
+        "endSec": 6.378
+      },
+      {
+        "word": "knight",
+        "startSec": 6.378,
+        "endSec": 6.925
+      },
+      {
+        "word": "is",
+        "startSec": 6.925,
+        "endSec": 7.107
+      },
+      {
+        "word": "backing",
+        "startSec": 7.107,
+        "endSec": 7.745
+      },
+      {
+        "word": "it",
+        "startSec": 7.745,
+        "endSec": 7.927
+      },
+      {
+        "word": "up!",
+        "startSec": 7.927,
+        "endSec": 8.383
+      },
+      {
+        "word": "Support",
+        "startSec": 8.383,
+        "endSec": 9.021
+      },
+      {
+        "word": "your",
+        "startSec": 9.021,
+        "endSec": 9.385
+      },
+      {
+        "word": "center",
+        "startSec": 9.385,
+        "endSec": 9.932
+      },
+      {
+        "word": "with",
+        "startSec": 9.932,
+        "endSec": 10.297
+      },
+      {
+        "word": "c3",
+        "startSec": 10.297,
+        "endSec": 10.479
+      },
+      {
+        "word": "instead.",
+        "startSec": 10.479,
+        "endSec": 11.39
+      }
+    ]
+  },
+  "cp-watchout-3-bc5-checkpoint-c3-mistake-e1g1": {
+    "audioUrl": "/audio/italian-game/cp-watchout-3-bc5-checkpoint-c3-mistake-e1g1.wav",
+    "durationSec": 12.15,
+    "wordTimings": [
+      {
+        "word": "Castling",
+        "startSec": 0,
+        "endSec": 0.817
+      },
+      {
+        "word": "kingside",
+        "startSec": 0.817,
+        "endSec": 1.634
+      },
+      {
+        "word": "is",
+        "startSec": 1.634,
+        "endSec": 1.838
+      },
+      {
+        "word": "always",
+        "startSec": 1.838,
+        "endSec": 2.45
+      },
+      {
+        "word": "a",
+        "startSec": 2.45,
+        "endSec": 2.655
+      },
+      {
+        "word": "great",
+        "startSec": 2.655,
+        "endSec": 3.165
+      },
+      {
+        "word": "practical",
+        "startSec": 3.165,
+        "endSec": 4.084
+      },
+      {
+        "word": "move!",
+        "startSec": 4.084,
+        "endSec": 4.799
+      },
+      {
+        "word": "In",
+        "startSec": 4.799,
+        "endSec": 5.003
+      },
+      {
+        "word": "this",
+        "startSec": 5.003,
+        "endSec": 5.411
+      },
+      {
+        "word": "episode,",
+        "startSec": 5.411,
+        "endSec": 6.432
+      },
+      {
+        "word": "let’s",
+        "startSec": 6.432,
+        "endSec": 6.841
+      },
+      {
+        "word": "also",
+        "startSec": 6.841,
+        "endSec": 7.249
+      },
+      {
+        "word": "practice",
+        "startSec": 7.249,
+        "endSec": 8.066
+      },
+      {
+        "word": "the",
+        "startSec": 8.066,
+        "endSec": 8.372
+      },
+      {
+        "word": "sharp",
+        "startSec": 8.372,
+        "endSec": 8.883
+      },
+      {
+        "word": "c3",
+        "startSec": 8.883,
+        "endSec": 9.087
+      },
+      {
+        "word": "idea",
+        "startSec": 9.087,
+        "endSec": 9.495
+      },
+      {
+        "word": "to",
+        "startSec": 9.495,
+        "endSec": 9.7
+      },
+      {
+        "word": "prepare",
+        "startSec": 9.7,
+        "endSec": 10.414
+      },
+      {
+        "word": "a",
+        "startSec": 10.414,
+        "endSec": 10.618
+      },
+      {
+        "word": "fast",
+        "startSec": 10.618,
+        "endSec": 11.027
+      },
+      {
+        "word": "d4",
+        "startSec": 11.027,
+        "endSec": 11.231
+      },
+      {
+        "word": "strike.",
+        "startSec": 11.231,
+        "endSec": 12.15
+      }
+    ]
+  },
+  "cp-watchout-3-bc5-checkpoint-c3-mistake-b1c3": {
+    "audioUrl": "/audio/italian-game/cp-watchout-3-bc5-checkpoint-c3-mistake-b1c3.wav",
+    "durationSec": 10.93,
+    "wordTimings": [
+      {
+        "word": "Putting",
+        "startSec": 0,
+        "endSec": 0.832
+      },
+      {
+        "word": "the",
+        "startSec": 0.832,
+        "endSec": 1.188
+      },
+      {
+        "word": "knight",
+        "startSec": 1.188,
+        "endSec": 1.901
+      },
+      {
+        "word": "on",
+        "startSec": 1.901,
+        "endSec": 2.138
+      },
+      {
+        "word": "c3",
+        "startSec": 2.138,
+        "endSec": 2.376
+      },
+      {
+        "word": "blocks",
+        "startSec": 2.376,
+        "endSec": 3.089
+      },
+      {
+        "word": "the",
+        "startSec": 3.089,
+        "endSec": 3.445
+      },
+      {
+        "word": "c-pawn,",
+        "startSec": 3.445,
+        "endSec": 4.396
+      },
+      {
+        "word": "making",
+        "startSec": 4.396,
+        "endSec": 5.109
+      },
+      {
+        "word": "it",
+        "startSec": 5.109,
+        "endSec": 5.346
+      },
+      {
+        "word": "harder",
+        "startSec": 5.346,
+        "endSec": 6.059
+      },
+      {
+        "word": "to",
+        "startSec": 6.059,
+        "endSec": 6.297
+      },
+      {
+        "word": "build",
+        "startSec": 6.297,
+        "endSec": 6.891
+      },
+      {
+        "word": "a",
+        "startSec": 6.891,
+        "endSec": 7.128
+      },
+      {
+        "word": "big",
+        "startSec": 7.128,
+        "endSec": 7.485
+      },
+      {
+        "word": "e4",
+        "startSec": 7.485,
+        "endSec": 7.722
+      },
+      {
+        "word": "+",
+        "startSec": 7.722,
+        "endSec": 7.96
+      },
+      {
+        "word": "d4",
+        "startSec": 7.96,
+        "endSec": 8.198
+      },
+      {
+        "word": "pawn",
+        "startSec": 8.198,
+        "endSec": 8.673
+      },
+      {
+        "word": "duo.",
+        "startSec": 8.673,
+        "endSec": 9.386
+      },
+      {
+        "word": "Try",
+        "startSec": 9.386,
+        "endSec": 9.742
+      },
+      {
+        "word": "c3",
+        "startSec": 9.742,
+        "endSec": 9.98
+      },
+      {
+        "word": "first!",
+        "startSec": 9.98,
+        "endSec": 10.93
+      }
+    ]
+  },
+  "cp-watchout-3-bc5-checkpoint-c3-fallback": {
+    "audioUrl": "/audio/italian-game/cp-watchout-3-bc5-checkpoint-c3-fallback.wav",
+    "durationSec": 6.79,
+    "wordTimings": [
+      {
+        "word": "Think",
+        "startSec": 0,
+        "endSec": 0.39
+      },
+      {
+        "word": "about",
+        "startSec": 0.39,
+        "endSec": 0.78
+      },
+      {
+        "word": "how",
+        "startSec": 0.78,
+        "endSec": 1.015
+      },
+      {
+        "word": "to",
+        "startSec": 1.015,
+        "endSec": 1.171
+      },
+      {
+        "word": "back",
+        "startSec": 1.171,
+        "endSec": 1.483
+      },
+      {
+        "word": "up",
+        "startSec": 1.483,
+        "endSec": 1.639
+      },
+      {
+        "word": "the",
+        "startSec": 1.639,
+        "endSec": 1.873
+      },
+      {
+        "word": "d4",
+        "startSec": 1.873,
+        "endSec": 2.029
+      },
+      {
+        "word": "square",
+        "startSec": 2.029,
+        "endSec": 2.497
+      },
+      {
+        "word": "with",
+        "startSec": 2.497,
+        "endSec": 2.81
+      },
+      {
+        "word": "another",
+        "startSec": 2.81,
+        "endSec": 3.356
+      },
+      {
+        "word": "pawn",
+        "startSec": 3.356,
+        "endSec": 3.668
+      },
+      {
+        "word": "before",
+        "startSec": 3.668,
+        "endSec": 4.136
+      },
+      {
+        "word": "jumping",
+        "startSec": 4.136,
+        "endSec": 4.683
+      },
+      {
+        "word": "forward.",
+        "startSec": 4.683,
+        "endSec": 5.463
+      },
+      {
+        "word": "Check",
+        "startSec": 5.463,
+        "endSec": 5.853
+      },
+      {
+        "word": "your",
+        "startSec": 5.853,
+        "endSec": 6.166
+      },
+      {
+        "word": "c-pawn!",
+        "startSec": 6.166,
+        "endSec": 6.79
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-intro": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-intro.wav",
+    "durationSec": 5.21,
+    "wordTimings": [
+      {
+        "word": "Black",
+        "startSec": 0,
+        "endSec": 0.413
+      },
+      {
+        "word": "mirrors",
+        "startSec": 0.413,
+        "endSec": 0.992
+      },
+      {
+        "word": "your",
+        "startSec": 0.992,
+        "endSec": 1.323
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.323,
+        "endSec": 1.819
+      },
+      {
+        "word": "on",
+        "startSec": 1.819,
+        "endSec": 1.985
+      },
+      {
+        "word": "c5.",
+        "startSec": 1.985,
+        "endSec": 2.398
+      },
+      {
+        "word": "Execute",
+        "startSec": 2.398,
+        "endSec": 2.977
+      },
+      {
+        "word": "the",
+        "startSec": 2.977,
+        "endSec": 3.225
+      },
+      {
+        "word": "5-move",
+        "startSec": 3.225,
+        "endSec": 3.639
+      },
+      {
+        "word": "Italian",
+        "startSec": 3.639,
+        "endSec": 4.218
+      },
+      {
+        "word": "blueprint!",
+        "startSec": 4.218,
+        "endSec": 5.21
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-1-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-1-nudge.wav",
+    "durationSec": 4.63,
+    "wordTimings": [
+      {
+        "word": "Start",
+        "startSec": 0,
+        "endSec": 0.514
+      },
+      {
+        "word": "with",
+        "startSec": 0.514,
+        "endSec": 0.926
+      },
+      {
+        "word": "the",
+        "startSec": 0.926,
+        "endSec": 1.235
+      },
+      {
+        "word": "king’s",
+        "startSec": 1.235,
+        "endSec": 1.749
+      },
+      {
+        "word": "pawn",
+        "startSec": 1.749,
+        "endSec": 2.161
+      },
+      {
+        "word": "two",
+        "startSec": 2.161,
+        "endSec": 2.469
+      },
+      {
+        "word": "squares",
+        "startSec": 2.469,
+        "endSec": 3.19
+      },
+      {
+        "word": "forward",
+        "startSec": 3.19,
+        "endSec": 3.91
+      },
+      {
+        "word": "to",
+        "startSec": 3.91,
+        "endSec": 4.116
+      },
+      {
+        "word": "e4.",
+        "startSec": 4.116,
+        "endSec": 4.63
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-1-praise-e2e4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-1-praise-e2e4.wav",
+    "durationSec": 2.01,
+    "wordTimings": [
+      {
+        "word": "Great",
+        "startSec": 0,
+        "endSec": 0.347
+      },
+      {
+        "word": "start!",
+        "startSec": 0.347,
+        "endSec": 0.901
+      },
+      {
+        "word": "Center",
+        "startSec": 0.901,
+        "endSec": 1.317
+      },
+      {
+        "word": "claimed.",
+        "startSec": 1.317,
+        "endSec": 2.01
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-2-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-2-nudge.wav",
+    "durationSec": 6.12,
+    "wordTimings": [
+      {
+        "word": "Bring",
+        "startSec": 0,
+        "endSec": 0.638
+      },
+      {
+        "word": "your",
+        "startSec": 0.638,
+        "endSec": 1.148
+      },
+      {
+        "word": "kingside",
+        "startSec": 1.148,
+        "endSec": 2.168
+      },
+      {
+        "word": "knight",
+        "startSec": 2.168,
+        "endSec": 2.933
+      },
+      {
+        "word": "from",
+        "startSec": 2.933,
+        "endSec": 3.443
+      },
+      {
+        "word": "g1",
+        "startSec": 3.443,
+        "endSec": 3.698
+      },
+      {
+        "word": "to",
+        "startSec": 3.698,
+        "endSec": 3.952
+      },
+      {
+        "word": "f3",
+        "startSec": 3.952,
+        "endSec": 4.208
+      },
+      {
+        "word": "to",
+        "startSec": 4.208,
+        "endSec": 4.462
+      },
+      {
+        "word": "pressure",
+        "startSec": 4.462,
+        "endSec": 5.483
+      },
+      {
+        "word": "e5.",
+        "startSec": 5.483,
+        "endSec": 6.12
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-2-praise-g1f3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-2-praise-g1f3.wav",
+    "durationSec": 2.59,
+    "wordTimings": [
+      {
+        "word": "Nice",
+        "startSec": 0,
+        "endSec": 0.384
+      },
+      {
+        "word": "tempo",
+        "startSec": 0.384,
+        "endSec": 0.863
+      },
+      {
+        "word": "move",
+        "startSec": 0.863,
+        "endSec": 1.247
+      },
+      {
+        "word": "attacking",
+        "startSec": 1.247,
+        "endSec": 2.11
+      },
+      {
+        "word": "e5!",
+        "startSec": 2.11,
+        "endSec": 2.59
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-3-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-3-nudge.wav",
+    "durationSec": 3.93,
+    "wordTimings": [
+      {
+        "word": "Swing",
+        "startSec": 0,
+        "endSec": 0.702
+      },
+      {
+        "word": "your",
+        "startSec": 0.702,
+        "endSec": 1.263
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.263,
+        "endSec": 2.105
+      },
+      {
+        "word": "from",
+        "startSec": 2.105,
+        "endSec": 2.667
+      },
+      {
+        "word": "f1",
+        "startSec": 2.667,
+        "endSec": 2.948
+      },
+      {
+        "word": "to",
+        "startSec": 2.948,
+        "endSec": 3.228
+      },
+      {
+        "word": "c4.",
+        "startSec": 3.228,
+        "endSec": 3.93
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-3-praise-f1c4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-3-praise-f1c4.wav",
+    "durationSec": 3.44,
+    "wordTimings": [
+      {
+        "word": "That’s",
+        "startSec": 0,
+        "endSec": 0.491
+      },
+      {
+        "word": "the",
+        "startSec": 0.491,
+        "endSec": 0.786
+      },
+      {
+        "word": "Italian!",
+        "startSec": 0.786,
+        "endSec": 1.769
+      },
+      {
+        "word": "Eyes",
+        "startSec": 1.769,
+        "endSec": 2.162
+      },
+      {
+        "word": "locked",
+        "startSec": 2.162,
+        "endSec": 2.752
+      },
+      {
+        "word": "on",
+        "startSec": 2.752,
+        "endSec": 2.949
+      },
+      {
+        "word": "f7.",
+        "startSec": 2.949,
+        "endSec": 3.44
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-4-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-4-nudge.wav",
+    "durationSec": 4.35,
+    "wordTimings": [
+      {
+        "word": "Play",
+        "startSec": 0,
+        "endSec": 0.527
+      },
+      {
+        "word": "c3",
+        "startSec": 0.527,
+        "endSec": 0.791
+      },
+      {
+        "word": "to",
+        "startSec": 0.791,
+        "endSec": 1.055
+      },
+      {
+        "word": "support",
+        "startSec": 1.055,
+        "endSec": 1.977
+      },
+      {
+        "word": "d4",
+        "startSec": 1.977,
+        "endSec": 2.241
+      },
+      {
+        "word": "on",
+        "startSec": 2.241,
+        "endSec": 2.505
+      },
+      {
+        "word": "the",
+        "startSec": 2.505,
+        "endSec": 2.9
+      },
+      {
+        "word": "next",
+        "startSec": 2.9,
+        "endSec": 3.427
+      },
+      {
+        "word": "move.",
+        "startSec": 3.427,
+        "endSec": 4.35
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-4-praise-c2c3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-4-praise-c2c3.wav",
+    "durationSec": 3.17,
+    "wordTimings": [
+      {
+        "word": "Text-book!",
+        "startSec": 0,
+        "endSec": 1.291
+      },
+      {
+        "word": "c3",
+        "startSec": 1.291,
+        "endSec": 1.526
+      },
+      {
+        "word": "gets",
+        "startSec": 1.526,
+        "endSec": 1.996
+      },
+      {
+        "word": "d4",
+        "startSec": 1.996,
+        "endSec": 2.231
+      },
+      {
+        "word": "ready.",
+        "startSec": 2.231,
+        "endSec": 3.17
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-4-praise-e1g1": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-4-praise-e1g1.wav",
+    "durationSec": 3.92,
+    "wordTimings": [
+      {
+        "word": "King",
+        "startSec": 0,
+        "endSec": 0.373
+      },
+      {
+        "word": "is",
+        "startSec": 0.373,
+        "endSec": 0.56
+      },
+      {
+        "word": "safe!",
+        "startSec": 0.56,
+        "endSec": 1.213
+      },
+      {
+        "word": "You",
+        "startSec": 1.213,
+        "endSec": 1.493
+      },
+      {
+        "word": "can",
+        "startSec": 1.493,
+        "endSec": 1.773
+      },
+      {
+        "word": "still",
+        "startSec": 1.773,
+        "endSec": 2.24
+      },
+      {
+        "word": "play",
+        "startSec": 2.24,
+        "endSec": 2.613
+      },
+      {
+        "word": "c3",
+        "startSec": 2.613,
+        "endSec": 2.8
+      },
+      {
+        "word": "and",
+        "startSec": 2.8,
+        "endSec": 3.08
+      },
+      {
+        "word": "d4",
+        "startSec": 3.08,
+        "endSec": 3.267
+      },
+      {
+        "word": "next.",
+        "startSec": 3.267,
+        "endSec": 3.92
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-5-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-5-nudge.wav",
+    "durationSec": 4.91,
+    "wordTimings": [
+      {
+        "word": "Push",
+        "startSec": 0,
+        "endSec": 0.401
+      },
+      {
+        "word": "your",
+        "startSec": 0.401,
+        "endSec": 0.802
+      },
+      {
+        "word": "d-pawn",
+        "startSec": 0.802,
+        "endSec": 1.303
+      },
+      {
+        "word": "to",
+        "startSec": 1.303,
+        "endSec": 1.503
+      },
+      {
+        "word": "d4",
+        "startSec": 1.503,
+        "endSec": 1.703
+      },
+      {
+        "word": "to",
+        "startSec": 1.703,
+        "endSec": 1.904
+      },
+      {
+        "word": "attack",
+        "startSec": 1.904,
+        "endSec": 2.505
+      },
+      {
+        "word": "Black’s",
+        "startSec": 2.505,
+        "endSec": 3.106
+      },
+      {
+        "word": "bishop",
+        "startSec": 3.106,
+        "endSec": 3.708
+      },
+      {
+        "word": "and",
+        "startSec": 3.708,
+        "endSec": 4.008
+      },
+      {
+        "word": "center!",
+        "startSec": 4.008,
+        "endSec": 4.91
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-5-praise-d2d4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-5-praise-d2d4.wav",
+    "durationSec": 5.78,
+    "wordTimings": [
+      {
+        "word": "Masterpiece!",
+        "startSec": 0,
+        "endSec": 1.651
+      },
+      {
+        "word": "You",
+        "startSec": 1.651,
+        "endSec": 2.005
+      },
+      {
+        "word": "attacked",
+        "startSec": 2.005,
+        "endSec": 2.949
+      },
+      {
+        "word": "e5",
+        "startSec": 2.949,
+        "endSec": 3.185
+      },
+      {
+        "word": "and",
+        "startSec": 3.185,
+        "endSec": 3.539
+      },
+      {
+        "word": "Bc5",
+        "startSec": 3.539,
+        "endSec": 3.893
+      },
+      {
+        "word": "at",
+        "startSec": 3.893,
+        "endSec": 4.129
+      },
+      {
+        "word": "the",
+        "startSec": 4.129,
+        "endSec": 4.482
+      },
+      {
+        "word": "same",
+        "startSec": 4.482,
+        "endSec": 4.954
+      },
+      {
+        "word": "time.",
+        "startSec": 4.954,
+        "endSec": 5.78
+      }
+    ]
+  },
+  "sp-sparring-classical-bc5-c-step-5-praise-d2d3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-classical-bc5-c-step-5-praise-d2d3.wav",
+    "durationSec": 6.45,
+    "wordTimings": [
+      {
+        "word": "Solid",
+        "startSec": 0,
+        "endSec": 0.474
+      },
+      {
+        "word": "Giuoco",
+        "startSec": 0.474,
+        "endSec": 1.043
+      },
+      {
+        "word": "Pianissimo!",
+        "startSec": 1.043,
+        "endSec": 2.276
+      },
+      {
+        "word": "Your",
+        "startSec": 2.276,
+        "endSec": 2.656
+      },
+      {
+        "word": "e4",
+        "startSec": 2.656,
+        "endSec": 2.846
+      },
+      {
+        "word": "pawn",
+        "startSec": 2.846,
+        "endSec": 3.225
+      },
+      {
+        "word": "is",
+        "startSec": 3.225,
+        "endSec": 3.415
+      },
+      {
+        "word": "rock",
+        "startSec": 3.415,
+        "endSec": 3.794
+      },
+      {
+        "word": "solid",
+        "startSec": 3.794,
+        "endSec": 4.268
+      },
+      {
+        "word": "and",
+        "startSec": 4.268,
+        "endSec": 4.553
+      },
+      {
+        "word": "your",
+        "startSec": 4.553,
+        "endSec": 4.932
+      },
+      {
+        "word": "bishop",
+        "startSec": 4.932,
+        "endSec": 5.501
+      },
+      {
+        "word": "is",
+        "startSec": 5.501,
+        "endSec": 5.691
+      },
+      {
+        "word": "ready.",
+        "startSec": 5.691,
+        "endSec": 6.45
+      }
+    ]
+  },
+  "sp-sparring-two-knights-intro": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-intro.wav",
+    "durationSec": 5.66,
+    "wordTimings": [
+      {
+        "word": "Black",
+        "startSec": 0,
+        "endSec": 0.534
+      },
+      {
+        "word": "skips",
+        "startSec": 0.534,
+        "endSec": 1.068
+      },
+      {
+        "word": "Bc5",
+        "startSec": 1.068,
+        "endSec": 1.388
+      },
+      {
+        "word": "and",
+        "startSec": 1.388,
+        "endSec": 1.709
+      },
+      {
+        "word": "goes",
+        "startSec": 1.709,
+        "endSec": 2.136
+      },
+      {
+        "word": "straight",
+        "startSec": 2.136,
+        "endSec": 2.99
+      },
+      {
+        "word": "after",
+        "startSec": 2.99,
+        "endSec": 3.524
+      },
+      {
+        "word": "your",
+        "startSec": 3.524,
+        "endSec": 3.951
+      },
+      {
+        "word": "e4",
+        "startSec": 3.951,
+        "endSec": 4.165
+      },
+      {
+        "word": "pawn",
+        "startSec": 4.165,
+        "endSec": 4.592
+      },
+      {
+        "word": "with",
+        "startSec": 4.592,
+        "endSec": 5.019
+      },
+      {
+        "word": "Nf6!",
+        "startSec": 5.019,
+        "endSec": 5.66
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-1-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-1-nudge.wav",
+    "durationSec": 2.04,
+    "wordTimings": [
+      {
+        "word": "Develop",
+        "startSec": 0,
+        "endSec": 0.595
+      },
+      {
+        "word": "your",
+        "startSec": 0.595,
+        "endSec": 0.935
+      },
+      {
+        "word": "bishop",
+        "startSec": 0.935,
+        "endSec": 1.445
+      },
+      {
+        "word": "to",
+        "startSec": 1.445,
+        "endSec": 1.615
+      },
+      {
+        "word": "c4.",
+        "startSec": 1.615,
+        "endSec": 2.04
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-1-praise-f1c4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-1-praise-f1c4.wav",
+    "durationSec": 2.2,
+    "wordTimings": [
+      {
+        "word": "Bishop",
+        "startSec": 0,
+        "endSec": 0.733
+      },
+      {
+        "word": "lands",
+        "startSec": 0.733,
+        "endSec": 1.344
+      },
+      {
+        "word": "on",
+        "startSec": 1.344,
+        "endSec": 1.589
+      },
+      {
+        "word": "c4!",
+        "startSec": 1.589,
+        "endSec": 2.2
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-2-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-2-nudge.wav",
+    "durationSec": 9.71,
+    "wordTimings": [
+      {
+        "word": "Support",
+        "startSec": 0,
+        "endSec": 1.114
+      },
+      {
+        "word": "your",
+        "startSec": 1.114,
+        "endSec": 1.751
+      },
+      {
+        "word": "e4",
+        "startSec": 1.751,
+        "endSec": 2.069
+      },
+      {
+        "word": "pawn",
+        "startSec": 2.069,
+        "endSec": 2.706
+      },
+      {
+        "word": "cleanly",
+        "startSec": 2.706,
+        "endSec": 3.82
+      },
+      {
+        "word": "with",
+        "startSec": 3.82,
+        "endSec": 4.457
+      },
+      {
+        "word": "d3",
+        "startSec": 4.457,
+        "endSec": 4.775
+      },
+      {
+        "word": "(avoid",
+        "startSec": 4.775,
+        "endSec": 5.571
+      },
+      {
+        "word": "Nxe5,",
+        "startSec": 5.571,
+        "endSec": 6.686
+      },
+      {
+        "word": "which",
+        "startSec": 6.686,
+        "endSec": 7.481
+      },
+      {
+        "word": "loses",
+        "startSec": 7.481,
+        "endSec": 8.277
+      },
+      {
+        "word": "to",
+        "startSec": 8.277,
+        "endSec": 8.596
+      },
+      {
+        "word": "Nxe5!).",
+        "startSec": 8.596,
+        "endSec": 9.71
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-2-praise-d2d3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-2-praise-d2d3.wav",
+    "durationSec": 5.46,
+    "wordTimings": [
+      {
+        "word": "Smart",
+        "startSec": 0,
+        "endSec": 0.488
+      },
+      {
+        "word": "and",
+        "startSec": 0.488,
+        "endSec": 0.78
+      },
+      {
+        "word": "solid!",
+        "startSec": 0.78,
+        "endSec": 1.56
+      },
+      {
+        "word": "e4",
+        "startSec": 1.56,
+        "endSec": 1.755
+      },
+      {
+        "word": "is",
+        "startSec": 1.755,
+        "endSec": 1.95
+      },
+      {
+        "word": "locked",
+        "startSec": 1.95,
+        "endSec": 2.535
+      },
+      {
+        "word": "down",
+        "startSec": 2.535,
+        "endSec": 2.925
+      },
+      {
+        "word": "and",
+        "startSec": 2.925,
+        "endSec": 3.218
+      },
+      {
+        "word": "your",
+        "startSec": 3.218,
+        "endSec": 3.608
+      },
+      {
+        "word": "dark",
+        "startSec": 3.608,
+        "endSec": 3.998
+      },
+      {
+        "word": "bishop",
+        "startSec": 3.998,
+        "endSec": 4.583
+      },
+      {
+        "word": "is",
+        "startSec": 4.583,
+        "endSec": 4.778
+      },
+      {
+        "word": "free.",
+        "startSec": 4.778,
+        "endSec": 5.46
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-2-praise-f3g5": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-2-praise-f3g5.wav",
+    "durationSec": 2.86,
+    "wordTimings": [
+      {
+        "word": "Fearless!",
+        "startSec": 0,
+        "endSec": 1.049
+      },
+      {
+        "word": "Double",
+        "startSec": 1.049,
+        "endSec": 1.621
+      },
+      {
+        "word": "attack",
+        "startSec": 1.621,
+        "endSec": 2.193
+      },
+      {
+        "word": "on",
+        "startSec": 2.193,
+        "endSec": 2.383
+      },
+      {
+        "word": "f7!",
+        "startSec": 2.383,
+        "endSec": 2.86
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-3-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-3-nudge.wav",
+    "durationSec": 5.18,
+    "wordTimings": [
+      {
+        "word": "Castle",
+        "startSec": 0,
+        "endSec": 0.565
+      },
+      {
+        "word": "kingside",
+        "startSec": 0.565,
+        "endSec": 1.319
+      },
+      {
+        "word": "(drag",
+        "startSec": 1.319,
+        "endSec": 1.695
+      },
+      {
+        "word": "your",
+        "startSec": 1.695,
+        "endSec": 2.072
+      },
+      {
+        "word": "king",
+        "startSec": 2.072,
+        "endSec": 2.449
+      },
+      {
+        "word": "two",
+        "startSec": 2.449,
+        "endSec": 2.731
+      },
+      {
+        "word": "squares",
+        "startSec": 2.731,
+        "endSec": 3.391
+      },
+      {
+        "word": "to",
+        "startSec": 3.391,
+        "endSec": 3.579
+      },
+      {
+        "word": "g1)",
+        "startSec": 3.579,
+        "endSec": 3.767
+      },
+      {
+        "word": "to",
+        "startSec": 3.767,
+        "endSec": 3.956
+      },
+      {
+        "word": "keep",
+        "startSec": 3.956,
+        "endSec": 4.332
+      },
+      {
+        "word": "it",
+        "startSec": 4.332,
+        "endSec": 4.521
+      },
+      {
+        "word": "safe!",
+        "startSec": 4.521,
+        "endSec": 5.18
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-3-praise-e1g1": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-3-praise-e1g1.wav",
+    "durationSec": 4.19,
+    "wordTimings": [
+      {
+        "word": "King",
+        "startSec": 0,
+        "endSec": 0.335
+      },
+      {
+        "word": "castled!",
+        "startSec": 0.335,
+        "endSec": 1.173
+      },
+      {
+        "word": "Now",
+        "startSec": 1.173,
+        "endSec": 1.425
+      },
+      {
+        "word": "you",
+        "startSec": 1.425,
+        "endSec": 1.676
+      },
+      {
+        "word": "have",
+        "startSec": 1.676,
+        "endSec": 2.011
+      },
+      {
+        "word": "a",
+        "startSec": 2.011,
+        "endSec": 2.179
+      },
+      {
+        "word": "rock-solid",
+        "startSec": 2.179,
+        "endSec": 2.933
+      },
+      {
+        "word": "Italian",
+        "startSec": 2.933,
+        "endSec": 3.52
+      },
+      {
+        "word": "setup.",
+        "startSec": 3.52,
+        "endSec": 4.19
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-3-praise-c2c3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-3-praise-c2c3.wav",
+    "durationSec": 4.1,
+    "wordTimings": [
+      {
+        "word": "Preparing",
+        "startSec": 0,
+        "endSec": 0.724
+      },
+      {
+        "word": "d4",
+        "startSec": 0.724,
+        "endSec": 0.884
+      },
+      {
+        "word": "and",
+        "startSec": 0.884,
+        "endSec": 1.125
+      },
+      {
+        "word": "giving",
+        "startSec": 1.125,
+        "endSec": 1.608
+      },
+      {
+        "word": "your",
+        "startSec": 1.608,
+        "endSec": 1.929
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.929,
+        "endSec": 2.412
+      },
+      {
+        "word": "an",
+        "startSec": 2.412,
+        "endSec": 2.573
+      },
+      {
+        "word": "escape",
+        "startSec": 2.573,
+        "endSec": 3.055
+      },
+      {
+        "word": "square",
+        "startSec": 3.055,
+        "endSec": 3.537
+      },
+      {
+        "word": "on",
+        "startSec": 3.537,
+        "endSec": 3.698
+      },
+      {
+        "word": "b3!",
+        "startSec": 3.698,
+        "endSec": 4.1
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-4-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-4-nudge.wav",
+    "durationSec": 5.2,
+    "wordTimings": [
+      {
+        "word": "Play",
+        "startSec": 0,
+        "endSec": 0.443
+      },
+      {
+        "word": "c3",
+        "startSec": 0.443,
+        "endSec": 0.664
+      },
+      {
+        "word": "to",
+        "startSec": 0.664,
+        "endSec": 0.885
+      },
+      {
+        "word": "prepare",
+        "startSec": 0.885,
+        "endSec": 1.66
+      },
+      {
+        "word": "d4,",
+        "startSec": 1.66,
+        "endSec": 2.213
+      },
+      {
+        "word": "or",
+        "startSec": 2.213,
+        "endSec": 2.434
+      },
+      {
+        "word": "bring",
+        "startSec": 2.434,
+        "endSec": 2.987
+      },
+      {
+        "word": "out",
+        "startSec": 2.987,
+        "endSec": 3.319
+      },
+      {
+        "word": "your",
+        "startSec": 3.319,
+        "endSec": 3.762
+      },
+      {
+        "word": "knight",
+        "startSec": 3.762,
+        "endSec": 4.426
+      },
+      {
+        "word": "to",
+        "startSec": 4.426,
+        "endSec": 4.647
+      },
+      {
+        "word": "c3.",
+        "startSec": 4.647,
+        "endSec": 5.2
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-4-praise-c2c3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-4-praise-c2c3.wav",
+    "durationSec": 5.03,
+    "wordTimings": [
+      {
+        "word": "Bravo!",
+        "startSec": 0,
+        "endSec": 0.706
+      },
+      {
+        "word": "You",
+        "startSec": 0.706,
+        "endSec": 0.971
+      },
+      {
+        "word": "built",
+        "startSec": 0.971,
+        "endSec": 1.412
+      },
+      {
+        "word": "a",
+        "startSec": 1.412,
+        "endSec": 1.588
+      },
+      {
+        "word": "textbook",
+        "startSec": 1.588,
+        "endSec": 2.294
+      },
+      {
+        "word": "beginner-proof",
+        "startSec": 2.294,
+        "endSec": 3.442
+      },
+      {
+        "word": "Italian",
+        "startSec": 3.442,
+        "endSec": 4.059
+      },
+      {
+        "word": "position.",
+        "startSec": 4.059,
+        "endSec": 5.03
+      }
+    ]
+  },
+  "sp-sparring-two-knights-tk-step-4-praise-b1c3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-two-knights-tk-step-4-praise-b1c3.wav",
+    "durationSec": 3.78,
+    "wordTimings": [
+      {
+        "word": "Clean",
+        "startSec": 0,
+        "endSec": 0.32
+      },
+      {
+        "word": "development!",
+        "startSec": 0.32,
+        "endSec": 1.217
+      },
+      {
+        "word": "All",
+        "startSec": 1.217,
+        "endSec": 1.409
+      },
+      {
+        "word": "your",
+        "startSec": 1.409,
+        "endSec": 1.666
+      },
+      {
+        "word": "pieces",
+        "startSec": 1.666,
+        "endSec": 2.05
+      },
+      {
+        "word": "are",
+        "startSec": 2.05,
+        "endSec": 2.242
+      },
+      {
+        "word": "ready",
+        "startSec": 2.242,
+        "endSec": 2.563
+      },
+      {
+        "word": "for",
+        "startSec": 2.563,
+        "endSec": 2.755
+      },
+      {
+        "word": "the",
+        "startSec": 2.755,
+        "endSec": 2.947
+      },
+      {
+        "word": "middlegame.",
+        "startSec": 2.947,
+        "endSec": 3.78
+      }
+    ]
+  },
+  "sp-sparring-passive-h6-intro": {
+    "audioUrl": "/audio/italian-game/sp-sparring-passive-h6-intro.wav",
+    "durationSec": 5.09,
+    "wordTimings": [
+      {
+        "word": "Your",
+        "startSec": 0,
+        "endSec": 0.339
+      },
+      {
+        "word": "opponent",
+        "startSec": 0.339,
+        "endSec": 1.018
+      },
+      {
+        "word": "plays",
+        "startSec": 1.018,
+        "endSec": 1.442
+      },
+      {
+        "word": "timidly—show",
+        "startSec": 1.442,
+        "endSec": 2.375
+      },
+      {
+        "word": "them",
+        "startSec": 2.375,
+        "endSec": 2.715
+      },
+      {
+        "word": "why",
+        "startSec": 2.715,
+        "endSec": 2.969
+      },
+      {
+        "word": "center",
+        "startSec": 2.969,
+        "endSec": 3.478
+      },
+      {
+        "word": "control",
+        "startSec": 3.478,
+        "endSec": 4.072
+      },
+      {
+        "word": "wins",
+        "startSec": 4.072,
+        "endSec": 4.411
+      },
+      {
+        "word": "games!",
+        "startSec": 4.411,
+        "endSec": 5.09
+      }
+    ]
+  },
+  "sp-sparring-passive-h6-pp-step-1-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-passive-h6-pp-step-1-nudge.wav",
+    "durationSec": 2.96,
+    "wordTimings": [
+      {
+        "word": "Develop",
+        "startSec": 0,
+        "endSec": 0.576
+      },
+      {
+        "word": "your",
+        "startSec": 0.576,
+        "endSec": 0.904
+      },
+      {
+        "word": "light-squared",
+        "startSec": 0.904,
+        "endSec": 1.891
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.891,
+        "endSec": 2.384
+      },
+      {
+        "word": "to",
+        "startSec": 2.384,
+        "endSec": 2.549
+      },
+      {
+        "word": "c4.",
+        "startSec": 2.549,
+        "endSec": 2.96
+      }
+    ]
+  },
+  "sp-sparring-passive-h6-pp-step-1-praise-f1c4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-passive-h6-pp-step-1-praise-f1c4.wav",
+    "durationSec": 2.62,
+    "wordTimings": [
+      {
+        "word": "Awesome!",
+        "startSec": 0,
+        "endSec": 0.845
+      },
+      {
+        "word": "Aiming",
+        "startSec": 0.845,
+        "endSec": 1.352
+      },
+      {
+        "word": "straight",
+        "startSec": 1.352,
+        "endSec": 2.028
+      },
+      {
+        "word": "at",
+        "startSec": 2.028,
+        "endSec": 2.197
+      },
+      {
+        "word": "f7.",
+        "startSec": 2.197,
+        "endSec": 2.62
+      }
+    ]
+  },
+  "sp-sparring-passive-h6-pp-step-2-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-passive-h6-pp-step-2-nudge.wav",
+    "durationSec": 4.41,
+    "wordTimings": [
+      {
+        "word": "Push",
+        "startSec": 0,
+        "endSec": 0.383
+      },
+      {
+        "word": "d4",
+        "startSec": 0.383,
+        "endSec": 0.575
+      },
+      {
+        "word": "right",
+        "startSec": 0.575,
+        "endSec": 1.055
+      },
+      {
+        "word": "now",
+        "startSec": 1.055,
+        "endSec": 1.342
+      },
+      {
+        "word": "to",
+        "startSec": 1.342,
+        "endSec": 1.534
+      },
+      {
+        "word": "open",
+        "startSec": 1.534,
+        "endSec": 1.917
+      },
+      {
+        "word": "up",
+        "startSec": 1.917,
+        "endSec": 2.109
+      },
+      {
+        "word": "Black’s",
+        "startSec": 2.109,
+        "endSec": 2.684
+      },
+      {
+        "word": "cramped",
+        "startSec": 2.684,
+        "endSec": 3.355
+      },
+      {
+        "word": "position!",
+        "startSec": 3.355,
+        "endSec": 4.41
+      }
+    ]
+  },
+  "sp-sparring-passive-h6-pp-step-2-praise-d2d4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-passive-h6-pp-step-2-praise-d2d4.wav",
+    "durationSec": 7.57,
+    "wordTimings": [
+      {
+        "word": "Boom!",
+        "startSec": 0,
+        "endSec": 0.697
+      },
+      {
+        "word": "Since",
+        "startSec": 0.697,
+        "endSec": 1.195
+      },
+      {
+        "word": "Black",
+        "startSec": 1.195,
+        "endSec": 1.693
+      },
+      {
+        "word": "never",
+        "startSec": 1.693,
+        "endSec": 2.191
+      },
+      {
+        "word": "played",
+        "startSec": 2.191,
+        "endSec": 2.789
+      },
+      {
+        "word": "Nc6,",
+        "startSec": 2.789,
+        "endSec": 3.387
+      },
+      {
+        "word": "you",
+        "startSec": 3.387,
+        "endSec": 3.685
+      },
+      {
+        "word": "don’t",
+        "startSec": 3.685,
+        "endSec": 4.084
+      },
+      {
+        "word": "even",
+        "startSec": 4.084,
+        "endSec": 4.482
+      },
+      {
+        "word": "need",
+        "startSec": 4.482,
+        "endSec": 4.881
+      },
+      {
+        "word": "c3",
+        "startSec": 4.881,
+        "endSec": 5.08
+      },
+      {
+        "word": "first—d4",
+        "startSec": 5.08,
+        "endSec": 5.777
+      },
+      {
+        "word": "hits",
+        "startSec": 5.777,
+        "endSec": 6.176
+      },
+      {
+        "word": "immediately!",
+        "startSec": 6.176,
+        "endSec": 7.57
+      }
+    ]
+  },
+  "sp-sparring-passive-h6-pp-step-3-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-passive-h6-pp-step-3-nudge.wav",
+    "durationSec": 3.59,
+    "wordTimings": [
+      {
+        "word": "Capture",
+        "startSec": 0,
+        "endSec": 0.698
+      },
+      {
+        "word": "on",
+        "startSec": 0.698,
+        "endSec": 0.898
+      },
+      {
+        "word": "e5",
+        "startSec": 0.898,
+        "endSec": 1.097
+      },
+      {
+        "word": "(dxe5)",
+        "startSec": 1.097,
+        "endSec": 1.496
+      },
+      {
+        "word": "or",
+        "startSec": 1.496,
+        "endSec": 1.695
+      },
+      {
+        "word": "castle",
+        "startSec": 1.695,
+        "endSec": 2.294
+      },
+      {
+        "word": "kingside",
+        "startSec": 2.294,
+        "endSec": 3.091
+      },
+      {
+        "word": "(O-O)!",
+        "startSec": 3.091,
+        "endSec": 3.59
+      }
+    ]
+  },
+  "sp-sparring-passive-h6-pp-step-3-praise-d4e5": {
+    "audioUrl": "/audio/italian-game/sp-sparring-passive-h6-pp-step-3-praise-d4e5.wav",
+    "durationSec": 5.16,
+    "wordTimings": [
+      {
+        "word": "Sharp!",
+        "startSec": 0,
+        "endSec": 0.625
+      },
+      {
+        "word": "Opening",
+        "startSec": 0.625,
+        "endSec": 1.173
+      },
+      {
+        "word": "lines",
+        "startSec": 1.173,
+        "endSec": 1.564
+      },
+      {
+        "word": "while",
+        "startSec": 1.564,
+        "endSec": 1.955
+      },
+      {
+        "word": "ahead",
+        "startSec": 1.955,
+        "endSec": 2.345
+      },
+      {
+        "word": "in",
+        "startSec": 2.345,
+        "endSec": 2.502
+      },
+      {
+        "word": "development",
+        "startSec": 2.502,
+        "endSec": 3.362
+      },
+      {
+        "word": "crushes",
+        "startSec": 3.362,
+        "endSec": 3.909
+      },
+      {
+        "word": "passive",
+        "startSec": 3.909,
+        "endSec": 4.456
+      },
+      {
+        "word": "setups.",
+        "startSec": 4.456,
+        "endSec": 5.16
+      }
+    ]
+  },
+  "sp-sparring-passive-h6-pp-step-3-praise-e1g1": {
+    "audioUrl": "/audio/italian-game/sp-sparring-passive-h6-pp-step-3-praise-e1g1.wav",
+    "durationSec": 3.69,
+    "wordTimings": [
+      {
+        "word": "Safe",
+        "startSec": 0,
+        "endSec": 0.295
+      },
+      {
+        "word": "and",
+        "startSec": 0.295,
+        "endSec": 0.517
+      },
+      {
+        "word": "strong!",
+        "startSec": 0.517,
+        "endSec": 1.181
+      },
+      {
+        "word": "Your",
+        "startSec": 1.181,
+        "endSec": 1.476
+      },
+      {
+        "word": "rook",
+        "startSec": 1.476,
+        "endSec": 1.771
+      },
+      {
+        "word": "is",
+        "startSec": 1.771,
+        "endSec": 1.919
+      },
+      {
+        "word": "coming",
+        "startSec": 1.919,
+        "endSec": 2.362
+      },
+      {
+        "word": "to",
+        "startSec": 2.362,
+        "endSec": 2.509
+      },
+      {
+        "word": "the",
+        "startSec": 2.509,
+        "endSec": 2.731
+      },
+      {
+        "word": "center",
+        "startSec": 2.731,
+        "endSec": 3.173
+      },
+      {
+        "word": "next.",
+        "startSec": 3.173,
+        "endSec": 3.69
+      }
+    ]
+  },
+  "sp-sparring-evans-gambit-intro": {
+    "audioUrl": "/audio/italian-game/sp-sparring-evans-gambit-intro.wav",
+    "durationSec": 6.12,
+    "wordTimings": [
+      {
+        "word": "Black",
+        "startSec": 0,
+        "endSec": 0.494
+      },
+      {
+        "word": "mirrors",
+        "startSec": 0.494,
+        "endSec": 1.185
+      },
+      {
+        "word": "you",
+        "startSec": 1.185,
+        "endSec": 1.481
+      },
+      {
+        "word": "with",
+        "startSec": 1.481,
+        "endSec": 1.875
+      },
+      {
+        "word": "Bc5.",
+        "startSec": 1.875,
+        "endSec": 2.468
+      },
+      {
+        "word": "Launch",
+        "startSec": 2.468,
+        "endSec": 3.06
+      },
+      {
+        "word": "the",
+        "startSec": 3.06,
+        "endSec": 3.356
+      },
+      {
+        "word": "romantic",
+        "startSec": 3.356,
+        "endSec": 4.146
+      },
+      {
+        "word": "Evans",
+        "startSec": 4.146,
+        "endSec": 4.639
+      },
+      {
+        "word": "Gambit",
+        "startSec": 4.639,
+        "endSec": 5.232
+      },
+      {
+        "word": "with",
+        "startSec": 5.232,
+        "endSec": 5.626
+      },
+      {
+        "word": "b4!",
+        "startSec": 5.626,
+        "endSec": 6.12
+      }
+    ]
+  },
+  "sp-sparring-evans-gambit-eg-step-1-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-evans-gambit-eg-step-1-nudge.wav",
+    "durationSec": 4.94,
+    "wordTimings": [
+      {
+        "word": "Push",
+        "startSec": 0,
+        "endSec": 0.38
+      },
+      {
+        "word": "your",
+        "startSec": 0.38,
+        "endSec": 0.76
+      },
+      {
+        "word": "b-pawn",
+        "startSec": 0.76,
+        "endSec": 1.235
+      },
+      {
+        "word": "two",
+        "startSec": 1.235,
+        "endSec": 1.52
+      },
+      {
+        "word": "squares",
+        "startSec": 1.52,
+        "endSec": 2.185
+      },
+      {
+        "word": "to",
+        "startSec": 2.185,
+        "endSec": 2.375
+      },
+      {
+        "word": "b4",
+        "startSec": 2.375,
+        "endSec": 2.565
+      },
+      {
+        "word": "to",
+        "startSec": 2.565,
+        "endSec": 2.755
+      },
+      {
+        "word": "launch",
+        "startSec": 2.755,
+        "endSec": 3.325
+      },
+      {
+        "word": "the",
+        "startSec": 3.325,
+        "endSec": 3.61
+      },
+      {
+        "word": "Evans",
+        "startSec": 3.61,
+        "endSec": 4.085
+      },
+      {
+        "word": "Gambit!",
+        "startSec": 4.085,
+        "endSec": 4.94
+      }
+    ]
+  },
+  "sp-sparring-evans-gambit-eg-step-1-praise-b2b4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-evans-gambit-eg-step-1-praise-b2b4.wav",
+    "durationSec": 3.59,
+    "wordTimings": [
+      {
+        "word": "Bold!",
+        "startSec": 0,
+        "endSec": 0.558
+      },
+      {
+        "word": "Black’s",
+        "startSec": 0.558,
+        "endSec": 1.037
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.037,
+        "endSec": 1.516
+      },
+      {
+        "word": "is",
+        "startSec": 1.516,
+        "endSec": 1.675
+      },
+      {
+        "word": "challenged",
+        "startSec": 1.675,
+        "endSec": 2.473
+      },
+      {
+        "word": "immediately.",
+        "startSec": 2.473,
+        "endSec": 3.59
+      }
+    ]
+  },
+  "sp-sparring-evans-gambit-eg-step-2-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-evans-gambit-eg-step-2-nudge.wav",
+    "durationSec": 2.46,
+    "wordTimings": [
+      {
+        "word": "Attack",
+        "startSec": 0,
+        "endSec": 0.547
+      },
+      {
+        "word": "Black’s",
+        "startSec": 0.547,
+        "endSec": 1.093
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.093,
+        "endSec": 1.64
+      },
+      {
+        "word": "with",
+        "startSec": 1.64,
+        "endSec": 2.004
+      },
+      {
+        "word": "c3!",
+        "startSec": 2.004,
+        "endSec": 2.46
+      }
+    ]
+  },
+  "sp-sparring-evans-gambit-eg-step-2-praise-c2c3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-evans-gambit-eg-step-2-praise-c2c3.wav",
+    "durationSec": 4.15,
+    "wordTimings": [
+      {
+        "word": "Classic",
+        "startSec": 0,
+        "endSec": 0.785
+      },
+      {
+        "word": "Evans",
+        "startSec": 0.785,
+        "endSec": 1.346
+      },
+      {
+        "word": "tempo!",
+        "startSec": 1.346,
+        "endSec": 2.243
+      },
+      {
+        "word": "Now",
+        "startSec": 2.243,
+        "endSec": 2.58
+      },
+      {
+        "word": "d4",
+        "startSec": 2.58,
+        "endSec": 2.804
+      },
+      {
+        "word": "comes",
+        "startSec": 2.804,
+        "endSec": 3.365
+      },
+      {
+        "word": "next.",
+        "startSec": 3.365,
+        "endSec": 4.15
+      }
+    ]
+  },
+  "sp-sparring-evans-gambit-eg-step-3-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-evans-gambit-eg-step-3-nudge.wav",
+    "durationSec": 3.06,
+    "wordTimings": [
+      {
+        "word": "Strike",
+        "startSec": 0,
+        "endSec": 0.525
+      },
+      {
+        "word": "the",
+        "startSec": 0.525,
+        "endSec": 0.787
+      },
+      {
+        "word": "center",
+        "startSec": 0.787,
+        "endSec": 1.311
+      },
+      {
+        "word": "immediately",
+        "startSec": 1.311,
+        "endSec": 2.273
+      },
+      {
+        "word": "with",
+        "startSec": 2.273,
+        "endSec": 2.623
+      },
+      {
+        "word": "d4!",
+        "startSec": 2.623,
+        "endSec": 3.06
+      }
+    ]
+  },
+  "sp-sparring-evans-gambit-eg-step-3-praise-d2d4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-evans-gambit-eg-step-3-praise-d2d4.wav",
+    "durationSec": 4.01,
+    "wordTimings": [
+      {
+        "word": "Wide-open",
+        "startSec": 0,
+        "endSec": 0.729
+      },
+      {
+        "word": "diagonals!",
+        "startSec": 0.729,
+        "endSec": 1.823
+      },
+      {
+        "word": "Both",
+        "startSec": 1.823,
+        "endSec": 2.187
+      },
+      {
+        "word": "bishops",
+        "startSec": 2.187,
+        "endSec": 2.825
+      },
+      {
+        "word": "roar",
+        "startSec": 2.825,
+        "endSec": 3.19
+      },
+      {
+        "word": "to",
+        "startSec": 3.19,
+        "endSec": 3.372
+      },
+      {
+        "word": "life.",
+        "startSec": 3.372,
+        "endSec": 4.01
+      }
+    ]
+  },
+  "sp-sparring-evans-gambit-eg-step-4-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-evans-gambit-eg-step-4-nudge.wav",
+    "durationSec": 3.56,
+    "wordTimings": [
+      {
+        "word": "Castle",
+        "startSec": 0,
+        "endSec": 0.445
+      },
+      {
+        "word": "kingside",
+        "startSec": 0.445,
+        "endSec": 1.038
+      },
+      {
+        "word": "(O-O)",
+        "startSec": 1.038,
+        "endSec": 1.187
+      },
+      {
+        "word": "to",
+        "startSec": 1.187,
+        "endSec": 1.335
+      },
+      {
+        "word": "keep",
+        "startSec": 1.335,
+        "endSec": 1.632
+      },
+      {
+        "word": "blazing",
+        "startSec": 1.632,
+        "endSec": 2.151
+      },
+      {
+        "word": "development",
+        "startSec": 2.151,
+        "endSec": 2.967
+      },
+      {
+        "word": "speed!",
+        "startSec": 2.967,
+        "endSec": 3.56
+      }
+    ]
+  },
+  "sp-sparring-evans-gambit-eg-step-4-praise-e1g1": {
+    "audioUrl": "/audio/italian-game/sp-sparring-evans-gambit-eg-step-4-praise-e1g1.wav",
+    "durationSec": 6.06,
+    "wordTimings": [
+      {
+        "word": "Textbook",
+        "startSec": 0,
+        "endSec": 0.673
+      },
+      {
+        "word": "Evans",
+        "startSec": 0.673,
+        "endSec": 1.094
+      },
+      {
+        "word": "Gambit!",
+        "startSec": 1.094,
+        "endSec": 1.852
+      },
+      {
+        "word": "Your",
+        "startSec": 1.852,
+        "endSec": 2.188
+      },
+      {
+        "word": "rook",
+        "startSec": 2.188,
+        "endSec": 2.525
+      },
+      {
+        "word": "joins",
+        "startSec": 2.525,
+        "endSec": 2.946
+      },
+      {
+        "word": "the",
+        "startSec": 2.946,
+        "endSec": 3.198
+      },
+      {
+        "word": "attack",
+        "startSec": 3.198,
+        "endSec": 3.703
+      },
+      {
+        "word": "while",
+        "startSec": 3.703,
+        "endSec": 4.124
+      },
+      {
+        "word": "Black’s",
+        "startSec": 4.124,
+        "endSec": 4.629
+      },
+      {
+        "word": "king",
+        "startSec": 4.629,
+        "endSec": 4.966
+      },
+      {
+        "word": "stays",
+        "startSec": 4.966,
+        "endSec": 5.387
+      },
+      {
+        "word": "stuck.",
+        "startSec": 5.387,
+        "endSec": 6.06
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-intro": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-intro.wav",
+    "durationSec": 4.84,
+    "wordTimings": [
+      {
+        "word": "Black",
+        "startSec": 0,
+        "endSec": 0.465
+      },
+      {
+        "word": "plays",
+        "startSec": 0.465,
+        "endSec": 0.931
+      },
+      {
+        "word": "Two",
+        "startSec": 0.931,
+        "endSec": 1.21
+      },
+      {
+        "word": "Knights",
+        "startSec": 1.21,
+        "endSec": 1.862
+      },
+      {
+        "word": "(3...Nf6).",
+        "startSec": 1.862,
+        "endSec": 2.513
+      },
+      {
+        "word": "Go",
+        "startSec": 2.513,
+        "endSec": 2.699
+      },
+      {
+        "word": "straight",
+        "startSec": 2.699,
+        "endSec": 3.444
+      },
+      {
+        "word": "for",
+        "startSec": 3.444,
+        "endSec": 3.723
+      },
+      {
+        "word": "f7",
+        "startSec": 3.723,
+        "endSec": 3.909
+      },
+      {
+        "word": "with",
+        "startSec": 3.909,
+        "endSec": 4.282
+      },
+      {
+        "word": "Ng5!",
+        "startSec": 4.282,
+        "endSec": 4.84
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-fl-step-1-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-fl-step-1-nudge.wav",
+    "durationSec": 5.81,
+    "wordTimings": [
+      {
+        "word": "Leap",
+        "startSec": 0,
+        "endSec": 0.628
+      },
+      {
+        "word": "your",
+        "startSec": 0.628,
+        "endSec": 1.256
+      },
+      {
+        "word": "knight",
+        "startSec": 1.256,
+        "endSec": 2.198
+      },
+      {
+        "word": "from",
+        "startSec": 2.198,
+        "endSec": 2.826
+      },
+      {
+        "word": "f3",
+        "startSec": 2.826,
+        "endSec": 3.141
+      },
+      {
+        "word": "to",
+        "startSec": 3.141,
+        "endSec": 3.455
+      },
+      {
+        "word": "g5",
+        "startSec": 3.455,
+        "endSec": 3.769
+      },
+      {
+        "word": "to",
+        "startSec": 3.769,
+        "endSec": 4.083
+      },
+      {
+        "word": "target",
+        "startSec": 4.083,
+        "endSec": 5.025
+      },
+      {
+        "word": "f7!",
+        "startSec": 5.025,
+        "endSec": 5.81
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-fl-step-1-praise-f3g5": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-fl-step-1-praise-f3g5.wav",
+    "durationSec": 2.46,
+    "wordTimings": [
+      {
+        "word": "Direct",
+        "startSec": 0,
+        "endSec": 0.59
+      },
+      {
+        "word": "double",
+        "startSec": 0.59,
+        "endSec": 1.181
+      },
+      {
+        "word": "attack",
+        "startSec": 1.181,
+        "endSec": 1.771
+      },
+      {
+        "word": "on",
+        "startSec": 1.771,
+        "endSec": 1.968
+      },
+      {
+        "word": "f7!",
+        "startSec": 1.968,
+        "endSec": 2.46
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-fl-step-2-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-fl-step-2-nudge.wav",
+    "durationSec": 4.67,
+    "wordTimings": [
+      {
+        "word": "Capture",
+        "startSec": 0,
+        "endSec": 1.022
+      },
+      {
+        "word": "on",
+        "startSec": 1.022,
+        "endSec": 1.313
+      },
+      {
+        "word": "d5",
+        "startSec": 1.313,
+        "endSec": 1.605
+      },
+      {
+        "word": "with",
+        "startSec": 1.605,
+        "endSec": 2.189
+      },
+      {
+        "word": "your",
+        "startSec": 2.189,
+        "endSec": 2.773
+      },
+      {
+        "word": "e4",
+        "startSec": 2.773,
+        "endSec": 3.065
+      },
+      {
+        "word": "pawn",
+        "startSec": 3.065,
+        "endSec": 3.648
+      },
+      {
+        "word": "(exd5).",
+        "startSec": 3.648,
+        "endSec": 4.67
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-fl-step-2-praise-e4d5": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-fl-step-2-praise-e4d5.wav",
+    "durationSec": 2.96,
+    "wordTimings": [
+      {
+        "word": "Nice!",
+        "startSec": 0,
+        "endSec": 0.648
+      },
+      {
+        "word": "You",
+        "startSec": 0.648,
+        "endSec": 0.925
+      },
+      {
+        "word": "attack",
+        "startSec": 0.925,
+        "endSec": 1.48
+      },
+      {
+        "word": "the",
+        "startSec": 1.48,
+        "endSec": 1.757
+      },
+      {
+        "word": "knight",
+        "startSec": 1.757,
+        "endSec": 2.313
+      },
+      {
+        "word": "on",
+        "startSec": 2.313,
+        "endSec": 2.498
+      },
+      {
+        "word": "c6.",
+        "startSec": 2.498,
+        "endSec": 2.96
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-fl-step-3-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-fl-step-3-nudge.wav",
+    "durationSec": 5.2,
+    "wordTimings": [
+      {
+        "word": "Sacrifice",
+        "startSec": 0,
+        "endSec": 0.883
+      },
+      {
+        "word": "the",
+        "startSec": 0.883,
+        "endSec": 1.177
+      },
+      {
+        "word": "knight",
+        "startSec": 1.177,
+        "endSec": 1.766
+      },
+      {
+        "word": "on",
+        "startSec": 1.766,
+        "endSec": 1.962
+      },
+      {
+        "word": "f7",
+        "startSec": 1.962,
+        "endSec": 2.158
+      },
+      {
+        "word": "(Nxf7)",
+        "startSec": 2.158,
+        "endSec": 2.551
+      },
+      {
+        "word": "to",
+        "startSec": 2.551,
+        "endSec": 2.747
+      },
+      {
+        "word": "drag",
+        "startSec": 2.747,
+        "endSec": 3.14
+      },
+      {
+        "word": "the",
+        "startSec": 3.14,
+        "endSec": 3.434
+      },
+      {
+        "word": "king",
+        "startSec": 3.434,
+        "endSec": 3.826
+      },
+      {
+        "word": "into",
+        "startSec": 3.826,
+        "endSec": 4.219
+      },
+      {
+        "word": "the",
+        "startSec": 4.219,
+        "endSec": 4.513
+      },
+      {
+        "word": "open!",
+        "startSec": 4.513,
+        "endSec": 5.2
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-fl-step-3-praise-g5f7": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-fl-step-3-praise-g5f7.wav",
+    "durationSec": 2.73,
+    "wordTimings": [
+      {
+        "word": "Boom!",
+        "startSec": 0,
+        "endSec": 0.597
+      },
+      {
+        "word": "Forking",
+        "startSec": 0.597,
+        "endSec": 1.194
+      },
+      {
+        "word": "the",
+        "startSec": 1.194,
+        "endSec": 1.45
+      },
+      {
+        "word": "queen",
+        "startSec": 1.45,
+        "endSec": 1.877
+      },
+      {
+        "word": "and",
+        "startSec": 1.877,
+        "endSec": 2.133
+      },
+      {
+        "word": "rook!",
+        "startSec": 2.133,
+        "endSec": 2.73
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-fl-step-3-praise-d2d4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-fl-step-3-praise-d2d4.wav",
+    "durationSec": 6.27,
+    "wordTimings": [
+      {
+        "word": "The",
+        "startSec": 0,
+        "endSec": 0.269
+      },
+      {
+        "word": "deadly",
+        "startSec": 0.269,
+        "endSec": 0.806
+      },
+      {
+        "word": "Lolli",
+        "startSec": 0.806,
+        "endSec": 1.254
+      },
+      {
+        "word": "Attack!",
+        "startSec": 1.254,
+        "endSec": 2.06
+      },
+      {
+        "word": "Even",
+        "startSec": 2.06,
+        "endSec": 2.418
+      },
+      {
+        "word": "stronger",
+        "startSec": 2.418,
+        "endSec": 3.135
+      },
+      {
+        "word": "positionally,",
+        "startSec": 3.135,
+        "endSec": 4.479
+      },
+      {
+        "word": "keeping",
+        "startSec": 4.479,
+        "endSec": 5.106
+      },
+      {
+        "word": "Nxf7",
+        "startSec": 5.106,
+        "endSec": 5.464
+      },
+      {
+        "word": "loaded.",
+        "startSec": 5.464,
+        "endSec": 6.27
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-fl-step-4-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-fl-step-4-nudge.wav",
+    "durationSec": 5.4,
+    "wordTimings": [
+      {
+        "word": "Swing",
+        "startSec": 0,
+        "endSec": 0.474
+      },
+      {
+        "word": "your",
+        "startSec": 0.474,
+        "endSec": 0.853
+      },
+      {
+        "word": "queen",
+        "startSec": 0.853,
+        "endSec": 1.326
+      },
+      {
+        "word": "to",
+        "startSec": 1.326,
+        "endSec": 1.516
+      },
+      {
+        "word": "f3",
+        "startSec": 1.516,
+        "endSec": 1.705
+      },
+      {
+        "word": "for",
+        "startSec": 1.705,
+        "endSec": 1.989
+      },
+      {
+        "word": "a",
+        "startSec": 1.989,
+        "endSec": 2.179
+      },
+      {
+        "word": "devastating",
+        "startSec": 2.179,
+        "endSec": 3.221
+      },
+      {
+        "word": "check",
+        "startSec": 3.221,
+        "endSec": 3.695
+      },
+      {
+        "word": "and",
+        "startSec": 3.695,
+        "endSec": 3.979
+      },
+      {
+        "word": "double",
+        "startSec": 3.979,
+        "endSec": 4.547
+      },
+      {
+        "word": "attack!",
+        "startSec": 4.547,
+        "endSec": 5.4
+      }
+    ]
+  },
+  "sp-sparring-fried-liver-fl-step-4-praise-d1f3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-fried-liver-fl-step-4-praise-d1f3.wav",
+    "durationSec": 5.72,
+    "wordTimings": [
+      {
+        "word": "Fried",
+        "startSec": 0,
+        "endSec": 0.502
+      },
+      {
+        "word": "Liver",
+        "startSec": 0.502,
+        "endSec": 1.004
+      },
+      {
+        "word": "perfection!",
+        "startSec": 1.004,
+        "endSec": 2.308
+      },
+      {
+        "word": "Follow",
+        "startSec": 2.308,
+        "endSec": 2.91
+      },
+      {
+        "word": "up",
+        "startSec": 2.91,
+        "endSec": 3.111
+      },
+      {
+        "word": "with",
+        "startSec": 3.111,
+        "endSec": 3.512
+      },
+      {
+        "word": "Nc3",
+        "startSec": 3.512,
+        "endSec": 3.813
+      },
+      {
+        "word": "next",
+        "startSec": 3.813,
+        "endSec": 4.215
+      },
+      {
+        "word": "to",
+        "startSec": 4.215,
+        "endSec": 4.415
+      },
+      {
+        "word": "pile",
+        "startSec": 4.415,
+        "endSec": 4.817
+      },
+      {
+        "word": "onto",
+        "startSec": 4.817,
+        "endSec": 5.218
+      },
+      {
+        "word": "d5.",
+        "startSec": 5.218,
+        "endSec": 5.72
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-intro": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-intro.wav",
+    "durationSec": 7.36,
+    "wordTimings": [
+      {
+        "word": "Black",
+        "startSec": 0,
+        "endSec": 0.624
+      },
+      {
+        "word": "offers",
+        "startSec": 0.624,
+        "endSec": 1.372
+      },
+      {
+        "word": "a",
+        "startSec": 1.372,
+        "endSec": 1.622
+      },
+      {
+        "word": "bait",
+        "startSec": 1.622,
+        "endSec": 2.121
+      },
+      {
+        "word": "pawn",
+        "startSec": 2.121,
+        "endSec": 2.62
+      },
+      {
+        "word": "with",
+        "startSec": 2.62,
+        "endSec": 3.119
+      },
+      {
+        "word": "3...Nd4?!",
+        "startSec": 3.119,
+        "endSec": 3.992
+      },
+      {
+        "word": "Stay",
+        "startSec": 3.992,
+        "endSec": 4.491
+      },
+      {
+        "word": "cool",
+        "startSec": 4.491,
+        "endSec": 4.99
+      },
+      {
+        "word": "and",
+        "startSec": 4.99,
+        "endSec": 5.364
+      },
+      {
+        "word": "punish",
+        "startSec": 5.364,
+        "endSec": 6.113
+      },
+      {
+        "word": "the",
+        "startSec": 6.113,
+        "endSec": 6.487
+      },
+      {
+        "word": "trap.",
+        "startSec": 6.487,
+        "endSec": 7.36
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-bt-step-1-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-bt-step-1-nudge.wav",
+    "durationSec": 7.99,
+    "wordTimings": [
+      {
+        "word": "Capture",
+        "startSec": 0,
+        "endSec": 0.948
+      },
+      {
+        "word": "Black’s",
+        "startSec": 0.948,
+        "endSec": 1.761
+      },
+      {
+        "word": "knight",
+        "startSec": 1.761,
+        "endSec": 2.573
+      },
+      {
+        "word": "on",
+        "startSec": 2.573,
+        "endSec": 2.844
+      },
+      {
+        "word": "d4",
+        "startSec": 2.844,
+        "endSec": 3.115
+      },
+      {
+        "word": "(Nxd4)",
+        "startSec": 3.115,
+        "endSec": 3.656
+      },
+      {
+        "word": "—",
+        "startSec": 3.656,
+        "endSec": 4.334
+      },
+      {
+        "word": "do",
+        "startSec": 4.334,
+        "endSec": 4.604
+      },
+      {
+        "word": "NOT",
+        "startSec": 4.604,
+        "endSec": 5.011
+      },
+      {
+        "word": "take",
+        "startSec": 5.011,
+        "endSec": 5.552
+      },
+      {
+        "word": "e5",
+        "startSec": 5.552,
+        "endSec": 5.823
+      },
+      {
+        "word": "or",
+        "startSec": 5.823,
+        "endSec": 6.094
+      },
+      {
+        "word": "you",
+        "startSec": 6.094,
+        "endSec": 6.5
+      },
+      {
+        "word": "allow",
+        "startSec": 6.5,
+        "endSec": 7.177
+      },
+      {
+        "word": "Qg5!",
+        "startSec": 7.177,
+        "endSec": 7.99
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-bt-step-1-praise-f3d4": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-bt-step-1-praise-f3d4.wav",
+    "durationSec": 2.99,
+    "wordTimings": [
+      {
+        "word": "Trap",
+        "startSec": 0,
+        "endSec": 0.386
+      },
+      {
+        "word": "dodged!",
+        "startSec": 0.386,
+        "endSec": 1.254
+      },
+      {
+        "word": "Clean",
+        "startSec": 1.254,
+        "endSec": 1.736
+      },
+      {
+        "word": "refutation.",
+        "startSec": 1.736,
+        "endSec": 2.99
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-bt-step-1-praise-c2c3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-bt-step-1-praise-c2c3.wav",
+    "durationSec": 3.17,
+    "wordTimings": [
+      {
+        "word": "Smart!",
+        "startSec": 0,
+        "endSec": 0.65
+      },
+      {
+        "word": "Kicks",
+        "startSec": 0.65,
+        "endSec": 1.057
+      },
+      {
+        "word": "the",
+        "startSec": 1.057,
+        "endSec": 1.301
+      },
+      {
+        "word": "knight",
+        "startSec": 1.301,
+        "endSec": 1.788
+      },
+      {
+        "word": "out",
+        "startSec": 1.788,
+        "endSec": 2.032
+      },
+      {
+        "word": "immediately.",
+        "startSec": 2.032,
+        "endSec": 3.17
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-bt-step-2-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-bt-step-2-nudge.wav",
+    "durationSec": 4.52,
+    "wordTimings": [
+      {
+        "word": "Castle",
+        "startSec": 0,
+        "endSec": 0.714
+      },
+      {
+        "word": "kingside",
+        "startSec": 0.714,
+        "endSec": 1.665
+      },
+      {
+        "word": "(O-O)",
+        "startSec": 1.665,
+        "endSec": 1.903
+      },
+      {
+        "word": "or",
+        "startSec": 1.903,
+        "endSec": 2.141
+      },
+      {
+        "word": "challenge",
+        "startSec": 2.141,
+        "endSec": 3.212
+      },
+      {
+        "word": "d4",
+        "startSec": 3.212,
+        "endSec": 3.449
+      },
+      {
+        "word": "with",
+        "startSec": 3.449,
+        "endSec": 3.925
+      },
+      {
+        "word": "c3.",
+        "startSec": 3.925,
+        "endSec": 4.52
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-bt-step-2-praise-e1g1": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-bt-step-2-praise-e1g1.wav",
+    "durationSec": 5.56,
+    "wordTimings": [
+      {
+        "word": "Safe",
+        "startSec": 0,
+        "endSec": 0.348
+      },
+      {
+        "word": "king,",
+        "startSec": 0.348,
+        "endSec": 0.956
+      },
+      {
+        "word": "huge",
+        "startSec": 0.956,
+        "endSec": 1.303
+      },
+      {
+        "word": "lead",
+        "startSec": 1.303,
+        "endSec": 1.651
+      },
+      {
+        "word": "in",
+        "startSec": 1.651,
+        "endSec": 1.824
+      },
+      {
+        "word": "development—Black’s",
+        "startSec": 1.824,
+        "endSec": 3.301
+      },
+      {
+        "word": "trap",
+        "startSec": 3.301,
+        "endSec": 3.649
+      },
+      {
+        "word": "backfired",
+        "startSec": 3.649,
+        "endSec": 4.431
+      },
+      {
+        "word": "completely!",
+        "startSec": 4.431,
+        "endSec": 5.56
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-bt-step-2-praise-c2c3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-bt-step-2-praise-c2c3.wav",
+    "durationSec": 4.51,
+    "wordTimings": [
+      {
+        "word": "Undermines",
+        "startSec": 0,
+        "endSec": 0.94
+      },
+      {
+        "word": "Black’s",
+        "startSec": 0.94,
+        "endSec": 1.503
+      },
+      {
+        "word": "overextended",
+        "startSec": 1.503,
+        "endSec": 2.631
+      },
+      {
+        "word": "d4",
+        "startSec": 2.631,
+        "endSec": 2.819
+      },
+      {
+        "word": "pawn",
+        "startSec": 2.819,
+        "endSec": 3.195
+      },
+      {
+        "word": "immediately!",
+        "startSec": 3.195,
+        "endSec": 4.51
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-bt-step-3-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-bt-step-3-nudge.wav",
+    "durationSec": 6.03,
+    "wordTimings": [
+      {
+        "word": "Push",
+        "startSec": 0,
+        "endSec": 0.536
+      },
+      {
+        "word": "e5",
+        "startSec": 0.536,
+        "endSec": 0.804
+      },
+      {
+        "word": "to",
+        "startSec": 0.804,
+        "endSec": 1.072
+      },
+      {
+        "word": "hit",
+        "startSec": 1.072,
+        "endSec": 1.474
+      },
+      {
+        "word": "Black’s",
+        "startSec": 1.474,
+        "endSec": 2.278
+      },
+      {
+        "word": "knight",
+        "startSec": 2.278,
+        "endSec": 3.082
+      },
+      {
+        "word": "or",
+        "startSec": 3.082,
+        "endSec": 3.35
+      },
+      {
+        "word": "challenge",
+        "startSec": 3.35,
+        "endSec": 4.556
+      },
+      {
+        "word": "d4",
+        "startSec": 4.556,
+        "endSec": 4.824
+      },
+      {
+        "word": "with",
+        "startSec": 4.824,
+        "endSec": 5.36
+      },
+      {
+        "word": "c3!",
+        "startSec": 5.36,
+        "endSec": 6.03
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-bt-step-3-praise-e4e5": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-bt-step-3-praise-e4e5.wav",
+    "durationSec": 4.12,
+    "wordTimings": [
+      {
+        "word": "Strong!",
+        "startSec": 0,
+        "endSec": 0.651
+      },
+      {
+        "word": "Kicks",
+        "startSec": 0.651,
+        "endSec": 1.012
+      },
+      {
+        "word": "the",
+        "startSec": 1.012,
+        "endSec": 1.229
+      },
+      {
+        "word": "knight",
+        "startSec": 1.229,
+        "endSec": 1.662
+      },
+      {
+        "word": "backward",
+        "startSec": 1.662,
+        "endSec": 2.241
+      },
+      {
+        "word": "while",
+        "startSec": 2.241,
+        "endSec": 2.602
+      },
+      {
+        "word": "dominating",
+        "startSec": 2.602,
+        "endSec": 3.325
+      },
+      {
+        "word": "the",
+        "startSec": 3.325,
+        "endSec": 3.542
+      },
+      {
+        "word": "board.",
+        "startSec": 3.542,
+        "endSec": 4.12
+      }
+    ]
+  },
+  "sp-sparring-blackburne-trap-bt-step-3-praise-c2c3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-blackburne-trap-bt-step-3-praise-c2c3.wav",
+    "durationSec": 4.37,
+    "wordTimings": [
+      {
+        "word": "Clean!",
+        "startSec": 0,
+        "endSec": 0.603
+      },
+      {
+        "word": "Opens",
+        "startSec": 0.603,
+        "endSec": 0.979
+      },
+      {
+        "word": "up",
+        "startSec": 0.979,
+        "endSec": 1.13
+      },
+      {
+        "word": "the",
+        "startSec": 1.13,
+        "endSec": 1.356
+      },
+      {
+        "word": "board",
+        "startSec": 1.356,
+        "endSec": 1.733
+      },
+      {
+        "word": "while",
+        "startSec": 1.733,
+        "endSec": 2.11
+      },
+      {
+        "word": "your",
+        "startSec": 2.11,
+        "endSec": 2.411
+      },
+      {
+        "word": "king",
+        "startSec": 2.411,
+        "endSec": 2.712
+      },
+      {
+        "word": "is",
+        "startSec": 2.712,
+        "endSec": 2.863
+      },
+      {
+        "word": "already",
+        "startSec": 2.863,
+        "endSec": 3.391
+      },
+      {
+        "word": "tucked",
+        "startSec": 3.391,
+        "endSec": 3.843
+      },
+      {
+        "word": "away.",
+        "startSec": 3.843,
+        "endSec": 4.37
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-intro": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-intro.wav",
+    "durationSec": 7.62,
+    "wordTimings": [
+      {
+        "word": "Black",
+        "startSec": 0,
+        "endSec": 0.552
+      },
+      {
+        "word": "plays",
+        "startSec": 0.552,
+        "endSec": 1.104
+      },
+      {
+        "word": "calmly",
+        "startSec": 1.104,
+        "endSec": 1.767
+      },
+      {
+        "word": "with",
+        "startSec": 1.767,
+        "endSec": 2.209
+      },
+      {
+        "word": "Bc5",
+        "startSec": 2.209,
+        "endSec": 2.54
+      },
+      {
+        "word": "and",
+        "startSec": 2.54,
+        "endSec": 2.871
+      },
+      {
+        "word": "d6.",
+        "startSec": 2.871,
+        "endSec": 3.423
+      },
+      {
+        "word": "Build",
+        "startSec": 3.423,
+        "endSec": 3.976
+      },
+      {
+        "word": "an",
+        "startSec": 3.976,
+        "endSec": 4.197
+      },
+      {
+        "word": "unbreakable",
+        "startSec": 4.197,
+        "endSec": 5.411
+      },
+      {
+        "word": "positional",
+        "startSec": 5.411,
+        "endSec": 6.516
+      },
+      {
+        "word": "squeeze!",
+        "startSec": 6.516,
+        "endSec": 7.62
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-gp-step-1-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-gp-step-1-nudge.wav",
+    "durationSec": 4.85,
+    "wordTimings": [
+      {
+        "word": "Play",
+        "startSec": 0,
+        "endSec": 0.431
+      },
+      {
+        "word": "d3",
+        "startSec": 0.431,
+        "endSec": 0.647
+      },
+      {
+        "word": "to",
+        "startSec": 0.647,
+        "endSec": 0.862
+      },
+      {
+        "word": "lock",
+        "startSec": 0.862,
+        "endSec": 1.293
+      },
+      {
+        "word": "in",
+        "startSec": 1.293,
+        "endSec": 1.509
+      },
+      {
+        "word": "the",
+        "startSec": 1.509,
+        "endSec": 1.832
+      },
+      {
+        "word": "Giuoco",
+        "startSec": 1.832,
+        "endSec": 2.479
+      },
+      {
+        "word": "Pianissimo",
+        "startSec": 2.479,
+        "endSec": 3.557
+      },
+      {
+        "word": "structure.",
+        "startSec": 3.557,
+        "endSec": 4.85
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-gp-step-1-praise-d2d3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-gp-step-1-praise-d2d3.wav",
+    "durationSec": 3.64,
+    "wordTimings": [
+      {
+        "word": "Ultra-solid!",
+        "startSec": 0,
+        "endSec": 0.845
+      },
+      {
+        "word": "Opens",
+        "startSec": 0.845,
+        "endSec": 1.17
+      },
+      {
+        "word": "your",
+        "startSec": 1.17,
+        "endSec": 1.43
+      },
+      {
+        "word": "dark-squared",
+        "startSec": 1.43,
+        "endSec": 2.145
+      },
+      {
+        "word": "bishop",
+        "startSec": 2.145,
+        "endSec": 2.535
+      },
+      {
+        "word": "without",
+        "startSec": 2.535,
+        "endSec": 2.99
+      },
+      {
+        "word": "rushing.",
+        "startSec": 2.99,
+        "endSec": 3.64
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-gp-step-2-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-gp-step-2-nudge.wav",
+    "durationSec": 6.43,
+    "wordTimings": [
+      {
+        "word": "Push",
+        "startSec": 0,
+        "endSec": 0.415
+      },
+      {
+        "word": "c3",
+        "startSec": 0.415,
+        "endSec": 0.622
+      },
+      {
+        "word": "to",
+        "startSec": 0.622,
+        "endSec": 0.83
+      },
+      {
+        "word": "build",
+        "startSec": 0.83,
+        "endSec": 1.348
+      },
+      {
+        "word": "flexible",
+        "startSec": 1.348,
+        "endSec": 2.178
+      },
+      {
+        "word": "control",
+        "startSec": 2.178,
+        "endSec": 2.904
+      },
+      {
+        "word": "over",
+        "startSec": 2.904,
+        "endSec": 3.319
+      },
+      {
+        "word": "d4",
+        "startSec": 3.319,
+        "endSec": 3.526
+      },
+      {
+        "word": "and",
+        "startSec": 3.526,
+        "endSec": 3.837
+      },
+      {
+        "word": "prepare",
+        "startSec": 3.837,
+        "endSec": 4.563
+      },
+      {
+        "word": "a",
+        "startSec": 4.563,
+        "endSec": 4.771
+      },
+      {
+        "word": "bishop",
+        "startSec": 4.771,
+        "endSec": 5.393
+      },
+      {
+        "word": "retreat.",
+        "startSec": 5.393,
+        "endSec": 6.43
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-gp-step-2-praise-c2c3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-gp-step-2-praise-c2c3.wav",
+    "durationSec": 5.07,
+    "wordTimings": [
+      {
+        "word": "Exact!",
+        "startSec": 0,
+        "endSec": 0.811
+      },
+      {
+        "word": "Your",
+        "startSec": 0.811,
+        "endSec": 1.217
+      },
+      {
+        "word": "c4",
+        "startSec": 1.217,
+        "endSec": 1.42
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.42,
+        "endSec": 2.028
+      },
+      {
+        "word": "now",
+        "startSec": 2.028,
+        "endSec": 2.332
+      },
+      {
+        "word": "has",
+        "startSec": 2.332,
+        "endSec": 2.636
+      },
+      {
+        "word": "a",
+        "startSec": 2.636,
+        "endSec": 2.839
+      },
+      {
+        "word": "permanent",
+        "startSec": 2.839,
+        "endSec": 3.752
+      },
+      {
+        "word": "home",
+        "startSec": 3.752,
+        "endSec": 4.157
+      },
+      {
+        "word": "on",
+        "startSec": 4.157,
+        "endSec": 4.36
+      },
+      {
+        "word": "b3/c2.",
+        "startSec": 4.36,
+        "endSec": 5.07
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-gp-step-3-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-gp-step-3-nudge.wav",
+    "durationSec": 3.13,
+    "wordTimings": [
+      {
+        "word": "Castle",
+        "startSec": 0,
+        "endSec": 0.783
+      },
+      {
+        "word": "kingside",
+        "startSec": 0.783,
+        "endSec": 1.826
+      },
+      {
+        "word": "(O-O)",
+        "startSec": 1.826,
+        "endSec": 2.087
+      },
+      {
+        "word": "first.",
+        "startSec": 2.087,
+        "endSec": 3.13
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-gp-step-3-praise-e1g1": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-gp-step-3-praise-e1g1.wav",
+    "durationSec": 6.06,
+    "wordTimings": [
+      {
+        "word": "King",
+        "startSec": 0,
+        "endSec": 0.638
+      },
+      {
+        "word": "is",
+        "startSec": 0.638,
+        "endSec": 0.957
+      },
+      {
+        "word": "safe!",
+        "startSec": 0.957,
+        "endSec": 2.073
+      },
+      {
+        "word": "Ready",
+        "startSec": 2.073,
+        "endSec": 2.871
+      },
+      {
+        "word": "for",
+        "startSec": 2.871,
+        "endSec": 3.349
+      },
+      {
+        "word": "Re1",
+        "startSec": 3.349,
+        "endSec": 3.827
+      },
+      {
+        "word": "and",
+        "startSec": 3.827,
+        "endSec": 4.306
+      },
+      {
+        "word": "Nbd2–f1–g3.",
+        "startSec": 4.306,
+        "endSec": 6.06
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-gp-step-4-nudge": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-gp-step-4-nudge.wav",
+    "durationSec": 4.99,
+    "wordTimings": [
+      {
+        "word": "Retreat",
+        "startSec": 0,
+        "endSec": 0.699
+      },
+      {
+        "word": "your",
+        "startSec": 0.699,
+        "endSec": 1.098
+      },
+      {
+        "word": "bishop",
+        "startSec": 1.098,
+        "endSec": 1.697
+      },
+      {
+        "word": "to",
+        "startSec": 1.697,
+        "endSec": 1.896
+      },
+      {
+        "word": "b3",
+        "startSec": 1.896,
+        "endSec": 2.096
+      },
+      {
+        "word": "so",
+        "startSec": 2.096,
+        "endSec": 2.295
+      },
+      {
+        "word": "Black",
+        "startSec": 2.295,
+        "endSec": 2.794
+      },
+      {
+        "word": "can’t",
+        "startSec": 2.794,
+        "endSec": 3.194
+      },
+      {
+        "word": "harass",
+        "startSec": 3.194,
+        "endSec": 3.792
+      },
+      {
+        "word": "it",
+        "startSec": 3.792,
+        "endSec": 3.992
+      },
+      {
+        "word": "with",
+        "startSec": 3.992,
+        "endSec": 4.391
+      },
+      {
+        "word": "...Na5.",
+        "startSec": 4.391,
+        "endSec": 4.99
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-gp-step-4-praise-c4b3": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-gp-step-4-praise-c4b3.wav",
+    "durationSec": 6.57,
+    "wordTimings": [
+      {
+        "word": "Grandmaster",
+        "startSec": 0,
+        "endSec": 1.225
+      },
+      {
+        "word": "Italian!",
+        "startSec": 1.225,
+        "endSec": 2.338
+      },
+      {
+        "word": "Your",
+        "startSec": 2.338,
+        "endSec": 2.784
+      },
+      {
+        "word": "bishop",
+        "startSec": 2.784,
+        "endSec": 3.452
+      },
+      {
+        "word": "stays",
+        "startSec": 3.452,
+        "endSec": 4.009
+      },
+      {
+        "word": "safe",
+        "startSec": 4.009,
+        "endSec": 4.454
+      },
+      {
+        "word": "and",
+        "startSec": 4.454,
+        "endSec": 4.788
+      },
+      {
+        "word": "eyes",
+        "startSec": 4.788,
+        "endSec": 5.234
+      },
+      {
+        "word": "f7",
+        "startSec": 5.234,
+        "endSec": 5.456
+      },
+      {
+        "word": "forever.",
+        "startSec": 5.456,
+        "endSec": 6.57
+      }
+    ]
+  },
+  "sp-sparring-giuoco-pianissimo-gp-step-4-praise-f1e1": {
+    "audioUrl": "/audio/italian-game/sp-sparring-giuoco-pianissimo-gp-step-4-praise-f1e1.wav",
+    "durationSec": 6.17,
+    "wordTimings": [
+      {
+        "word": "Textbook",
+        "startSec": 0,
+        "endSec": 0.866
+      },
+      {
+        "word": "prophylaxis!",
+        "startSec": 0.866,
+        "endSec": 2.381
+      },
+      {
+        "word": "Clears",
+        "startSec": 2.381,
+        "endSec": 3.031
+      },
+      {
+        "word": "f1",
+        "startSec": 3.031,
+        "endSec": 3.247
+      },
+      {
+        "word": "for",
+        "startSec": 3.247,
+        "endSec": 3.572
+      },
+      {
+        "word": "the",
+        "startSec": 3.572,
+        "endSec": 3.897
+      },
+      {
+        "word": "famous",
+        "startSec": 3.897,
+        "endSec": 4.546
+      },
+      {
+        "word": "Nbd2–f1–g3",
+        "startSec": 4.546,
+        "endSec": 5.412
+      },
+      {
+        "word": "trip.",
+        "startSec": 5.412,
+        "endSec": 6.17
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 :root {
   color-scheme: light dark;
+  --target-size: 36px;
 
   /* Raw palette tokens */
   --bg-light: #f6f4ef;
@@ -129,7 +130,19 @@ body {
   color: var(--text);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.5;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 /* Canonical accessible visually-hidden utility */
@@ -163,6 +176,12 @@ body {
   outline-offset: 2px;
 }
 
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
 button,
 select,
 input {
@@ -171,7 +190,10 @@ input {
 
 button {
   cursor: pointer;
-  min-block-size: 36px;
+}
+
+:where(button:not(.square-btn), select) {
+  min-block-size: var(--target-size);
 }
 
 /* Brand-consistent range slider fallback when accent-color is unsupported */
@@ -220,9 +242,16 @@ button {
 
 /* App Shell */
 .app-shell {
-  min-height: 100dvh;
+  min-block-size: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+#main-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
 }
 
 .topbar {
@@ -304,13 +333,14 @@ button {
 
 /* Main Workspace Layout */
 .workspace-grid {
-  width: min(1280px, 100%);
-  margin: 0 auto;
-  padding: 1rem 1.25rem 2rem;
+  inline-size: 100%;
+  margin-inline: auto;
+  padding: 0.75rem 1rem 1.25rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 23vw, 390px);
+  gap: 1rem;
   align-items: start;
+  flex: 1;
 }
 
 @media (max-width: 960px) {
@@ -392,13 +422,361 @@ button {
 
 .board-viewport {
   position: relative;
-  width: 100%;
+  width: min(100%, 75dvh);
   aspect-ratio: 1 / 1;
-  overflow: hidden;
+  overflow: clip;
   border-radius: 0.7rem;
   border: 2px solid var(--border);
-  background: #14191f;
+  background: #1b110b;
   user-select: none;
+  container: board / inline-size;
+}
+
+.board-viewport.board-3d-viewport {
+  width: 100%;
+  max-height: 76dvh;
+  aspect-ratio: 1.08 / 1;
+  border-color: #462b1a;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+}
+
+.board-3d-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating 3D-Projected Annotation & Road Suggestion Pills */
+.board-pill-layer {
+  --pill-responsive: 1;
+  --pill-scale-effective: calc(var(--pill-scale, 0.75) * var(--pill-responsive, 1));
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.board-road-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(0.32rem * var(--pill-scale-effective));
+  min-block-size: 0;
+  padding: calc(0.24rem * var(--pill-scale-effective)) calc(0.56rem * var(--pill-scale-effective));
+  border-radius: calc(6px * var(--pill-scale-effective));
+  border: 1px solid rgba(58, 38, 24, 0.18);
+  box-shadow: 0 6px 16px rgba(10, 6, 4, 0.38);
+  font-size: calc(0.84rem * var(--pill-scale-effective));
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  backdrop-filter: blur(2px);
+  will-change: transform, opacity;
+  transition: opacity 0.16s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.board-road-pill.primary {
+  background: rgba(235, 94, 60, 0.94);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 16px rgba(235, 94, 60, 0.26);
+}
+
+.board-road-pill.primary[data-visible='true'] {
+  opacity: var(--pill-opacity, 0.75);
+}
+
+.board-road-pill.primary[data-visible='true']:hover,
+.board-road-pill.primary[data-visible='true']:focus-visible,
+.board-road-pill.primary[data-visible='true'].hovered {
+  opacity: 0.98;
+  background: rgba(235, 94, 60, 0.96);
+}
+
+.board-road-pill.primary::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid rgba(235, 94, 60, 0.94);
+}
+
+.board-road-pill.primary[data-visible='true']:hover::after,
+.board-road-pill.primary[data-visible='true']:focus-visible::after,
+.board-road-pill.primary[data-visible='true'].hovered::after {
+  border-top-color: rgba(235, 94, 60, 0.96);
+}
+
+.board-road-pill.secondary {
+  background: rgba(246, 239, 225, 0.92);
+  color: #261b12;
+  box-shadow: 0 4px 12px rgba(10, 6, 4, 0.24);
+}
+
+.board-road-pill.secondary[data-visible='true'] {
+  opacity: var(--pill-opacity, 0.75);
+}
+
+.board-road-pill.secondary[data-visible='true']:hover,
+.board-road-pill.secondary[data-visible='true']:focus-visible,
+.board-road-pill.secondary[data-visible='true'].hovered {
+  opacity: 0.98;
+  background: rgba(235, 94, 60, 0.95);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.road-pill-san {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: calc(0.84rem * var(--pill-scale-effective));
+}
+
+.road-pill-label {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: calc(0.98rem * var(--pill-scale-effective));
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.board-badge-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: calc(0.2rem * var(--pill-scale-effective)) calc(0.54rem * var(--pill-scale-effective));
+  border-radius: 999px;
+  background: rgba(15, 20, 28, 0.88);
+  color: #f8fafc;
+  font-size: calc(0.76rem * var(--pill-scale-effective));
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  backdrop-filter: blur(2px);
+  will-change: transform, opacity;
+  transition: opacity 0.15s ease;
+}
+
+.board-badge-pill[data-visible='true'] {
+  opacity: var(--pill-opacity, 0.75);
+}
+
+.board-badge-pill.variant-threat {
+  border-color: rgba(244, 63, 94, 0.85);
+}
+
+.board-badge-pill.variant-gold {
+  border-color: rgba(245, 158, 11, 0.85);
+}
+
+.board-badge-pill.variant-plan {
+  border-color: rgba(16, 185, 129, 0.85);
+}
+
+/* Floating Cream Compass (Opening Atlas signature control) */
+.board-compass {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 48px;
+  height: 48px;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+  z-index: 8;
+  transition: transform 0.15s ease;
+}
+
+.board-compass:hover {
+  transform: scale(1.06);
+}
+
+/* Floating Bottom 3D View Controls */
+.board-3d-controls {
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+  user-select: none;
+  z-index: 8;
+}
+
+.board-3d-hint {
+  font-size: 0.7rem;
+  color: rgba(241, 229, 207, 0.78);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+
+.board-3d-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  pointer-events: auto;
+}
+
+.board-3d-opacity-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 28px;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 229, 207, 0.28);
+  background: rgba(24, 15, 10, 0.82);
+  backdrop-filter: blur(6px);
+  color: #f4ebe0;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.board-3d-opacity-range {
+  inline-size: 62px;
+  block-size: 20px;
+  margin: 0;
+  accent-color: #eb5e3c;
+  cursor: pointer;
+}
+
+.board-3d-opacity-value {
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 3.6ch;
+  text-align: end;
+  color: rgba(244, 235, 224, 0.88);
+}
+
+.board-3d-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 28px;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 229, 207, 0.28);
+  background: rgba(24, 15, 10, 0.82);
+  backdrop-filter: blur(6px);
+  color: #f4ebe0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.board-3d-pill-btn:hover,
+.board-3d-pill-btn[aria-pressed='true'] {
+  background: rgba(245, 239, 226, 0.94);
+  color: #24170f;
+  border-color: #f5efe2;
+}
+
+@media (min-width: 961px) {
+  .stage-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+    block-size: clamp(540px, calc(100dvh - 5.75rem), 1400px);
+  }
+
+  .stage-header-row {
+    margin-block-end: 0.5rem;
+  }
+
+  .board-theater {
+    flex: 1;
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .board-viewport {
+    inline-size: min(100%, calc(100dvh - 14.5rem));
+    block-size: auto;
+    max-block-size: 100%;
+    margin-inline: auto;
+    align-self: center;
+  }
+
+  .board-viewport.board-3d-viewport {
+    inline-size: 100%;
+    block-size: 100%;
+    max-block-size: none;
+    aspect-ratio: auto;
+    margin-inline: 0;
+    align-self: stretch;
+  }
+
+  .player-controls {
+    margin-block-start: 0.6rem;
+  }
+}
+
+@container board (inline-size > 900px) {
+  .board-compass {
+    width: 56px;
+    height: 56px;
+    top: 0.85rem;
+    right: 0.85rem;
+  }
+  .board-3d-controls {
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.75rem;
+  }
+  .board-3d-hint {
+    font-size: 0.76rem;
+  }
+  .board-3d-pill-btn {
+    min-block-size: 32px;
+    padding: 0.3rem 0.72rem;
+    font-size: 0.78rem;
+  }
+  .board-3d-opacity-control {
+    min-block-size: 32px;
+    padding: 0.2rem 0.72rem;
+    font-size: 0.78rem;
+  }
+  .board-3d-opacity-range {
+    inline-size: 70px;
+  }
+}
+
+@container board (inline-size < 980px) {
+  .board-3d-hint {
+    display: none;
+  }
+  .board-3d-controls {
+    justify-content: flex-end;
+  }
+}
+
+@container board (inline-size < 460px) {
+  .board-compass {
+    width: 38px;
+    height: 38px;
+    top: 0.45rem;
+    right: 0.45rem;
+  }
+  .board-pill-layer {
+    --pill-responsive: 0.86;
+  }
 }
 
 .board-camera {
@@ -434,6 +812,12 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .board-camera[class*='cam-'] {
+    transform: none;
+  }
+}
+
+@container board (inline-size < 440px) {
   .board-camera[class*='cam-'] {
     transform: none;
   }
@@ -537,7 +921,8 @@ button {
   position: absolute;
   top: 2px;
   left: 3px;
-  font-size: clamp(8px, 1.1vw, 11px);
+  font-size: clamp(8px, 2.4cqi, 11px);
+  line-height: 1;
   font-weight: 700;
   opacity: 0.72;
   color: #302419;
@@ -554,12 +939,43 @@ button {
   position: absolute;
   bottom: 2px;
   right: 3px;
-  font-size: clamp(8px, 1.1vw, 11px);
+  font-size: clamp(8px, 2.4cqi, 11px);
+  line-height: 1;
   font-weight: 700;
   opacity: 0.72;
   color: #302419;
   pointer-events: none;
   z-index: 1;
+}
+
+@container board (inline-size < 340px) {
+  .coord-rank {
+    top: 1px;
+    left: 2px;
+  }
+  .coord-file {
+    bottom: 1px;
+    right: 2px;
+  }
+  .piece-wrap {
+    width: 78%;
+    height: 78%;
+  }
+  .square-badge-label {
+    font-size: 8px;
+    padding: 1px 4px;
+    bottom: 2px;
+  }
+  .kinetic-callout {
+    top: 0.35rem;
+    padding: 0.28rem 0.65rem;
+  }
+  .kinetic-callout strong {
+    font-size: 0.74rem;
+  }
+  .kinetic-callout span {
+    font-size: 0.66rem;
+  }
 }
 
 .legal-dot {
@@ -693,8 +1109,8 @@ button {
 /* Floating Dragged Piece */
 .drag-ghost {
   position: fixed;
-  width: 64px;
-  height: 64px;
+  width: clamp(44px, 14vw, 64px);
+  height: clamp(44px, 14vw, 64px);
   pointer-events: none;
   z-index: 90;
   transform: translate(-50%, -50%);
@@ -955,7 +1371,7 @@ dialog.app-dialog::backdrop {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 0.75rem;
   margin-top: 0.85rem;
 }
@@ -986,4 +1402,350 @@ dialog.app-dialog::backdrop {
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
+}
+
+/* Opening Atlas-inspired Next-Move Suggestion Card */
+.atlas-suggest-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.atlas-pos-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.atlas-eco-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.atlas-pos-title {
+  margin: 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.atlas-pos-moves {
+  margin: 0.1rem 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.atlas-presets-section {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.atlas-presets-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.atlas-preset-pill {
+  min-block-size: 32px;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #b89872 45%, var(--border));
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.atlas-preset-pill:hover,
+.atlas-preset-pill.active {
+  border-color: #eb5e3c;
+  background: color-mix(in srgb, #eb5e3c 14%, var(--surface));
+  color: var(--text);
+}
+
+.atlas-primary-box {
+  background: color-mix(in srgb, #eadcc6 42%, var(--surface));
+  border: 1px solid color-mix(in srgb, #b89872 38%, var(--border));
+  border-radius: 0.8rem;
+  padding: 0.85rem 0.95rem;
+}
+
+:root[data-theme='dark'] .atlas-primary-box {
+  background: color-mix(in srgb, #3a291e 55%, var(--surface));
+  border-color: color-mix(in srgb, #8c6443 45%, var(--border));
+}
+
+.atlas-primary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.atlas-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.12rem;
+}
+
+.atlas-primary-move-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.atlas-primary-san {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #e25330;
+  line-height: 1.1;
+}
+
+.atlas-primary-label {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.atlas-take-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.55rem;
+  border: 0;
+  background: #211913;
+  color: #f8f2e7;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.atlas-take-btn:hover {
+  background: #eb5e3c;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .atlas-take-btn {
+  background: #eb5e3c;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .atlas-take-btn:hover {
+  background: #f27252;
+}
+
+.atlas-primary-desc {
+  margin: 0.55rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.atlas-roads-heading {
+  margin: 0 0 0.45rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.atlas-road-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.atlas-road-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.atlas-road-btn:hover,
+.atlas-road-btn.hovered {
+  border-color: #eb5e3c;
+  background: color-mix(in srgb, #eb5e3c 9%, var(--surface));
+}
+
+.atlas-road-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.atlas-road-san {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.atlas-road-label {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--muted);
+}
+
+.atlas-road-track {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+  overflow: hidden;
+}
+
+.atlas-road-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eb5e3c 0%, #e5a959 100%);
+}
+
+/* Mobile Form-Factor Adaptation */
+@media (max-width: 640px) {
+  .board-viewport.board-3d-viewport {
+    aspect-ratio: 1 / 1;
+    max-height: 68dvh;
+  }
+
+  .board-3d-pill-btn {
+    min-block-size: 32px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .board-3d-opacity-label {
+    display: none;
+  }
+
+  .board-3d-opacity-range {
+    inline-size: 50px;
+  }
+  .topbar {
+    padding: 0.55rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .brand-lockup {
+    gap: 0.55rem;
+  }
+
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+  }
+
+  .brand-title {
+    font-size: 1.18rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.72rem;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    gap: 0.35rem;
+  }
+
+  .topbar-actions .pill-btn,
+  .topbar-actions .icon-btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.76rem;
+    gap: 0.3rem;
+  }
+
+  .workspace-grid {
+    padding: 0.5rem 0.5rem 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .stage-card {
+    padding: 0.6rem;
+    border-radius: 0.85rem;
+  }
+
+  .stage-header-row {
+    gap: 0.45rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .board-theater {
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .momentum-bar-track {
+    width: 12px;
+  }
+
+  .scrubber-row {
+    gap: 0.5rem;
+  }
+
+  .controls-row {
+    gap: 0.45rem;
+  }
+
+  .controls-group {
+    gap: 0.35rem;
+  }
+
+  .primary-btn {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.82rem;
+  }
+
+  .icon-btn {
+    padding: 0.4rem 0.58rem;
+    font-size: 0.78rem;
+  }
+
+  .caption-box,
+  .panel-card,
+  .status-card {
+    padding: 0.75rem 0.85rem;
+    border-radius: 0.85rem;
+  }
+
+  .caption-text {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  dialog.app-dialog {
+    width: calc(100% - 1rem);
+    padding: 0.9rem 1rem;
+  }
 }
