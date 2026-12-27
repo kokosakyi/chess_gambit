@@ -345,7 +345,7 @@ export function App() {
     (from: string, to: string) => {
       const baseFen = sandbox
         ? sandbox.fenStack[sandbox.fenStack.length - 1]
-        : currentBeat.fen;
+        : checkpointBoardFen ?? currentBeat.fen;
 
       const chess = new Chess(baseFen);
       const moveObj = chess.move({ from: from as Square, to: to as Square, promotion: 'q' });
@@ -430,12 +430,12 @@ export function App() {
       else sfx.playMove();
 
       openSandbox(
-        [...(sandbox ? sandbox.fenStack : [currentBeat.fen]), chess.fen()],
+        [...(sandbox ? sandbox.fenStack : [baseFen]), chess.fen()],
         [...(sandbox ? sandbox.moveStack : []), uci],
         true
       );
     },
-    [checkpointState, currentBeat.checkpoint, currentBeat.fen, currentBeat.id, manifest, openSandbox, sandbox, speed, voiceMuted]
+    [checkpointBoardFen, checkpointState, currentBeat.checkpoint, currentBeat.fen, currentBeat.id, manifest, openSandbox, sandbox, speed, voiceMuted]
   );
 
   const undoSandboxMove = () => {

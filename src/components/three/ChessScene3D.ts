@@ -34,6 +34,12 @@ const HIGHLIGHT_COLORS: Record<SquareHighlightCue['variant'], number> = {
   dim: 0x0f172a,
 };
 
+/** Pointer travel that turns a tap into a drag. */
+const DRAG_THRESHOLD_PX = 7;
+/** Height at which a dragged piece floats above the board. */
+const DRAG_LIFT = 0.28;
+const BOARD_PLANE = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+
 const PRIMARY_ROAD_COLOR = 0xeb5e3c;
 const SECONDARY_ROAD_COLOR = 0xfff0d6;
 
@@ -46,6 +52,8 @@ export interface ProjectedAnchor {
 
 export interface ChessSceneCallbacks {
   onUserMove: (from: string, to: string) => void;
+  /** The piece picked up by a tap or a drag, or null once it is put down. */
+  onSelectionChange?: (square: string | null) => void;
   onCompassAngle?: (azimuthRad: number) => void;
   onProjectAnchors?: (anchors: ProjectedAnchor[]) => void;
 }
@@ -308,10 +316,32 @@ export class ChessScene3D {
   private state: ChessSceneState | null = null;
   private currentFen = '';
   private selectedSq: string | null = null;
+  /** Squares the selected piece can move to; true marks a capture. */
+  private legalTargets = new Map<string, boolean>();
   private flipped = false;
   private viewPreset: 'angled' | 'top' = 'angled';
   private cameraTween: CameraTween | null = null;
-  private pointerDownPos: { x: number; y: number } | null = null;
+  private press: {
+    pointerId: number;
+    startX: number;
+    startY: number;
+    square: string | null;
+    /** The press landed on a piece that can move, so dragging moves it. */
+    grabbed: boolean;
+    wasSelected: boolean;
+    dragging: boolean;
+  } | null = null;
+  /** Where the last dragged move was let go, so the piece settles from there. */
+  private lastDrop: { from: string; to: string; pos: THREE.Vector3 } | null = null;
+  private dropMarker = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.96, 0.96),
+    new THREE.MeshBasicMaterial({
+      color: 0x10b981,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+    })
+  );
   private lastCompassRad = NaN;
   private resizeObserver: ResizeObserver;
   private rafId = 0;
@@ -377,6 +407,9 @@ export class ChessScene3D {
 
     this.scene.add(this.dimGroup);
     this.scene.add(this.selectionGroup);
+    this.dropMarker.rotation.x = -Math.PI / 2;
+    this.dropMarker.visible = false;
+    this.scene.add(this.dropMarker);
     this.scene.add(this.highlightsGroup);
     this.scene.add(this.roadsGroup);
     this.scene.add(this.ghostsGroup);
@@ -384,7 +417,10 @@ export class ChessScene3D {
     this.scene.add(this.piecesGroup);
 
     const dom = this.renderer.domElement;
-    dom.addEventListener('pointerdown', this.handlePointerDown);
+    // Capture phase: decide between moving a piece and turning the board before OrbitControls.
+    dom.addEventListener('pointerdown', this.handlePointerDown, true);
+    dom.addEventListener('pointermove', this.handlePointerMove);
+    dom.addEventListener('pointercancel', this.handlePointerCancel);
     dom.addEventListener('pointerup', this.handlePointerUp);
 
     this.resizeObserver = new ResizeObserver(() => this.handleResize());
@@ -566,12 +602,18 @@ export class ChessScene3D {
 
     this.coordGroup.visible = next.notationMode !== 'off';
 
+    // The position moved on, or the board locked, while a piece was in hand.
+    if (next.fen !== this.currentFen || !next.interactive) {
+      this.endPress(true);
+      if (this.selectedSq) this.select(null);
+    }
+
     if (next.fen !== this.currentFen) {
       const hadPrev = Boolean(this.currentFen);
       const prevFen = this.currentFen;
       this.currentFen = next.fen;
-      this.selectedSq = null;
       this.syncPieces(next.fen, hadPrev ? prevFen : null, next.lastMove ?? null);
+      this.lastDrop = null;
     }
 
     this.rebuildSelectionVisuals();
@@ -759,6 +801,12 @@ export class ChessScene3D {
         this.pieceMeshes.delete(movedFrom);
         const fromW = squareToWorld(movedFrom);
         const toW = squareToWorld(movedTo);
+        // A dragged piece is already there: let it settle from where it was dropped.
+        const drop =
+          this.lastDrop?.from === movedFrom && this.lastDrop.to === movedTo
+            ? this.lastDrop.pos
+            : null;
+        const startPos = drop ?? new THREE.Vector3(fromW.x, 0, fromW.z);
 
         if (movingPieceCode === targetPieceCode) {
           movingMesh.userData.square = movedTo;
@@ -766,27 +814,27 @@ export class ChessScene3D {
           const knight = movingPieceCode[1] === 'N';
           this.pieceAnims.push({
             mesh: movingMesh,
-            from: new THREE.Vector3(fromW.x, 0, fromW.z),
+            from: startPos,
             to: new THREE.Vector3(toW.x, 0, toW.z),
-            arcHeight: knight ? 0.92 : 0.36,
+            arcHeight: drop ? 0 : knight ? 0.92 : 0.36,
             startTime: now,
-            durationMs: 390,
+            durationMs: drop ? 130 : 390,
           });
         } else {
           // Promotion: swap to promoted piece mesh smoothly
           this.piecesGroup.remove(movingMesh);
           const promoted = this.pieceResources.createPieceMesh(targetPieceCode);
-          promoted.position.set(fromW.x, 0, fromW.z);
+          promoted.position.copy(startPos);
           promoted.userData.square = movedTo;
           this.piecesGroup.add(promoted);
           this.pieceMeshes.set(movedTo, promoted);
           this.pieceAnims.push({
             mesh: promoted,
-            from: new THREE.Vector3(fromW.x, 0, fromW.z),
+            from: startPos,
             to: new THREE.Vector3(toW.x, 0, toW.z),
-            arcHeight: 0.48,
+            arcHeight: drop ? 0 : 0.48,
             startTime: now,
-            durationMs: 390,
+            durationMs: drop ? 130 : 390,
           });
         }
       }
@@ -875,6 +923,7 @@ export class ChessScene3D {
     disposeGroupContents(this.selectionGroup);
     // Reset any elevated piece height
     for (const [sq, mesh] of this.pieceMeshes.entries()) {
+      if (this.press?.dragging && this.press.square === sq) continue;
       const animating = this.pieceAnims.some((a) => a.mesh === mesh);
       if (!animating) {
         mesh.position.y = sq === this.selectedSq ? 0.2 : 0;
@@ -924,51 +973,45 @@ export class ChessScene3D {
     this.selectionGroup.add(selRing);
 
     // Legal targets (dots for quiet moves, rings for captures)
-    try {
-      const chess = new Chess(st.fen);
-      const moves = chess.moves({ square: this.selectedSq as Square, verbose: true });
-      const dotGeo = new THREE.CircleGeometry(0.14, 24);
-      const dotMat = new THREE.MeshBasicMaterial({
-        color: 0x10b981,
-        transparent: true,
-        opacity: 0.72,
-        depthWrite: false,
-      });
-      const capGeo = new THREE.RingGeometry(0.32, 0.43, 36);
-      const capMat = new THREE.MeshBasicMaterial({
-        color: 0xf43f5e,
-        transparent: true,
-        opacity: 0.82,
-        depthWrite: false,
-      });
+    const dotGeo = new THREE.CircleGeometry(0.14, 24);
+    const dotMat = new THREE.MeshBasicMaterial({
+      color: 0x10b981,
+      transparent: true,
+      opacity: 0.72,
+      depthWrite: false,
+    });
+    const capGeo = new THREE.RingGeometry(0.32, 0.43, 36);
+    const capMat = new THREE.MeshBasicMaterial({
+      color: 0xf43f5e,
+      transparent: true,
+      opacity: 0.82,
+      depthWrite: false,
+    });
 
-      for (const m of moves) {
-        const pos = squareToWorld(m.to);
-        if (m.captured) {
-          const ring = new THREE.Mesh(capGeo, capMat);
-          ring.rotation.x = -Math.PI / 2;
-          ring.position.set(pos.x, 0.024, pos.z);
-          ring.userData.sharedGeometry = true;
-          ring.userData.sharedMaterial = true;
-          this.selectionGroup.add(ring);
-        } else {
-          const dot = new THREE.Mesh(dotGeo, dotMat);
-          dot.rotation.x = -Math.PI / 2;
-          dot.position.set(pos.x, 0.024, pos.z);
-          dot.userData.sharedGeometry = true;
-          dot.userData.sharedMaterial = true;
-          this.selectionGroup.add(dot);
-        }
+    for (const [to, isCapture] of this.legalTargets) {
+      const pos = squareToWorld(to);
+      if (isCapture) {
+        const ring = new THREE.Mesh(capGeo, capMat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pos.x, 0.024, pos.z);
+        ring.userData.sharedGeometry = true;
+        ring.userData.sharedMaterial = true;
+        this.selectionGroup.add(ring);
+      } else {
+        const dot = new THREE.Mesh(dotGeo, dotMat);
+        dot.rotation.x = -Math.PI / 2;
+        dot.position.set(pos.x, 0.024, pos.z);
+        dot.userData.sharedGeometry = true;
+        dot.userData.sharedMaterial = true;
+        this.selectionGroup.add(dot);
       }
-
-      const dHolder = new THREE.Mesh(dotGeo, dotMat);
-      dHolder.visible = false;
-      const cHolder = new THREE.Mesh(capGeo, capMat);
-      cHolder.visible = false;
-      this.selectionGroup.add(dHolder, cHolder);
-    } catch {
-      // Ignore invalid square
     }
+
+    const dHolder = new THREE.Mesh(dotGeo, dotMat);
+    dHolder.visible = false;
+    const cHolder = new THREE.Mesh(capGeo, capMat);
+    cHolder.visible = false;
+    this.selectionGroup.add(dHolder, cHolder);
   }
 
   private rebuildDimLayer(): void {
@@ -1173,94 +1216,197 @@ export class ChessScene3D {
   }
 
   private handlePointerDown = (e: PointerEvent): void => {
-    if (e.button !== 0) return;
-    this.pointerDownPos = { x: e.clientX, y: e.clientY };
+    // A second finger is always a camera gesture, never a second piece.
+    if (e.button !== 0 || !e.isPrimary) return;
+    const sq = this.state?.interactive ? this.pickSquare(e) : null;
+    const grabbed = sq !== null && this.isMovablePiece(sq);
+    this.press = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      square: sq,
+      grabbed,
+      wasSelected: sq !== null && sq === this.selectedSq,
+      dragging: false,
+    };
+    if (!grabbed) return;
+
+    // This listener runs before OrbitControls sees the event, so the camera stays put.
+    this.controls.enabled = false;
+    this.renderer.domElement.setPointerCapture(e.pointerId);
+    this.select(sq);
+    this.setCursor('grabbing');
+  };
+
+  private handlePointerMove = (e: PointerEvent): void => {
+    const press = this.press;
+    if (!press) {
+      if (e.pointerType !== 'touch') this.updateHoverCursor(e);
+      return;
+    }
+    if (e.pointerId !== press.pointerId || !press.grabbed || !press.square) return;
+
+    const mesh = this.pieceMeshes.get(press.square);
+    if (!mesh) return;
+    if (!press.dragging) {
+      if (Math.hypot(e.clientX - press.startX, e.clientY - press.startY) < DRAG_THRESHOLD_PX) {
+        return;
+      }
+      press.dragging = true;
+      this.pieceAnims = this.pieceAnims.filter((a) => a.mesh !== mesh);
+    }
+
+    const point = this.boardPoint(e);
+    if (point) mesh.position.set(point.x, DRAG_LIFT, point.z);
+
+    const target = this.pickDropSquare(e, press.square);
+    this.dropMarker.visible = target !== null && this.legalTargets.has(target);
+    if (target && this.dropMarker.visible) {
+      const { x, z } = squareToWorld(target);
+      this.dropMarker.position.set(x, 0.018, z);
+    }
   };
 
   private handlePointerUp = (e: PointerEvent): void => {
-    if (!this.pointerDownPos || !this.state?.interactive) {
-      this.pointerDownPos = null;
+    const press = this.press;
+    if (!press || e.pointerId !== press.pointerId) return;
+
+    if (press.dragging && press.square) {
+      const from = press.square;
+      const target = this.pickDropSquare(e, from);
+      const legal = target !== null && this.legalTargets.has(target);
+      const dropPos = this.pieceMeshes.get(from)?.position.clone();
+      // Head home first: a move the lesson rejects leaves the position unchanged.
+      // An accepted move replaces this animation from syncPieces.
+      this.endPress();
+      if (target !== from) this.select(null);
+      if (legal && target) {
+        this.lastDrop = dropPos ? { from, to: target, pos: dropPos } : null;
+        this.callbacks.onUserMove(from, target);
+      }
+      this.updateHoverCursor(e);
       return;
     }
-    const dist = Math.hypot(
-      e.clientX - this.pointerDownPos.x,
-      e.clientY - this.pointerDownPos.y
-    );
-    this.pointerDownPos = null;
 
+    this.endPress();
+    if (!this.state?.interactive) return;
     // Disambiguate tap/click vs orbit drag
-    if (dist >= 7) return;
+    if (Math.hypot(e.clientX - press.startX, e.clientY - press.startY) >= DRAG_THRESHOLD_PX) {
+      return;
+    }
 
+    if (press.grabbed) {
+      // Pressing already selected the piece; a second tap puts it back down.
+      if (press.wasSelected) this.select(null);
+    } else {
+      const from = this.selectedSq;
+      const to = press.square;
+      const legal = from !== null && to !== null && this.legalTargets.has(to);
+      this.select(null);
+      if (legal && from && to) this.callbacks.onUserMove(from, to);
+    }
+    this.updateHoverCursor(e);
+  };
+
+  private handlePointerCancel = (e: PointerEvent): void => {
+    if (this.press?.pointerId !== e.pointerId) return;
+    this.endPress();
+    this.setCursor('');
+  };
+
+  /** Releases the pointer and sends a piece that was being dragged back to its square. */
+  private endPress(instant = false): void {
+    const press = this.press;
+    if (!press) return;
+    this.press = null;
+    this.controls.enabled = true;
+    this.dropMarker.visible = false;
+    if (this.renderer.domElement.hasPointerCapture(press.pointerId)) {
+      this.renderer.domElement.releasePointerCapture(press.pointerId);
+    }
+
+    const mesh = press.dragging && press.square ? this.pieceMeshes.get(press.square) : undefined;
+    if (!mesh || !press.square) return;
+    const { x, z } = squareToWorld(press.square);
+    const home = new THREE.Vector3(x, 0, z);
+    if (instant || this.reducedMotion) {
+      mesh.position.copy(home);
+      return;
+    }
+    this.pieceAnims.push({
+      mesh,
+      from: mesh.position.clone(),
+      to: home,
+      arcHeight: 0,
+      startTime: performance.now(),
+      durationMs: 200,
+    });
+  }
+
+  private select(sq: string | null): void {
+    const changed = sq !== this.selectedSq;
+    this.selectedSq = sq;
+    this.legalTargets.clear();
+    if (sq && this.state) {
+      const moves = new Chess(this.state.fen).moves({ square: sq as Square, verbose: true });
+      for (const m of moves) this.legalTargets.set(m.to, Boolean(m.captured));
+    }
+    this.rebuildSelectionVisuals();
+    if (changed) this.callbacks.onSelectionChange?.(sq);
+  }
+
+  /** True when the square holds a piece of the side to move. */
+  private isMovablePiece(sq: string): boolean {
+    const piece = this.pieceMeshes.get(sq)?.userData.piece as PieceCode | undefined;
+    return piece !== undefined && piece[0] === this.currentFen.split(' ')[1];
+  }
+
+  private aimRay(e: PointerEvent): void {
     const rect = this.renderer.domElement.getBoundingClientRect();
     this.pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     this.pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
     this.raycaster.setFromCamera(this.pointerNdc, this.camera);
+  }
 
-    // Check piece meshes first, then board squares
-    let clickedSq: string | null = null;
-    const pieceHits = this.raycaster.intersectObjects(this.piecesGroup.children, true);
-    if (pieceHits.length > 0) {
-      let obj: THREE.Object3D | null = pieceHits[0].object;
-      while (obj && !obj.userData?.square) {
-        obj = obj.parent;
-      }
-      if (obj?.userData?.square) {
-        clickedSq = obj.userData.square as string;
-      }
-    }
+  private boardPoint(e: PointerEvent): THREE.Vector3 | null {
+    this.aimRay(e);
+    return this.raycaster.ray.intersectPlane(BOARD_PLANE, new THREE.Vector3());
+  }
 
-    if (!clickedSq) {
-      const sqHits = this.raycaster.intersectObjects(this.boardHitMeshes, false);
-      if (sqHits.length > 0) {
-        clickedSq = (sqHits[0].object.userData?.square as string) ?? null;
-      }
-    }
+  /** The square of the piece under the pointer, or the bare square there. */
+  private pickSquare(e: PointerEvent, ignoreSq?: string): string | null {
+    this.aimRay(e);
+    const pieces: THREE.Object3D[] = [];
+    for (const [sq, mesh] of this.pieceMeshes) if (sq !== ignoreSq) pieces.push(mesh);
+    let obj: THREE.Object3D | null =
+      this.raycaster.intersectObjects(pieces, true)[0]?.object ?? null;
+    while (obj && !obj.userData.square) obj = obj.parent;
+    if (obj) return obj.userData.square as string;
+    return this.pickBareSquare();
+  }
 
-    if (!clickedSq) {
-      this.selectedSq = null;
-      this.rebuildSelectionVisuals();
-      return;
-    }
+  private pickBareSquare(): string | null {
+    const hit = this.raycaster.intersectObjects(this.boardHitMeshes, false)[0];
+    return (hit?.object.userData.square as string | undefined) ?? null;
+  }
 
-    this.handleSquareClick(clickedSq);
-  };
+  /**
+   * Where a dragged piece would land. Aiming at a capturable piece counts as its square,
+   * but any other piece standing in the way is looked through to the square behind it.
+   */
+  private pickDropSquare(e: PointerEvent, from: string): string | null {
+    const sq = this.pickSquare(e, from);
+    return sq && this.legalTargets.get(sq) ? sq : this.pickBareSquare();
+  }
 
-  private handleSquareClick(sq: string): void {
-    const st = this.state;
-    if (!st?.interactive) return;
+  private updateHoverCursor(e: PointerEvent): void {
+    const sq = this.state?.interactive ? this.pickSquare(e) : null;
+    if (sq && this.legalTargets.has(sq)) this.setCursor('pointer');
+    else this.setCursor(sq && this.isMovablePiece(sq) ? 'grab' : '');
+  }
 
-    try {
-      const chess = new Chess(st.fen);
-      if (this.selectedSq) {
-        if (this.selectedSq === sq) {
-          this.selectedSq = null;
-          this.rebuildSelectionVisuals();
-          return;
-        }
-        const legal = chess
-          .moves({ square: this.selectedSq as Square, verbose: true })
-          .some((m) => m.to === sq);
-        if (legal) {
-          const from = this.selectedSq;
-          this.selectedSq = null;
-          this.rebuildSelectionVisuals();
-          this.callbacks.onUserMove(from, sq);
-          return;
-        }
-      }
-
-      const piece = chess.get(sq as Square);
-      if (piece && piece.color === chess.turn()) {
-        this.selectedSq = sq;
-      } else {
-        this.selectedSq = null;
-      }
-      this.rebuildSelectionVisuals();
-    } catch {
-      this.selectedSq = null;
-      this.rebuildSelectionVisuals();
-    }
+  private setCursor(cursor: string): void {
+    this.renderer.domElement.style.cursor = cursor;
   }
 
   private handleResize(): void {
@@ -1376,9 +1522,13 @@ export class ChessScene3D {
     cancelAnimationFrame(this.rafId);
     this.resizeObserver.disconnect();
     const dom = this.renderer.domElement;
-    dom.removeEventListener('pointerdown', this.handlePointerDown);
+    dom.removeEventListener('pointerdown', this.handlePointerDown, true);
+    dom.removeEventListener('pointermove', this.handlePointerMove);
+    dom.removeEventListener('pointercancel', this.handlePointerCancel);
     dom.removeEventListener('pointerup', this.handlePointerUp);
     this.controls.dispose();
+    this.dropMarker.geometry.dispose();
+    this.dropMarker.material.dispose();
     disposeGroupContents(this.selectionGroup);
     disposeGroupContents(this.roadsGroup);
     disposeGroupContents(this.arrowsGroup);

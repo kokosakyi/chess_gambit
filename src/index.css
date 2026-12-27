@@ -534,6 +534,11 @@ button {
   border-color: rgba(255, 255, 255, 0.28);
 }
 
+/* A piece is in hand: roads that belong to other pieces step aside. */
+.board-road-pill.muted[data-visible='true'] {
+  opacity: 0.18;
+}
+
 .road-pill-san {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;

@@ -184,6 +184,8 @@ export const BoardStage: React.FC<BoardStageProps> = ({
   onUserMoveRef.current = onUserMove;
 
   const [webglFailed, setWebglFailed] = useState(false);
+  // Square of the piece in hand on the 3D board; other pieces' road labels step aside.
+  const [pickedSq, setPickedSq] = useState<string | null>(null);
   const [viewPreset, setViewPreset] = useState<'angled' | 'top'>('angled');
   const [flipped, setFlipped] = useState(false);
   const opacitySliderId = useId();
@@ -222,10 +224,14 @@ export const BoardStage: React.FC<BoardStageProps> = ({
   const [dragState, setDragState] = useState<{
     from: string;
     piece: PieceCode;
+    startX: number;
+    startY: number;
     x: number;
     y: number;
     moved: boolean;
   } | null>(null);
+  // The browser fires a click on the source square after a drag; ignore that one.
+  const suppressClickRef = useRef(false);
 
   const registerPillRef = useCallback(
     (id: string) => (el: HTMLElement | null) => {
@@ -245,6 +251,7 @@ export const BoardStage: React.FC<BoardStageProps> = ({
     try {
       instance = new ChessScene3D(host, {
         onUserMove: (from, to) => onUserMoveRef.current(from, to),
+        onSelectionChange: setPickedSq,
         onCompassAngle: (azimuthRad) => {
           if (compassDialRef.current) {
             const deg = (azimuthRad * 180) / Math.PI;
@@ -382,6 +389,10 @@ export const BoardStage: React.FC<BoardStageProps> = ({
   };
 
   const handleSquareClick = (sq: string) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
     if (!interactive) return;
     if (selectedSq) {
       if (selectedSq === sq) {
@@ -402,25 +413,37 @@ export const BoardStage: React.FC<BoardStageProps> = ({
   };
 
   const handlePointerDown = (e: React.PointerEvent, sq: string) => {
+    suppressClickRef.current = false;
     if (!interactive || e.button !== 0) return;
     const piece = getPieceAt(sq);
     if (!piece || !piece.startsWith(chess.turn())) return;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    setDragState({ from: sq, piece, x: e.clientX, y: e.clientY, moved: false });
+    setDragState({
+      from: sq,
+      piece,
+      startX: e.clientX,
+      startY: e.clientY,
+      x: e.clientX,
+      y: e.clientY,
+      moved: false,
+    });
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!dragState) return;
     const moved =
-      dragState.moved || Math.hypot(e.clientX - dragState.x, e.clientY - dragState.y) > 6;
+      dragState.moved ||
+      Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 6;
     setDragState((prev) => (prev ? { ...prev, x: e.clientX, y: e.clientY, moved } : null));
   };
 
   const handlePointerUp = (e: React.PointerEvent) => {
     if (!dragState) return;
     const targetSq = clientPointToSquare(e.clientX, e.clientY);
-    if (dragState.moved && targetSq && targetSq !== dragState.from) {
-      trySubmitMove(dragState.from, targetSq);
+    if (dragState.moved) {
+      suppressClickRef.current = true;
+      setSelectedSq(null);
+      if (targetSq) trySubmitMove(dragState.from, targetSq);
     }
     setDragState(null);
   };
@@ -464,15 +487,16 @@ export const BoardStage: React.FC<BoardStageProps> = ({
               {suggestions.map((move) => {
                 const isPrimary = Boolean(move.isPrimary);
                 const isHovered = hoveredSuggestionUci === move.uci;
+                const isMuted = pickedSq !== null && pickedSq !== move.from;
                 return (
                   <button
                     key={`road:${move.uci}`}
                     ref={registerPillRef(`road:${move.uci}`)}
                     type="button"
                     data-primary={isPrimary ? 'true' : 'false'}
-                    data-interactive="true"
+                    data-interactive={isMuted ? 'false' : 'true'}
                     data-visible="false"
-                    className={`board-road-pill ${isPrimary ? 'primary' : 'secondary'} ${isHovered ? 'hovered' : ''}`}
+                    className={`board-road-pill ${isPrimary ? 'primary' : 'secondary'} ${isHovered ? 'hovered' : ''} ${isMuted ? 'muted' : ''}`}
                     onMouseEnter={() => onHoverSuggestion?.(move.uci)}
                     onMouseLeave={() => onHoverSuggestion?.(null)}
                     onFocus={() => onHoverSuggestion?.(move.uci)}
@@ -549,7 +573,7 @@ export const BoardStage: React.FC<BoardStageProps> = ({
             {/* Bottom Floating 3D Controls Bar */}
             <div className="board-3d-controls">
               <span className="board-3d-hint">
-                Drag to turn · Scroll to zoom · Tap a road to play
+                Drag or tap a piece to move it · Drag the board to turn · Scroll to zoom
               </span>
               <div className="board-3d-btn-group">
                 <div className="board-3d-opacity-control">
@@ -687,6 +711,7 @@ export const BoardStage: React.FC<BoardStageProps> = ({
                       onPointerDown={(e) => handlePointerDown(e, sq)}
                       onPointerMove={handlePointerMove}
                       onPointerUp={handlePointerUp}
+                      onPointerCancel={() => setDragState(null)}
                     >
                       {notationMode !== 'off' && fIdx === 0 && (
                         <span className="coord-rank" aria-hidden="true">
