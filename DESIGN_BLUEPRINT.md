@@ -97,8 +97,10 @@ The `NarratorController` (`src/engine/narrator.ts`) abstracts playback behind on
 ## 6. "What If?" Sandbox Engine Architecture
 
 To guarantee instant, offline, zero-CORS/COOP reliability on standard web hosting:
-* `src/engine/chessWorker.ts` runs a dedicated Web Worker tactical engine using `chess.js` + PeSTO piece-square tables + alpha-beta pruning + MVV-LVA move ordering + quiescence search (depth 3–4 in <100ms).
-* `src/engine/engineService.ts` wraps the worker with a clean `evaluatePosition(fen, lastPlayerMove)` API and generates plain-English tactical explanations (detecting hanging pieces, captures, checks, and checkmates).
+* `src/engine/fastSearch.ts` is a small dependency-free engine that scores every legal move (about 900 ms), run inside `src/engine/chessWorker.ts`. It is only used outside the book.
+* `src/data/generated/moveReviews.json` holds Stockfish scores for every legal move in every book, film and sparring position. After changing the book, run `npm run generate:reviews` with `STOCKFISH_PATH` set. Stockfish itself is not shipped.
+* `src/engine/moveReview.ts` turns scores into plain-English explanations, `src/engine/positionGuide.ts` builds the plans shown past theory, and `src/engine/coach.ts` picks the score source. Hand-written notes live in `src/data/moveNotes.ts`.
+* `src/engine/engineService.ts` wraps the worker with `score()` and `evaluate(fen)`.
 * The adapter boundary is UCI-clean so single-threaded Stockfish WASM can be dropped in later without touching any UI code.
 
 ---

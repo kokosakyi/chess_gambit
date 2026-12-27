@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "generate:vo": "node scripts/generate-voiceover.mjs"
+    "generate:vo": "node scripts/generate-voiceover.mjs",
+    "generate:reviews": "node scripts/generate-move-reviews.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

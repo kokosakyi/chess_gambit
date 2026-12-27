@@ -1,9 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Chess, type Square } from 'chess.js';
 import { Award, CheckCircle2, Lightbulb, RotateCcw } from 'lucide-react';
 import type { ArrowCue, NotationMode, SparringLine, SquareHighlightCue } from '../types/lesson';
 import { BoardStage } from './BoardStage';
 import { sfx } from '../engine/sfx';
+import { coachMove, coachPosition } from '../engine/coach';
+import type { MoveReview } from '../engine/moveReview';
+import type { PositionGuide } from '../engine/positionGuide';
+import { MoveReviewBody } from './MoveReviewBody';
+import { PositionGuideCard } from './PositionGuideCard';
 import {
   sparringIntroClipId,
   sparringNudgeClipId,
@@ -52,6 +57,11 @@ export const SparringView: React.FC<SparringViewProps> = ({
   const [lineCompleted, setLineCompleted] = useState(false);
   const [masteredIds, setMasteredIds] = useState<string[]>(loadMastered);
 
+  const [review, setReview] = useState<MoveReview | null>(null);
+  const [guide, setGuide] = useState<PositionGuide | null>(null);
+  // Bumped on every action so that a late answer never lands on the wrong step.
+  const coachRequest = useRef(0);
+
   const activeLine = useMemo(
     () => lines.find((l) => l.id === selectedLineId) ?? lines[0],
     [lines, selectedLineId]
@@ -59,7 +69,14 @@ export const SparringView: React.FC<SparringViewProps> = ({
 
   const activeStep = activeLine.steps[stepIdx];
 
+  const clearCoach = () => {
+    coachRequest.current++;
+    setReview(null);
+    setGuide(null);
+  };
+
   const startLine = (line: SparringLine) => {
+    clearCoach();
     setSelectedLineId(line.id);
     setStepIdx(0);
     setCurrentFen(line.steps[0].fen);
@@ -80,6 +97,8 @@ export const SparringView: React.FC<SparringViewProps> = ({
     if (!moveObj) return;
 
     const uci = `${from}${to}${moveObj.promotion ?? ''}`;
+    clearCoach();
+    const request = coachRequest.current;
     const accepted = activeStep.acceptedMoves.find((m) => m.uci === uci);
 
     if (!accepted) {
@@ -87,6 +106,13 @@ export const SparringView: React.FC<SparringViewProps> = ({
       setFeedback({ tone: 'mistake', text: activeStep.mistakeNudge });
       onSpeak(activeStep.mistakeNudge, sparringNudgeClipId(activeLine.id, activeStep.id));
       onAnnounce(activeStep.mistakeNudge);
+      void coachMove(currentFen, uci)
+        .then((result) => {
+          if (!result || coachRequest.current !== request) return;
+          setReview(result);
+          onAnnounce(result.spoken);
+        })
+        .catch(() => undefined);
       return;
     }
 
@@ -103,6 +129,11 @@ export const SparringView: React.FC<SparringViewProps> = ({
     if (!accepted.opponentReplySan) {
       sfx.playSuccess();
       setLineCompleted(true);
+      void coachPosition(afterUserFen)
+        .then((result) => {
+          if (coachRequest.current === request) setGuide(result);
+        })
+        .catch(() => undefined);
       setFeedback({ tone: 'success', text: accepted.coachingPraise });
       onSpeak(
         accepted.coachingPraise,
@@ -179,9 +210,9 @@ export const SparringView: React.FC<SparringViewProps> = ({
             fen={currentFen}
             interactive={!isWaitingReply && !lineCompleted}
             lastMove={lastMove}
-            arrows={hintArrows}
+            arrows={hintArrows.length > 0 ? hintArrows : review?.arrows.filter((a) => a.variant === 'threat') ?? []}
             highlights={hintHighlights}
-            ghosts={[]}
+            ghosts={review?.ghosts ?? []}
             lockFullBoard={true}
             callout={
               lineCompleted
@@ -228,13 +259,27 @@ export const SparringView: React.FC<SparringViewProps> = ({
           className={`status-card ${feedback.tone === 'mistake' ? 'mistake' : ''}`}
         >
           <span className="status-badge">
-            {lineCompleted ? 'Completed' : 'Coach Prompt'}
+            {lineCompleted
+              ? 'Completed'
+              : review
+                ? review.isWrong
+                  ? 'Not Quite'
+                  : 'Playable, but Not This Drill'
+                : 'Coach Prompt'}
           </span>
           <h2 style={{ fontSize: '1.35rem' }}>
-            {lineCompleted ? 'Well Played!' : activeStep?.prompt}
+            {lineCompleted ? 'Well Played!' : review?.headline ?? activeStep?.prompt}
           </h2>
-          <p style={{ margin: '0.35rem 0 0', fontSize: '0.93rem' }}>{feedback.text}</p>
+          {review && <MoveReviewBody review={review} fenBefore={currentFen} />}
+          <p style={{ margin: '0.35rem 0 0', fontSize: '0.93rem' }}>
+            {review && <strong>Your task: </strong>}
+            {feedback.text}
+          </p>
         </div>
+
+        {lineCompleted && guide && (
+          <PositionGuideCard guide={guide} title="What to do from here" />
+        )}
 
         <div className="panel-card">
           <h2>Choose Opponent Response</h2>

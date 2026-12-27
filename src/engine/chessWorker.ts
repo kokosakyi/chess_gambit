@@ -1,16 +1,15 @@
-import { analyzePosition } from './chessSearch';
+import { analyzeAllMoves } from './fastSearch';
 
 interface WorkerRequest {
   id: number;
   fen: string;
-  depth?: number;
+  timeMs?: number;
 }
 
 self.onmessage = (event: MessageEvent<WorkerRequest>) => {
-  const { id, fen, depth = 3 } = event.data;
+  const { id, fen, timeMs = 900 } = event.data;
   try {
-    const analysis = analyzePosition(fen, depth);
-    self.postMessage({ id, ok: true, analysis });
+    self.postMessage({ id, ok: true, lines: analyzeAllMoves(fen, { maxDepth: 8, timeMs }) });
   } catch (error) {
     self.postMessage({
       id,

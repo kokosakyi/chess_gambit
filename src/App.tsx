@@ -39,21 +39,36 @@ import {
 import { NarratorController } from './engine/narrator';
 import { sfx } from './engine/sfx';
 import { engineService } from './engine/engineService';
-import type { EngineAnalysis } from './engine/chessSearch';
+import { analysisFromLines, type EngineAnalysis } from './engine/chessSearch';
+import { coachMove, coachPosition, rateAllMoves } from './engine/coach';
+import type { ScoredPosition } from './engine/engineService';
+import { isWrongVerdict, type MoveReview } from './engine/moveReview';
+import type { PositionGuide } from './engine/positionGuide';
 import { BoardStage } from './components/BoardStage';
 import { TimelineControls } from './components/TimelineControls';
 import { CaptionBar } from './components/CaptionBar';
 import { SparringView } from './components/SparringView';
 import { CatalogDialog } from './components/CatalogDialog';
+import { AllMovesList } from './components/AllMovesList';
+import { MoveReviewBody, VERDICT_LABEL } from './components/MoveReviewBody';
+import { PositionGuideCard } from './components/PositionGuideCard';
 
 type AppMode = 'film' | 'sparring';
 type ThemeChoice = 'system' | 'light' | 'dark';
 
 interface SandboxState {
+  /** Positions visited so far; the last one is on the board. */
   fenStack: string[];
-  lastMove: { from: string; to: string } | null;
+  /** moveStack[i] leads from fenStack[i] to fenStack[i + 1]. */
+  moveStack: string[];
   analysis: EngineAnalysis | null;
   analyzing: boolean;
+  /** Explanation of the last move, when it was played by the user. */
+  review: MoveReview | null;
+  /** Plans and pitfalls, once the position is out of the book. */
+  guide: PositionGuide | null;
+  /** The user chose to carry on after a wrong move. */
+  playOn: boolean;
 }
 
 export function App() {
@@ -84,7 +99,8 @@ export function App() {
     'idle' | 'awaiting' | 'mistake' | 'solved'
   >('idle');
   const [mistakeFeedback, setMistakeFeedback] = useState<MistakeFeedback | null>(null);
-  const [fallbackMistakeText, setFallbackMistakeText] = useState<string | null>(null);
+  const [checkpointReview, setCheckpointReview] = useState<MoveReview | null>(null);
+  const checkpointAttempt = useRef(0);
   const [checkpointBoardFen, setCheckpointBoardFen] = useState<string | null>(null);
   const [hintLevel, setHintLevel] = useState<0 | 1 | 2>(0);
 
@@ -94,10 +110,7 @@ export function App() {
   // Opening Atlas-style next-move road suggestions
   const [showSuggestions, setShowSuggestions] = useState(true);
   const [hoveredSuggestionUci, setHoveredSuggestionUci] = useState<string | null>(null);
-  const [engineFallbackMoves, setEngineFallbackMoves] = useState<{
-    fen: string;
-    moves: EngineAnalysis['topMoves'];
-  } | null>(null);
+  const [scored, setScored] = useState<({ fen: string } & ScoredPosition) | null>(null);
 
   // Centralized polite screen-reader announcement
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
@@ -165,8 +178,9 @@ export function App() {
 
   const resetBeatOverlays = useCallback(() => {
     setCheckpointState('idle');
+    checkpointAttempt.current++;
     setMistakeFeedback(null);
-    setFallbackMistakeText(null);
+    setCheckpointReview(null);
     setCheckpointBoardFen(null);
     setHintLevel(0);
     setSandbox(null);
@@ -289,6 +303,43 @@ export function App() {
     }
   };
 
+  /** Shows a sandbox position and fetches everything the coach has to say about it. */
+  const openSandbox = useCallback((fenStack: string[], moveStack: string[], explain: boolean) => {
+    const fen = fenStack[fenStack.length - 1];
+    const lastMove = moveStack[moveStack.length - 1];
+    setSandbox({
+      fenStack,
+      moveStack,
+      analysis: null,
+      analyzing: true,
+      review: null,
+      guide: null,
+      playOn: false,
+    });
+    // fenStack is a fresh array per visit, so it identifies this exact request.
+    const update = (patch: Partial<SandboxState>) =>
+      setSandbox((curr) => (curr?.fenStack === fenStack ? { ...curr, ...patch } : curr));
+
+    const review =
+      explain && lastMove
+        ? coachMove(fenStack[fenStack.length - 2], lastMove).catch(() => null)
+        : Promise.resolve(null);
+    void Promise.all([engineService.evaluate(fen).catch(() => null), review]).then(
+      ([analysis, moveReview]) => {
+        update({ analysis, review: moveReview, analyzing: false });
+        if (moveReview) setLiveAnnouncement(moveReview.spoken);
+        else if (analysis) {
+          setLiveAnnouncement(`What if analysis: ${analysis.beginnerLabel}. ${analysis.explanation}`);
+        }
+      }
+    );
+    if (!isBookPosition(fen)) {
+      void coachPosition(fen)
+        .then((guide) => update({ guide }))
+        .catch(() => undefined);
+    }
+  }, []);
+
   // Handle user moves on the board (either Checkpoint or Sandbox Interrupt!)
   const handleBoardMove = useCallback(
     (from: string, to: string) => {
@@ -309,8 +360,9 @@ export function App() {
           sfx.playSuccess();
           setCheckpointBoardFen(chess.fen());
           setCheckpointState('solved');
+          checkpointAttempt.current++;
           setMistakeFeedback(null);
-          setFallbackMistakeText(null);
+          setCheckpointReview(null);
           setHintLevel(0);
           narratorRef.current?.speakOneShot(
             cp.successVoiceover,
@@ -323,13 +375,15 @@ export function App() {
           return;
         }
 
-        // Check curated beginner mistake branches
+        // Curated beginner mistakes have studio audio; every other move is explained
+        // from the scored move list, so no wrong move gets a generic answer.
         sfx.playMistake();
-        const curated = cp.commonMistakes[uci];
+        const curated = cp.commonMistakes[uci] ?? null;
+        const attempt = ++checkpointAttempt.current;
+        setMistakeFeedback(curated);
+        setCheckpointReview(null);
+        setCheckpointState('mistake');
         if (curated) {
-          setMistakeFeedback(curated);
-          setFallbackMistakeText(null);
-          setCheckpointState('mistake');
           narratorRef.current?.speakOneShot(
             curated.voiceover,
             speed,
@@ -338,10 +392,8 @@ export function App() {
             manifest
           );
           setLiveAnnouncement(`${curated.headline}. ${curated.voiceover}`);
-        } else {
-          setMistakeFeedback(null);
-          setFallbackMistakeText(cp.fallbackMistakeVoiceover);
-          setCheckpointState('mistake');
+        }
+        const sayFallback = () => {
           narratorRef.current?.speakOneShot(
             cp.fallbackMistakeVoiceover,
             speed,
@@ -350,7 +402,22 @@ export function App() {
             manifest
           );
           setLiveAnnouncement(cp.fallbackMistakeVoiceover);
-        }
+        };
+        void coachMove(baseFen, uci)
+          .then((review) => {
+            if (checkpointAttempt.current !== attempt) return;
+            setCheckpointReview(review);
+            if (curated) return;
+            if (!review) {
+              sayFallback();
+              return;
+            }
+            narratorRef.current?.speakOneShot(review.spoken, speed, voiceMuted);
+            setLiveAnnouncement(review.spoken);
+          })
+          .catch(() => {
+            if (checkpointAttempt.current === attempt && !curated) sayFallback();
+          });
         return;
       }
 
@@ -362,39 +429,41 @@ export function App() {
       else if (moveObj.captured) sfx.playCapture();
       else sfx.playMove();
 
-      const nextFen = chess.fen();
-      const prevStack = sandbox ? sandbox.fenStack : [currentBeat.fen];
-      const nextStack = [...prevStack, nextFen];
-
-      setSandbox({
-        fenStack: nextStack,
-        lastMove: { from, to },
-        analysis: null,
-        analyzing: true,
-      });
-
-      void engineService.evaluate(nextFen, 3).then((result) => {
-        setSandbox((curr) =>
-          curr && curr.fenStack[curr.fenStack.length - 1] === nextFen
-            ? { ...curr, analysis: result, analyzing: false }
-            : curr
-        );
-        setLiveAnnouncement(`What if analysis: ${result.beginnerLabel}. ${result.explanation}`);
-      });
+      openSandbox(
+        [...(sandbox ? sandbox.fenStack : [currentBeat.fen]), chess.fen()],
+        [...(sandbox ? sandbox.moveStack : []), uci],
+        true
+      );
     },
-    [checkpointState, currentBeat.checkpoint, currentBeat.fen, currentBeat.id, manifest, sandbox, speed, voiceMuted]
+    [checkpointState, currentBeat.checkpoint, currentBeat.fen, currentBeat.id, manifest, openSandbox, sandbox, speed, voiceMuted]
   );
+
+  const undoSandboxMove = () => {
+    if (!sandbox) return;
+    if (sandbox.fenStack.length <= 2) {
+      setSandbox(null);
+      return;
+    }
+    openSandbox(sandbox.fenStack.slice(0, -1), sandbox.moveStack.slice(0, -1), false);
+  };
+
+  const playUciMove = (uci: string) => handleBoardMove(uci.slice(0, 2), uci.slice(2, 4));
 
   // Derive board visuals depending on active mode (Sandbox vs Mistake vs Timeline)
   const displayFen = sandbox
     ? sandbox.fenStack[sandbox.fenStack.length - 1]
     : checkpointBoardFen ?? currentBeat.fen;
 
+  const lastSandboxMove = sandbox?.moveStack[sandbox.moveStack.length - 1];
   const displayLastMove = sandbox
-    ? sandbox.lastMove
+    ? lastSandboxMove
+      ? { from: lastSandboxMove.slice(0, 2), to: lastSandboxMove.slice(2, 4) }
+      : null
     : currentBeat.moveFrom && currentBeat.moveTo
       ? { from: currentBeat.moveFrom, to: currentBeat.moveTo }
       : null;
+  // After a wrong move by the student, show only the explanation until they decide.
+  const needsRetry = Boolean(sandbox?.review?.isWrong && sandbox.review.byStudent && !sandbox.playOn);
 
   let displayArrows: ArrowCue[] = activeVisuals.arrows;
   let displayHighlights: SquareHighlightCue[] = activeVisuals.highlights;
@@ -407,9 +476,12 @@ export function App() {
       sandbox.analysis?.bestFrom && sandbox.analysis?.bestTo
         ? [{ from: sandbox.analysis.bestFrom, to: sandbox.analysis.bestTo, variant: 'engine' }]
         : [];
-  } else if (checkpointState === 'mistake' && mistakeFeedback) {
-    displayArrows = mistakeFeedback.refutationArrows ?? [];
-    displayGhosts = mistakeFeedback.ghostMoves ?? [];
+  } else if (checkpointState === 'mistake') {
+    displayArrows =
+      mistakeFeedback?.refutationArrows ??
+      checkpointReview?.arrows.filter((arrow) => arrow.variant === 'threat') ??
+      [];
+    displayGhosts = mistakeFeedback?.ghostMoves ?? checkpointReview?.ghosts ?? [];
   } else if (checkpointState === 'awaiting' && currentBeat.checkpoint) {
     if (hintLevel >= 1) {
       displayHighlights = [
@@ -438,76 +510,72 @@ export function App() {
   const isAtCheckpointLock = Boolean(currentBeat.checkpoint && checkpointState === 'awaiting');
   const isLastBeat = beatIndex === lesson.beats.length - 1;
 
-  // Enrich non-book positions asynchronously with tactical engine candidate moves
+  // Score every legal move in the displayed position (instant for book positions)
   useEffect(() => {
-    if (isBookPosition(displayFen)) return;
-    if (sandbox?.analysis && sandbox.fenStack[sandbox.fenStack.length - 1] === displayFen) return;
-    if (engineFallbackMoves?.fen === displayFen) return;
-
     let cancelled = false;
-    void engineService.evaluate(displayFen, 3).then((result) => {
-      if (!cancelled) {
-        setEngineFallbackMoves({ fen: displayFen, moves: result.topMoves });
-      }
-    });
+    void engineService
+      .score(displayFen)
+      .then((result) => {
+        if (!cancelled) setScored({ fen: displayFen, ...result });
+      })
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };
-  }, [displayFen, engineFallbackMoves?.fen, sandbox]);
+  }, [displayFen]);
+
+  const ratedMoves = useMemo(
+    () => (scored?.fen === displayFen ? rateAllMoves(displayFen, scored.lines) : []),
+    [displayFen, scored]
+  );
+  const riskyUcis = useMemo(
+    () => new Set(ratedMoves.filter((m) => isWrongVerdict(m.verdict)).map((m) => m.uci)),
+    [ratedMoves]
+  );
 
   const liveSuggestions: SuggestedMove[] = useMemo(() => {
     const engineMoves =
-      sandbox?.analysis && sandbox.fenStack[sandbox.fenStack.length - 1] === displayFen
-        ? sandbox.analysis.topMoves
-        : engineFallbackMoves?.fen === displayFen
-          ? engineFallbackMoves.moves
-          : undefined;
+      scored?.fen === displayFen ? analysisFromLines(displayFen, scored.lines).topMoves : undefined;
     return getSuggestedMovesForPosition(displayFen, engineMoves);
-  }, [displayFen, engineFallbackMoves, sandbox]);
+  }, [displayFen, scored]);
 
   const positionInfo = useMemo(() => getOpeningPositionInfo(displayFen), [displayFen]);
+  const lastKnownName = useMemo(() => {
+    for (const fen of [...(sandbox?.fenStack ?? [])].reverse()) {
+      const info = getOpeningPositionInfo(fen);
+      if (info) return info.name;
+    }
+    return null;
+  }, [sandbox?.fenStack]);
 
   const jumpToVariation = useCallback((preset: OpeningPreset) => {
     narratorRef.current?.pause();
     setIsPlaying(false);
     setCheckpointState('idle');
+    checkpointAttempt.current++;
     setMistakeFeedback(null);
-    setFallbackMistakeText(null);
+    setCheckpointReview(null);
     setCheckpointBoardFen(null);
     setHintLevel(0);
 
     const chess = new Chess();
     const stack: string[] = [chess.fen()];
-    let last: { from: string; to: string } | null = null;
+    const moves: string[] = [];
     for (const san of preset.moves) {
       const played = chess.move(san);
       if (!played) break;
       stack.push(chess.fen());
-      last = { from: played.from, to: played.to };
+      moves.push(`${played.from}${played.to}${played.promotion ?? ''}`);
     }
 
-    const finalFen = stack[stack.length - 1];
     sfx.playMove();
-    setSandbox({
-      fenStack: stack,
-      lastMove: last,
-      analysis: null,
-      analyzing: true,
-    });
+    openSandbox(stack, moves, false);
     setLiveAnnouncement(`Loaded ${preset.title} (${preset.eco}). ${preset.tagline}`);
-
-    void engineService.evaluate(finalFen, 3).then((result) => {
-      setSandbox((curr) =>
-        curr && curr.fenStack[curr.fenStack.length - 1] === finalFen
-          ? { ...curr, analysis: result, analyzing: false }
-          : curr
-      );
-    });
-  }, []);
+  }, [openSandbox]);
 
   // Never spoil unsolved or mistake-state checkpoints with road overlays
   const activeSuggestions =
-    showSuggestions && !isAtCheckpointLock && checkpointState !== 'mistake'
+    showSuggestions && !isAtCheckpointLock && checkpointState !== 'mistake' && !needsRetry
       ? liveSuggestions
       : [];
   const primarySuggestion = activeSuggestions[0] ?? null;
@@ -708,21 +776,54 @@ export function App() {
             <aside className="panel-column" aria-label="Interactive coach and lesson chapters">
               {/* Sandbox "What If?" Interrupt Card */}
               {sandbox && (
-                <section className="status-card sandbox" aria-label="What if exploration mode">
+                <section
+                  className={`status-card ${needsRetry ? 'mistake' : 'sandbox'}`}
+                  aria-label="What if exploration mode"
+                >
                   <span className="status-badge">
                     <Compass size={14} aria-hidden="true" />
-                    <span>Exploring “What If?” Sandbox</span>
+                    <span>
+                      {sandbox.review
+                        ? `${sandbox.review.byStudent ? 'Your move' : 'Black’s move'}: ${VERDICT_LABEL[sandbox.review.verdict]}`
+                        : 'Exploring “What If?” Sandbox'}
+                    </span>
                   </span>
-                  <h2>{sandbox.analyzing ? 'Checking tactics…' : sandbox.analysis?.beginnerLabel}</h2>
-                  <p style={{ margin: '0.25rem 0 0.75rem', fontSize: '0.92rem' }}>
+                  <h2>
                     {sandbox.analyzing
-                      ? 'Evaluating opponent replies and hanging pieces…'
-                      : sandbox.analysis?.explanation}
-                  </p>
+                      ? 'Checking your move…'
+                      : sandbox.review?.headline ?? sandbox.analysis?.beginnerLabel}
+                  </h2>
+                  {sandbox.review ? (
+                    <MoveReviewBody
+                      review={sandbox.review}
+                      fenBefore={sandbox.fenStack[sandbox.fenStack.length - 2]}
+                    />
+                  ) : (
+                    <p style={{ margin: '0.25rem 0 0.75rem', fontSize: '0.92rem' }}>
+                      {sandbox.analyzing
+                        ? 'Looking at the best replies and loose pieces…'
+                        : sandbox.analysis?.explanation}
+                    </p>
+                  )}
+                  {needsRetry && (
+                    <div className="controls-group" style={{ marginBottom: '0.5rem' }}>
+                      <button type="button" className="primary-btn" onClick={undoSandboxMove}>
+                        <RotateCcw size={14} aria-hidden="true" />
+                        <span>Take it back</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        onClick={() => setSandbox((curr) => (curr ? { ...curr, playOn: true } : curr))}
+                      >
+                        Play on anyway
+                      </button>
+                    </div>
+                  )}
                   <div className="controls-group">
                     <button
                       type="button"
-                      className="primary-btn"
+                      className={needsRetry ? 'icon-btn' : 'primary-btn'}
                       onClick={() => {
                         setSandbox(null);
                         startBeatPlayback(beatIndex, beatProgress >= 0.98 ? 0 : beatProgress, false);
@@ -730,26 +831,8 @@ export function App() {
                     >
                       Resume Lesson
                     </button>
-                    {sandbox.fenStack.length > 2 && (
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        onClick={() => {
-                          const nextStack = sandbox.fenStack.slice(0, -1);
-                          const prevFen = nextStack[nextStack.length - 1];
-                          setSandbox({
-                            fenStack: nextStack,
-                            lastMove: null,
-                            analysis: null,
-                            analyzing: true,
-                          });
-                          void engineService.evaluate(prevFen, 3).then((res) => {
-                            setSandbox((curr) =>
-                              curr ? { ...curr, analysis: res, analyzing: false } : null
-                            );
-                          });
-                        }}
-                      >
+                    {!needsRetry && sandbox.fenStack.length > 1 && (
+                      <button type="button" className="icon-btn" onClick={undoSandboxMove}>
                         <RotateCcw size={14} aria-hidden="true" />
                         <span>Undo Move</span>
                       </button>
@@ -765,6 +848,20 @@ export function App() {
                 </section>
               )}
 
+              {sandbox?.guide && !needsRetry && (
+                <PositionGuideCard
+                  guide={sandbox.guide}
+                  title={
+                    sandbox.review?.isWrong && !sandbox.review.byStudent
+                      ? 'Black went wrong. Make it count'
+                      : 'You are past the opening book'
+                  }
+                  lastKnownName={lastKnownName}
+                  onPlay={playUciMove}
+                  onHover={setHoveredSuggestionUci}
+                />
+              )}
+
               {/* Checkpoint ("Your Turn!") Card */}
               {!sandbox && currentBeat.checkpoint && (
                 <section
@@ -777,21 +874,33 @@ export function App() {
                       {checkpointState === 'solved'
                         ? 'Great Move!'
                         : checkpointState === 'mistake'
-                          ? 'Not Quite — Try Again'
+                          ? checkpointReview && !checkpointReview.isWrong
+                            ? 'Playable, but Not This Lesson'
+                            : 'Not Quite — Try Again'
                           : 'Your Turn'}
                     </span>
                   </span>
 
                   <h2>
-                    {checkpointState === 'mistake' && mistakeFeedback
-                      ? mistakeFeedback.headline
+                    {checkpointState === 'mistake'
+                      ? mistakeFeedback?.headline ?? checkpointReview?.headline ?? 'Checking your move…'
                       : currentBeat.checkpoint.prompt}
                   </h2>
 
                   {checkpointState === 'mistake' && (
-                    <p style={{ margin: '0.25rem 0 0.7rem', fontSize: '0.92rem' }}>
-                      {mistakeFeedback ? mistakeFeedback.voiceover : fallbackMistakeText}
-                    </p>
+                    <>
+                      {mistakeFeedback && (
+                        <p style={{ margin: '0.25rem 0 0.7rem', fontSize: '0.92rem' }}>
+                          {mistakeFeedback.voiceover}
+                        </p>
+                      )}
+                      {checkpointReview && (
+                        <MoveReviewBody review={checkpointReview} fenBefore={currentBeat.fen} />
+                      )}
+                      <p style={{ margin: '0.5rem 0 0', fontSize: '0.92rem' }}>
+                        <strong>Your task:</strong> {currentBeat.checkpoint.prompt}
+                      </p>
+                    </>
                   )}
 
                   {checkpointState === 'solved' && (
@@ -820,8 +929,9 @@ export function App() {
                           className="icon-btn"
                           onClick={() => {
                             setCheckpointState('awaiting');
+                            checkpointAttempt.current++;
                             setMistakeFeedback(null);
-                            setFallbackMistakeText(null);
+                            setCheckpointReview(null);
                             setHintLevel((prev) => (prev < 2 ? ((prev + 1) as 1 | 2) : 2));
                           }}
                         >
@@ -891,7 +1001,7 @@ export function App() {
               )}
 
               {/* Opening Atlas-inspired Next-Move Suggestion & Roads Ahead Card */}
-              {!isAtCheckpointLock && checkpointState !== 'mistake' && (primarySuggestion || positionInfo) && (
+              {!isAtCheckpointLock && checkpointState !== 'mistake' && !needsRetry && (primarySuggestion || positionInfo) && (
                 <section className="panel-card atlas-suggest-card" aria-label="Suggested next moves and Italian variations">
                   {positionInfo && (
                     <div className="atlas-pos-header">
@@ -953,6 +1063,10 @@ export function App() {
                                   <strong className="atlas-road-san">{move.san}</strong>
                                   <span className="atlas-road-label">{move.label}</span>
                                 </span>
+                                <span className="atlas-road-why">
+                                  {riskyUcis.has(move.uci) && <strong className="risky-tag">Risky</strong>}
+                                  {move.explanation}
+                                </span>
                                 <span className="atlas-road-track" aria-hidden="true">
                                   <span
                                     className="atlas-road-fill"
@@ -966,6 +1080,8 @@ export function App() {
                       </ul>
                     </div>
                   )}
+
+                  {ratedMoves.length > 0 && <AllMovesList moves={ratedMoves} onPlay={playUciMove} />}
 
                   <div className="atlas-presets-section">
                     <h3 className="atlas-roads-heading">Italian variations, one tap</h3>

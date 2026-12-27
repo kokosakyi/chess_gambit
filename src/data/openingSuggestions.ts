@@ -5,6 +5,7 @@ import type {
   OpeningPreset,
   SuggestedMove,
 } from '../types/lesson';
+import { ITALIAN_REPERTOIRE } from './italianRepertoire';
 
 interface BookEntry {
   san: string;
@@ -21,7 +22,7 @@ interface BookNode {
 
 const DEFAULT_WEIGHTS = [1.0, 0.78, 0.62, 0.48];
 
-function normalizeFenKey(fen: string): string {
+export function normalizeFenKey(fen: string): string {
   return fen.trim().split(/\s+/).slice(0, 4).join(' ');
 }
 
@@ -1201,16 +1202,16 @@ register(
   { eco: 'C52', name: 'Evans Gambit: 7.O-O', subline: 'Compromised Defense vs Normal Position' },
   [
     {
-      san: 'dxc3',
-      label: 'Compromised Defense',
-      explanation: 'Greedy pawn grab—White responds with the razor-sharp 8.Qb3!',
-      weight: 0.85,
-    },
-    {
       san: 'Nge7',
       label: 'Develop & Block',
       explanation: 'Pragmatic setup getting ready to castle quickly.',
       weight: 1.0,
+    },
+    {
+      san: 'dxc3',
+      label: 'Compromised Defense',
+      explanation: 'Greedy pawn grab—White responds with the razor-sharp 8.Qb3!',
+      weight: 0.85,
     },
     {
       san: 'Bb6',
@@ -1575,16 +1576,10 @@ register(
   { eco: 'C57', name: 'Fried Liver: 8...Nb4', subline: 'Defend c2 and keep attacking' },
   [
     {
-      san: 'Qe4',
-      label: 'Defend c2 & Pin',
-      explanation: 'Covers c2 with tempo and aims down the e-file at Black’s stranded king.',
-      weight: 1.0,
-    },
-    {
       san: 'O-O',
       label: 'Castle & Attack',
       explanation: 'Brings the rook straight into the onslaught, ignoring the c2 fork.',
-      weight: 0.78,
+      weight: 1.0,
     },
   ]
 );
@@ -1813,15 +1808,15 @@ register(
   { eco: 'C57', name: 'Traxler: 5...Bxf2+!', subline: 'Pure tactical madness' },
   [
     {
-      san: 'Kxf2',
-      label: 'Accept Sacrifice',
-      explanation: 'Brings the king forward—brace for 6...Nxe4+ and 7...Qh4!',
-      weight: 1.0,
-    },
-    {
       san: 'Kf1',
       label: 'Refuse Sacrifice',
       explanation: 'Cautious retreat sidestepping the wildest king hunts.',
+      weight: 1.0,
+    },
+    {
+      san: 'Kxf2',
+      label: 'Accept Sacrifice',
+      explanation: 'Brings the king forward—brace for 6...Nxe4+ and 7...Qh4!',
       weight: 0.68,
     },
   ]
@@ -1910,15 +1905,15 @@ register(
   { eco: 'C56', name: 'Scotch Gambit: 5.O-O', subline: 'Max Lange Attack or open e-file!' },
   [
     {
-      san: 'Bc5',
-      label: 'Max Lange Attack',
-      explanation: 'Sets up the blazing 6.e5 d5! central explosion.',
-      weight: 1.0,
-    },
-    {
       san: 'Nxe4',
       label: 'Grab e4 Pawn',
       explanation: 'Leads straight into fierce e-file pinning tactics after 6.Re1!',
+      weight: 1.0,
+    },
+    {
+      san: 'Bc5',
+      label: 'Max Lange Attack',
+      explanation: 'Sets up the blazing 6.e5 d5! central explosion.',
       weight: 0.85,
     },
   ]
@@ -2185,6 +2180,22 @@ register(
     },
   ]
 );
+
+// =============================================================================
+// EXTENDED REPERTOIRE (deeper main lines and beginner sidelines)
+// =============================================================================
+for (const node of ITALIAN_REPERTOIRE) {
+  register(
+    node.moves,
+    { eco: node.eco, name: node.name, subline: node.subline },
+    node.entries.map(([san, label, explanation], idx) => ({
+      san,
+      label,
+      explanation,
+      weight: DEFAULT_WEIGHTS[idx] ?? 0.4,
+    }))
+  );
+}
 
 // =============================================================================
 // ONE-TAP FAMOUS ITALIAN VARIATION PRESETS

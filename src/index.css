@@ -1630,6 +1630,171 @@ dialog.app-dialog::backdrop {
   background: linear-gradient(90deg, #eb5e3c 0%, #e5a959 100%);
 }
 
+/* Coach explanations and beyond-theory guide */
+.review-body {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.review-sections {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.review-sections dt {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.review-sections dd {
+  margin: 0.1rem 0 0;
+}
+
+.review-line {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.review-line span {
+  font-weight: 700;
+}
+
+.review-source,
+.guide-muted {
+  margin: 0.6rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.guide-card {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.guide-card p {
+  margin: 0.3rem 0;
+}
+
+.guide-card h3 {
+  margin: 0.95rem 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.guide-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.guide-move {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface-alt);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.87rem;
+  text-align: left;
+}
+
+button.guide-move:hover,
+button.guide-move:focus-visible {
+  border-color: var(--accent);
+}
+
+.guide-move.guide-avoid {
+  border-color: color-mix(in srgb, var(--threat) 45%, var(--border));
+}
+
+.guide-card .guide-threat {
+  margin: 0.6rem 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--threat) 12%, var(--surface));
+}
+
+.guide-card .guide-habit {
+  margin-top: 0.5rem;
+}
+
+.atlas-road-why {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.risky-tag {
+  margin-right: 0.35rem;
+  color: var(--threat);
+}
+
+.all-moves {
+  margin-top: 0.9rem;
+}
+
+.all-moves summary {
+  min-height: var(--target-size);
+  display: flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.all-moves summary::before {
+  content: '▸';
+  margin-right: 0.4rem;
+}
+
+.all-moves[open] summary::before {
+  content: '▾';
+}
+
+.panel-card .all-moves h3 {
+  margin: 0.7rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.all-moves-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.move-chip {
+  min-height: var(--target-size);
+  min-width: var(--target-size);
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.move-chip.good {
+  border-color: var(--accent);
+}
+
+.move-chip.ok {
+  border-color: var(--gold);
+}
+
+.move-chip.bad {
+  border-color: var(--threat);
+}
+
 /* Mobile Form-Factor Adaptation */
 @media (max-width: 640px) {
   .board-viewport.board-3d-viewport {
